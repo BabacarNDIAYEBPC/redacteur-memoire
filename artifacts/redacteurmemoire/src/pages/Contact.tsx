@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useSendContactMessage } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
+import { applySEO } from "@/lib/seo";
 
 // Zod schema matching the ContactMessage OpenAPI schema
 const contactSchema = z.object({
@@ -21,6 +22,7 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function Contact() {
+  applySEO("Devis Gratuit - Aide Rédaction Académique | Rédacteur Mémoire", "Demandez votre devis gratuit pour la rédaction de votre mémoire, thèse ou rapport. Réponse rapide et confidentielle sous 24h.");
   const { toast } = useToast();
   // We use URLSearchParams to pre-fill the service if passed from another page
   const [defaultService, setDefaultService] = useState("");

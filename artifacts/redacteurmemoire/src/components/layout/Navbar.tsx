@@ -1,12 +1,32 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+const memoiresTypes = [
+  { name: "DSCG", path: "/memoire-dscg" },
+  { name: "DEC", path: "/memoire-dec" },
+  { name: "Finance", path: "/memoire-finance" },
+  { name: "Marketing", path: "/memoire-marketing" },
+  { name: "Psychologie", path: "/memoire-psychologie" },
+  { name: "Management", path: "/memoire-management" },
+  { name: "Éduc Spécialisé", path: "/memoire-educateur-specialise" },
+  { name: "RH", path: "/memoire-rh" },
+  { name: "TFE Infirmier", path: "/tfe-infirmier" },
+  { name: "Communication", path: "/memoire-communication" },
+];
+
+const autresServices = [
+  { name: "Tous nos services", path: "/services" },
+  { name: "Dossier VAE", path: "/vae" },
+  { name: "Rapport de Stage", path: "/rapport-de-stage" },
+  { name: "Article Scientifique", path: "/article-scientifique" },
+];
+
 const navLinks = [
   { name: "Accueil", path: "/" },
-  { name: "Services", path: "/services" },
+  // Services is replaced by mega-menu
   { name: "Tarifs", path: "/tarifs" },
   { name: "À Propos", path: "/a-propos" },
   { name: "Blog", path: "/blog" },
@@ -17,6 +37,8 @@ export function Navbar() {
   const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,6 +46,16 @@ export function Navbar() {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   return (
@@ -58,7 +90,94 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
+            <Link
+              href="/"
+              className={cn(
+                "text-sm font-medium transition-colors hover:text-secondary relative py-1",
+                location === "/"
+                  ? "text-secondary"
+                  : isScrolled ? "text-foreground" : "text-white/90 hover:text-white"
+              )}
+            >
+              Accueil
+              {location === "/" && (
+                <motion.div
+                  layoutId="navbar-indicator"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary rounded-full"
+                  transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
+                />
+              )}
+            </Link>
+
+            {/* Mega Menu Services */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className={cn(
+                  "flex items-center gap-1 text-sm font-medium transition-colors hover:text-secondary relative py-1 focus:outline-none",
+                  location.includes("/memoire") || location === "/services" || location === "/vae" || location === "/rapport-de-stage" || location === "/article-scientifique"
+                    ? "text-secondary"
+                    : isScrolled ? "text-foreground" : "text-white/90 hover:text-white"
+                )}
+              >
+                Services <ChevronDown size={16} className={cn("transition-transform duration-200", dropdownOpen && "rotate-180")} />
+                {(location.includes("/memoire") || location === "/services" || location === "/vae" || location === "/rapport-de-stage" || location === "/article-scientifique") && (
+                  <motion.div
+                    layoutId="navbar-indicator"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary rounded-full"
+                    transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
+                  />
+                )}
+              </button>
+
+              <AnimatePresence>
+                {dropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-[600px] bg-white rounded-2xl shadow-xl border border-gray-100 p-6 flex gap-8 z-50"
+                  >
+                    {/* Types de Mémoires */}
+                    <div className="flex-1">
+                      <h3 className="text-xs font-bold text-secondary uppercase tracking-wider mb-4 border-b border-gray-100 pb-2">Types de Mémoires</h3>
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+                        {memoiresTypes.map((item) => (
+                          <Link 
+                            key={item.path} 
+                            href={item.path}
+                            onClick={() => setDropdownOpen(false)}
+                            className="text-sm text-foreground hover:text-secondary hover:bg-gray-50 px-2 py-1.5 rounded-lg transition-colors block"
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    {/* Autres Services */}
+                    <div className="w-1/3 bg-gray-50 -my-6 -mr-6 p-6 rounded-r-2xl border-l border-gray-100">
+                      <h3 className="text-xs font-bold text-secondary uppercase tracking-wider mb-4 border-b border-gray-200 pb-2">Autres Services</h3>
+                      <div className="flex flex-col gap-3">
+                        {autresServices.map((item) => (
+                          <Link 
+                            key={item.path} 
+                            href={item.path}
+                            onClick={() => setDropdownOpen(false)}
+                            className="text-sm font-medium text-primary hover:text-secondary transition-colors block"
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {navLinks.filter(l => l.path !== "/").map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
@@ -109,10 +228,53 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
+            className="md:hidden bg-white border-t border-gray-100 overflow-hidden h-[calc(100vh-70px)] overflow-y-auto"
           >
             <div className="px-4 py-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "text-lg font-medium p-2 rounded-lg transition-colors",
+                  location === "/" ? "bg-primary/5 text-primary" : "text-foreground hover:bg-gray-50"
+                )}
+              >
+                Accueil
+              </Link>
+
+              <div className="border-y border-gray-100 py-3 my-2">
+                <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-3 px-2">Mémoires par domaine</p>
+                <div className="grid grid-cols-2 gap-2 pl-4">
+                  {memoiresTypes.map((item) => (
+                    <Link
+                      key={item.path}
+                      href={item.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="text-sm p-2 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-b border-gray-100 pb-3 mb-2">
+                <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-3 px-2">Autres Services</p>
+                <div className="flex flex-col gap-2 pl-4">
+                  {autresServices.map((item) => (
+                    <Link
+                      key={item.path}
+                      href={item.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="text-sm p-2 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {navLinks.filter(l => l.path !== "/").map((link) => (
                 <Link
                   key={link.path}
                   href={link.path}

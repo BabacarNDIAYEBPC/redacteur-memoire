@@ -1,7 +1,24 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star } from "lucide-react";
+import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
+import { applySEO } from "@/lib/seo";
+
+const memoireTypes = [
+  { title: "Mémoire DSCG", path: "/memoire-dscg" },
+  { title: "Mémoire DEC", path: "/memoire-dec" },
+  { title: "Mémoire Finance", path: "/memoire-finance" },
+  { title: "Mémoire Marketing", path: "/memoire-marketing" },
+  { title: "Mémoire Psychologie", path: "/memoire-psychologie" },
+  { title: "Mémoire Management", path: "/memoire-management" },
+  { title: "Mémoire Éduc Spécialisé", path: "/memoire-educateur-specialise" },
+  { title: "Mémoire RH", path: "/memoire-rh" },
+  { title: "TFE Infirmier", path: "/tfe-infirmier" },
+  { title: "Mémoire Communication", path: "/memoire-communication" },
+  { title: "Rapport de Stage", path: "/rapport-de-stage" },
+  { title: "Article Scientifique", path: "/article-scientifique" },
+  { title: "Dossier VAE", path: "/vae" },
+];
 
 const features = [
   {
@@ -45,6 +62,8 @@ const services = [
 ];
 
 export function Home() {
+  applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique France", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques en France. Zéro plagiat, confidentialité garantie.");
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -123,6 +142,59 @@ export function Home() {
                 <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Types de Mémoires */}
+      <section className="py-24 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-primary mb-6">
+              Types de Mémoires que nous rédigeons
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Découvrez nos expertises spécifiques adaptées à votre filière et votre diplôme.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {memoireTypes.map((type, index) => (
+              <Link key={index} href={type.path}>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                  className="bg-gray-50 hover:bg-primary hover:text-white group p-6 rounded-2xl border border-gray-100 hover:border-primary transition-all duration-300 flex flex-col items-center justify-center text-center gap-3 cursor-pointer h-full shadow-sm hover:shadow-md"
+                >
+                  <FileText className="w-8 h-8 text-secondary group-hover:text-secondary transition-colors" />
+                  <span className="font-bold font-display text-sm md:text-base text-primary group-hover:text-white transition-colors">
+                    {type.title}
+                  </span>
+                </motion.div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section Témoignage Vidéo */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-5xl font-display font-bold text-primary mb-12">
+            Témoignage Client
+          </h2>
+          {/* TODO: ajouter lien YouTube réel */}
+          <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-200">
+            <iframe 
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+              title="Témoignage client Rédacteur Mémoire"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>

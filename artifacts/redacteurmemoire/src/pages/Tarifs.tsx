@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
 import { Check, Info } from "lucide-react";
 import { Link } from "wouter";
+import { applySEO } from "@/lib/seo";
 
 const pricingTiers = [
   {
@@ -49,6 +50,7 @@ const pricingTiers = [
 ];
 
 export function Tarifs() {
+  applySEO("Tarifs - Prix Rédaction Mémoire et Thèse | Rédacteur Mémoire", "Découvrez nos tarifs pour la rédaction, la correction et l'accompagnement de vos travaux universitaires. Prix transparents et devis sur-mesure.");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white relative">

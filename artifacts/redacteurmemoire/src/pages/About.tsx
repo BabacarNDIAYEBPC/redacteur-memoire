@@ -1,8 +1,10 @@
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
 import { Award, Target, Users } from "lucide-react";
+import { applySEO } from "@/lib/seo";
 
 export function About() {
+  applySEO("À Propos - Expert Rédaction Académique France | Rédacteur Mémoire", "Découvrez Rédacteur Mémoire, l'agence experte en accompagnement et rédaction universitaire en France. Notre histoire, nos valeurs et notre équipe.");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white">

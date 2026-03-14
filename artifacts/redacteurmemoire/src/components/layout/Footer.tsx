@@ -52,22 +52,22 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="font-display font-semibold text-lg mb-6 text-white">Nos Services</h3>
+            <h3 className="font-display font-semibold text-lg mb-6 text-white">Types de Mémoires</h3>
             <ul className="space-y-3">
               {[
-                "Rédaction de mémoire",
-                "Aide à la thèse",
-                "Correction & Relecture",
-                "Vérification anti-plagiat",
-                "Reformulation",
-                "Traduction académique"
+                { name: "Mémoire DSCG", path: "/memoire-dscg" },
+                { name: "Mémoire Finance", path: "/memoire-finance" },
+                { name: "Mémoire Marketing", path: "/memoire-marketing" },
+                { name: "Mémoire Psychologie", path: "/memoire-psychologie" },
+                { name: "TFE Infirmier", path: "/tfe-infirmier" },
+                { name: "Tous les services", path: "/services" }
               ].map((service) => (
-                <li key={service}>
+                <li key={service.name}>
                   <Link 
-                    href="/services" 
+                    href={service.path} 
                     className="text-white/70 hover:text-secondary transition-colors text-sm"
                   >
-                    {service}
+                    {service.name}
                   </Link>
                 </li>
               ))}
