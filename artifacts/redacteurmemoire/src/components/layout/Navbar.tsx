@@ -82,8 +82,8 @@ export function Navbar() {
       )}
       <div
         className={cn(
-          "transition-all duration-300 w-full",
-          isScrolled || mobileMenuOpen ? "glass shadow-sm py-3" : "bg-transparent py-5"
+          "transition-all duration-300 w-full bg-white/95 backdrop-blur-sm shadow-sm",
+          isScrolled || mobileMenuOpen ? "py-2" : "py-3"
         )}
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -93,7 +93,7 @@ export function Navbar() {
             <img
               src={`${import.meta.env.BASE_URL}images/logo.png`}
               alt="Rédacteur Mémoire"
-              className="h-14 w-auto object-contain"
+              className="h-24 w-auto object-contain"
             />
           </Link>
 
@@ -105,7 +105,7 @@ export function Navbar() {
                 "text-sm font-medium transition-colors hover:text-secondary relative py-1",
                 location === "/"
                   ? "text-secondary"
-                  : isScrolled ? "text-foreground" : "text-white/90 hover:text-white"
+                  : "text-foreground"
               )}
             >
               Accueil
@@ -126,7 +126,7 @@ export function Navbar() {
                   "flex items-center gap-1 text-sm font-medium transition-colors hover:text-secondary relative py-1 focus:outline-none",
                   location.includes("/memoire") || location === "/services" || location === "/vae" || location === "/rapport-de-stage" || location === "/article-scientifique"
                     ? "text-secondary"
-                    : isScrolled ? "text-foreground" : "text-white/90 hover:text-white"
+                    : "text-foreground"
                 )}
               >
                 Services <ChevronDown size={16} className={cn("transition-transform duration-200", dropdownOpen && "rotate-180")} />
@@ -194,7 +194,7 @@ export function Navbar() {
                   "text-sm font-medium transition-colors hover:text-secondary relative py-1",
                   location === link.path
                     ? "text-secondary"
-                    : isScrolled ? "text-foreground" : "text-white/90 hover:text-white"
+                    : "text-foreground"
                 )}
               >
                 {link.name}
@@ -211,9 +211,7 @@ export function Navbar() {
               href="/contact" 
               className={cn(
                 "px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5",
-                isScrolled 
-                  ? "bg-primary text-white hover:bg-primary/90" 
-                  : "bg-secondary text-primary hover:bg-secondary/90"
+                "bg-primary text-white hover:bg-primary/90"
               )}
             >
               Devis Gratuit
