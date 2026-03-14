@@ -67,60 +67,91 @@ export function Home() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img 
+      <section className="flex min-h-screen pt-16 overflow-hidden">
+        {/* Left: Full Photo */}
+        <div className="hidden lg:block lg:w-3/5 relative">
+          <img
             src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
-            alt="Rédacteur Mémoire - Service d'aide à la rédaction académique" 
-            className="w-full h-full object-cover object-top"
+            alt="Rédacteur Mémoire - Service d'aide à la rédaction académique"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/40 to-transparent" />
+          {/* Subtle right fade to blend with text panel */}
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-primary to-transparent" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-3xl">
+        {/* Right: Text Content */}
+        <div className="w-full lg:w-2/5 bg-primary flex items-center relative">
+          {/* Mobile: photo as background */}
+          <div className="absolute inset-0 lg:hidden">
+            <img
+              src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+              alt="Rédacteur Mémoire"
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-primary/88" />
+          </div>
+
+          <div className="relative z-10 px-8 md:px-12 py-20">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
+              className="space-y-6"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/20 text-white/90 text-sm font-medium mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/90 text-sm font-medium">
                 <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
                 Service d'excellence académique
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white leading-tight mb-4">
+
+              <h1 className="text-4xl md:text-5xl font-display font-bold text-white leading-tight">
                 Rédaction de mémoire{" "}
                 <span className="text-secondary">SANS PLAGIAT</span>
               </h1>
-              <p className="text-xl md:text-2xl text-secondary font-semibold mb-4 italic">
+
+              <p className="text-xl text-secondary font-semibold italic">
                 Taux de plagiat garanti &lt; 5%
               </p>
-              <p className="text-lg text-white/85 mb-10 max-w-2xl leading-relaxed">
-                Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE — <strong className="text-white">+500 travaux rédigés</strong> avec validation et confidentialité garanties. Délais express disponibles.
+
+              <p className="text-base text-white/80 leading-relaxed">
+                Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
+                <strong className="text-white">+500 travaux rédigés</strong>{" "}
+                avec validation et confidentialité garanties. Délais express disponibles.
               </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link 
+
+              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                <Link
                   href="/contact"
-                  className="px-8 py-4 rounded-xl bg-secondary text-primary font-bold text-lg text-center hover:bg-white hover:shadow-xl hover:shadow-secondary/20 transition-all duration-300 flex items-center justify-center gap-2 group"
+                  className="px-7 py-4 rounded-xl bg-secondary text-primary font-bold text-base text-center hover:bg-white hover:shadow-xl hover:shadow-secondary/20 transition-all duration-300 flex items-center justify-center gap-2 group"
                 >
                   Demander un devis gratuit
-                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link 
+                <Link
                   href="/services"
-                  className="px-8 py-4 rounded-xl glass text-white font-medium text-lg text-center hover:bg-white/20 transition-all duration-300"
+                  className="px-7 py-4 rounded-xl border border-white/30 text-white font-medium text-base text-center hover:bg-white/10 transition-all duration-300"
                 >
                   Découvrir nos services
                 </Link>
               </div>
+
+              {/* Quick trust badges */}
+              <div className="flex flex-wrap gap-4 pt-4">
+                <div className="flex items-center gap-2 text-white/70 text-sm">
+                  <CheckCircle size={15} className="text-secondary flex-shrink-0" />
+                  <span>100% confidentiel</span>
+                </div>
+                <div className="flex items-center gap-2 text-white/70 text-sm">
+                  <CheckCircle size={15} className="text-secondary flex-shrink-0" />
+                  <span>Livraison garantie</span>
+                </div>
+                <div className="flex items-center gap-2 text-white/70 text-sm">
+                  <CheckCircle size={15} className="text-secondary flex-shrink-0" />
+                  <span>Devis gratuit 24h</span>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
-
-        {/* Decorative elements */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
       </section>
 
       {/* Trust Features Section */}
