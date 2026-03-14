@@ -32,8 +32,8 @@ export function About() {
             >
               <div className="absolute inset-0 bg-secondary rounded-3xl translate-x-4 translate-y-4" />
               <img 
-                src={`${import.meta.env.BASE_URL}images/portrait.png`}
-                alt="Portrait Rédacteur" 
+                src={`${import.meta.env.BASE_URL}images/portrait.jpg`}
+                alt="Portrait - Rédacteur Mémoire" 
                 className="relative z-10 rounded-3xl w-full h-auto object-cover shadow-xl border-4 border-white"
               />
               {/* Fallback stock image */}

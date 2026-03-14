@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export function WhatsAppButton() {
   // Placeholder number - user will update later
-  const phoneNumber = "33600000000"; 
+  const phoneNumber = "33661956495"; 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=Bonjour,%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20services%20de%20r%C3%A9daction.`;
 
   return (

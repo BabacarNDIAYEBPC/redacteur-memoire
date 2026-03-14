@@ -71,14 +71,11 @@ export function Home() {
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
-            src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
-            alt="Hero Background" 
-            className="w-full h-full object-cover"
+            src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+            alt="Rédacteur Mémoire - Service d'aide à la rédaction académique" 
+            className="w-full h-full object-cover object-top"
           />
-          {/* Fallback Unsplash image if generated fails */}
-          {/* library elegant dark study */}
-          <div className="absolute inset-0 bg-primary/80 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/20" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -92,11 +89,15 @@ export function Home() {
                 <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
                 Service d'excellence académique
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white leading-tight mb-6">
-                L'expertise au service de votre <span className="text-secondary italic">réussite</span> académique.
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white leading-tight mb-4">
+                Rédaction de mémoire{" "}
+                <span className="text-secondary">SANS PLAGIAT</span>
               </h1>
-              <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed">
-                Rédacteur Mémoire vous accompagne dans la rédaction, la correction et la structuration de vos mémoires, thèses et travaux universitaires. Confiez votre projet à des experts.
+              <p className="text-xl md:text-2xl text-secondary font-semibold mb-4 italic">
+                Taux de plagiat garanti &lt; 5%
+              </p>
+              <p className="text-lg text-white/85 mb-10 max-w-2xl leading-relaxed">
+                Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE — <strong className="text-white">+500 travaux rédigés</strong> avec validation et confidentialité garanties. Délais express disponibles.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
