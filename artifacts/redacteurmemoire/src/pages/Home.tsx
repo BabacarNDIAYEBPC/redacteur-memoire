@@ -67,89 +67,76 @@ export function Home() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="flex min-h-screen pt-16 overflow-hidden">
-        {/* Left: Full Photo */}
-        <div className="hidden lg:block lg:w-3/5 relative">
-          <img
-            src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
-            alt="Rédacteur Mémoire - Service d'aide à la rédaction académique"
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Subtle right fade to blend with text panel */}
-          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-primary to-transparent" />
-        </div>
+      <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        {/* Full background photo — no overlay */}
+        <img
+          src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+          alt="Rédacteur Mémoire - Service d'aide à la rédaction académique"
+          className="absolute inset-0 w-full h-full object-cover object-left"
+        />
 
-        {/* Right: Text Content */}
-        <div className="w-full lg:w-2/5 bg-primary flex items-center relative">
-          {/* Mobile: photo as background */}
-          <div className="absolute inset-0 lg:hidden">
-            <img
-              src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
-              alt="Rédacteur Mémoire"
-              className="w-full h-full object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-primary/88" />
-          </div>
-
-          <div className="relative z-10 px-8 md:px-12 py-20">
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="space-y-6"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/90 text-sm font-medium">
-                <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-                Service d'excellence académique
-              </div>
-
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-white leading-tight">
-                Rédaction de mémoire{" "}
-                <span className="text-secondary">SANS PLAGIAT</span>
-              </h1>
-
-              <p className="text-xl text-secondary font-semibold italic">
-                Taux de plagiat garanti &lt; 5%
-              </p>
-
-              <p className="text-base text-white/80 leading-relaxed">
-                Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
-                <strong className="text-white">+500 travaux rédigés</strong>{" "}
-                avec validation et confidentialité garanties. Délais express disponibles.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                <Link
-                  href="/contact"
-                  className="px-7 py-4 rounded-xl bg-secondary text-primary font-bold text-base text-center hover:bg-white hover:shadow-xl hover:shadow-secondary/20 transition-all duration-300 flex items-center justify-center gap-2 group"
-                >
-                  Demander un devis gratuit
-                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="px-7 py-4 rounded-xl border border-white/30 text-white font-medium text-base text-center hover:bg-white/10 transition-all duration-300"
-                >
-                  Découvrir nos services
-                </Link>
-              </div>
-
-              {/* Quick trust badges */}
-              <div className="flex flex-wrap gap-4 pt-4">
-                <div className="flex items-center gap-2 text-white/70 text-sm">
-                  <CheckCircle size={15} className="text-secondary flex-shrink-0" />
-                  <span>100% confidentiel</span>
+        {/* Text positioned on the right grey area of the photo */}
+        <div className="relative z-10 w-full">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-end">
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="w-full max-w-lg space-y-6"
+              >
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
+                  <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+                  Service d'excellence académique
                 </div>
-                <div className="flex items-center gap-2 text-white/70 text-sm">
-                  <CheckCircle size={15} className="text-secondary flex-shrink-0" />
-                  <span>Livraison garantie</span>
+
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary leading-tight">
+                  Rédaction de mémoire{" "}
+                  <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
+                </h1>
+
+                <p className="text-xl text-[#1a6fb5] font-semibold italic">
+                  Taux de plagiat garanti &lt; 5%
+                </p>
+
+                <p className="text-base text-gray-700 leading-relaxed">
+                  Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
+                  <strong className="text-primary">+500 travaux rédigés</strong>{" "}
+                  avec validation et confidentialité garanties. Délais express disponibles.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                  <Link
+                    href="/contact"
+                    className="px-7 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center hover:bg-primary hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group"
+                  >
+                    Demander un devis gratuit
+                    <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                  <Link
+                    href="/services"
+                    className="px-7 py-4 rounded-xl border border-primary/30 text-primary font-medium text-base text-center hover:bg-primary/5 transition-all duration-300"
+                  >
+                    Découvrir nos services
+                  </Link>
                 </div>
-                <div className="flex items-center gap-2 text-white/70 text-sm">
-                  <CheckCircle size={15} className="text-secondary flex-shrink-0" />
-                  <span>Devis gratuit 24h</span>
+
+                <div className="flex flex-wrap gap-4 pt-2">
+                  <div className="flex items-center gap-2 text-gray-600 text-sm">
+                    <CheckCircle size={15} className="text-[#1a6fb5] flex-shrink-0" />
+                    <span>100% confidentiel</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600 text-sm">
+                    <CheckCircle size={15} className="text-[#1a6fb5] flex-shrink-0" />
+                    <span>Livraison garantie</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600 text-sm">
+                    <CheckCircle size={15} className="text-[#1a6fb5] flex-shrink-0" />
+                    <span>Devis gratuit 24h</span>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
