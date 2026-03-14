@@ -90,8 +90,8 @@ export function Home() {
                   Service d'excellence académique
                 </div>
 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary leading-tight">
-                  Rédaction de mémoire{" "}
+                <h1 className="text-4xl md:text-5xl font-display font-bold text-primary leading-tight">
+                  Rédaction de mémoire<br />
                   <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
                 </h1>
 
@@ -204,16 +204,17 @@ export function Home() {
           <h2 className="text-3xl md:text-5xl font-display font-bold text-primary mb-12">
             Témoignage Client
           </h2>
-          {/* TODO: ajouter lien YouTube réel */}
-          <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-200">
-            <iframe 
-              className="w-full h-full"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-              title="Témoignage client Rédacteur Mémoire"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+          <div className="flex justify-center">
+            <div className="w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-200" style={{aspectRatio: "9/16"}}>
+              <iframe
+                className="w-full h-full"
+                src="https://www.youtube.com/embed/-q3oZB3VPBE"
+                title="Témoignage client Rédacteur Mémoire"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
           </div>
         </div>
       </section>
