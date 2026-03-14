@@ -198,22 +198,115 @@ export function Home() {
         </div>
       </section>
 
-      {/* Section Témoignage Vidéo */}
+      {/* Section Témoignage Vidéo + Avis */}
       <section className="py-24 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-primary mb-12">
-            Témoignage Client
-          </h2>
-          <div className="flex justify-center">
-            <div className="w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-200" style={{aspectRatio: "9/16"}}>
-              <iframe
-                className="w-full h-full"
-                src="https://www.youtube.com/embed/-q3oZB3VPBE"
-                title="Témoignage client Rédacteur Mémoire"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-primary mb-4">
+              Ce que disent nos étudiants
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Plus de 500 étudiants accompagnés — voici leurs témoignages vérifiés sur Superprof.
+            </p>
+            <div className="flex items-center justify-center gap-2 mt-4">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-6 h-6 fill-secondary text-secondary" />
+              ))}
+              <span className="text-lg font-bold text-primary ml-2">4.9 / 5</span>
+              <span className="text-muted-foreground text-sm ml-1">sur Superprof</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            {/* Vidéo à gauche */}
+            <div className="flex flex-col items-center gap-6">
+              <div className="w-full max-w-xs rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-200 mx-auto" style={{aspectRatio: "9/16"}}>
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/-q3oZB3VPBE"
+                  title="Témoignage client Rédacteur Mémoire"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+
+            {/* Avis col 2 */}
+            <div className="space-y-4">
+              {[
+                { name: "Céline", date: "Fév 2025", note: 5, text: "Vincent est un rédacteur exceptionnel ! Réactif, à l'écoute et ultra professionnel, il sait structurer les idées avec clarté et fluidité. Grâce à lui, mon mémoire a pris une forme cohérente et de qualité. Je le recommande les yeux fermés !" },
+                { name: "James", date: "Oct 2025", note: 5, text: "Vincent est un professeur excellent : Il combine une expertise pointue et une pédagogie claire. Il illustre les notions par des cas concrets, et fait preuve d'une grande disponibilité. Sa capacité à stimuler la réflexion critique a significativement amélioré mon orientation." },
+                { name: "Mireille", date: "Août 2024", note: 5, text: "Vincent est un professeur et un coach hors pair ! Ses explications sont structurées, claires et précises. Il a la finesse pour s'adapter à chaque personnalité. Grâce à lui je me suis sentie soutenue à chaque étape de mon mémoire. Extrêmement reconnaissante." },
+                { name: "Maïmouna", date: "Déc 2025", note: 5, text: "Parfait ! Très bon prof qui connaît son métier. Je recommande vivement." },
+                { name: "Jalila", date: "Avr 2024", note: 5, text: "Rigueur, écoute et professionnalisme. J'ai apprécié sa réactivité et la qualité du travail. Parfait !" },
+              ].map((avis, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                        {avis.name[0]}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-sm text-primary">{avis.name}</p>
+                        <p className="text-xs text-muted-foreground">{avis.date}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-0.5">
+                      {[...Array(avis.note)].map((_, j) => (
+                        <Star key={j} className="w-3.5 h-3.5 fill-secondary text-secondary" />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-600 leading-relaxed">"{avis.text}"</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Avis col 3 */}
+            <div className="space-y-4">
+              {[
+                { name: "Emmanuella", date: "Jan 2025", note: 5, text: "Je tiens à exprimer ma profonde gratitude envers Vincent pour son accompagnement exceptionnel tout au long de ma thèse. Sa rigueur, sa disponibilité et son expertise ont été des atouts inestimables. Grâce à son soutien, j'ai pu surmonter les défis les plus complexes avec confiance." },
+                { name: "Muscuta", date: "Mars 2024", note: 5, text: "Le professeur Vincent est très bien organisé, fournit un travail dans les temps, correction faite rapidement, explications très claires. Les résultats attendus sont très satisfaisants. Je le recommande vivement pour tous vos travaux. Il est juste TOP." },
+                { name: "Fatu", date: "Mars 2024", note: 5, text: "Le rédacteur de mémoire est extrêmement professionnel dans son approche. Son expertise et son engagement se reflètent clairement dans la qualité de son travail. Je le recommande vivement pour tout projet de rédaction académique." },
+                { name: "Samjade", date: "Août 2025", note: 5, text: "Un professeur au top ! Toujours clair, pédagogue et passionné. Il sait transmettre ses connaissances avec beaucoup d'enthousiasme et de bienveillance. Merci pour la qualité de votre enseignement !" },
+                { name: "Bel", date: "Juin 2025", note: 5, text: "La séance a été très efficace. Vincent a rapidement cerné le sujet de mon mémoire et m'a aidé à formuler une problématique claire ainsi que des hypothèses pertinentes. Son accompagnement a permis de structurer ma réflexion dès le départ." },
+                { name: "Kimberly", date: "Nov 2025", note: 4, text: "Excellent ! Vincent est quelqu'un de professionnel et qui m'a aidé pour la méthodologie de mon mémoire infirmier." },
+              ].map((avis, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-primary font-bold text-sm flex-shrink-0">
+                        {avis.name[0]}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-sm text-primary">{avis.name}</p>
+                        <p className="text-xs text-muted-foreground">{avis.date}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-0.5">
+                      {[...Array(avis.note)].map((_, j) => (
+                        <Star key={j} className="w-3.5 h-3.5 fill-secondary text-secondary" />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-600 leading-relaxed">"{avis.text}"</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
