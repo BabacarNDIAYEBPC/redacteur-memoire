@@ -67,7 +67,7 @@ export function Home() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      <section className="relative min-h-screen flex items-center overflow-hidden">
         {/* Full background photo — no overlay */}
         <img
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
