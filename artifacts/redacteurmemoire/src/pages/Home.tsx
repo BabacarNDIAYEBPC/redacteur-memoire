@@ -1,0 +1,199 @@
+import { Link } from "wouter";
+import { motion } from "framer-motion";
+import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star } from "lucide-react";
+import { Layout } from "@/components/layout/Layout";
+
+const features = [
+  {
+    icon: <Shield className="w-8 h-8 text-secondary" />,
+    title: "100% Confidentiel",
+    description: "Vos données et votre identité sont strictement protégées. Cession totale des droits d'auteur."
+  },
+  {
+    icon: <CheckCircle className="w-8 h-8 text-secondary" />,
+    title: "Zéro Plagiat Garanti",
+    description: "Chaque document est original, rédigé sur mesure et vérifié avec des logiciels anti-plagiat professionnels."
+  },
+  {
+    icon: <Clock className="w-8 h-8 text-secondary" />,
+    title: "Respect des Délais",
+    description: "Nous livrons votre travail à temps, même pour des demandes urgentes. Votre sérénité est notre priorité."
+  },
+  {
+    icon: <GraduationCap className="w-8 h-8 text-secondary" />,
+    title: "Qualité Académique",
+    description: "Rédacteurs diplômés (Master et Doctorat) maîtrisant les normes universitaires françaises."
+  }
+];
+
+const services = [
+  {
+    title: "Rédaction de Mémoire",
+    description: "Un accompagnement complet de la problématique à la conclusion pour votre mémoire de Master ou Licence.",
+    icon: <BookOpen className="w-6 h-6" />
+  },
+  {
+    title: "Aide à la Thèse",
+    description: "Soutien méthodologique, rédactionnel et statistique pour les doctorants exigeants.",
+    icon: <GraduationCap className="w-6 h-6" />
+  },
+  {
+    title: "Correction & Relecture",
+    description: "Élimination des fautes, amélioration du style et vérification de la syntaxe académique.",
+    icon: <PenTool className="w-6 h-6" />
+  }
+];
+
+export function Home() {
+  return (
+    <Layout>
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
+            alt="Hero Background" 
+            className="w-full h-full object-cover"
+          />
+          {/* Fallback Unsplash image if generated fails */}
+          {/* library elegant dark study */}
+          <div className="absolute inset-0 bg-primary/80 mix-blend-multiply" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-transparent" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div className="max-w-3xl">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/20 text-white/90 text-sm font-medium mb-6">
+                <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+                Service d'excellence académique
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white leading-tight mb-6">
+                L'expertise au service de votre <span className="text-secondary italic">réussite</span> académique.
+              </h1>
+              <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed">
+                Rédacteur Mémoire vous accompagne dans la rédaction, la correction et la structuration de vos mémoires, thèses et travaux universitaires. Confiez votre projet à des experts.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link 
+                  href="/contact"
+                  className="px-8 py-4 rounded-xl bg-secondary text-primary font-bold text-lg text-center hover:bg-white hover:shadow-xl hover:shadow-secondary/20 transition-all duration-300 flex items-center justify-center gap-2 group"
+                >
+                  Demander un devis gratuit
+                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link 
+                  href="/services"
+                  className="px-8 py-4 rounded-xl glass text-white font-medium text-lg text-center hover:bg-white/20 transition-all duration-300"
+                >
+                  Découvrir nos services
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Decorative elements */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
+      </section>
+
+      {/* Trust Features Section */}
+      <section className="py-20 bg-background relative z-20 -mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <motion.div 
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
+                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group"
+              >
+                <div className="w-16 h-16 rounded-xl bg-primary/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-bold text-primary mb-3 font-display">{feature.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Main Services Preview */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-primary mb-6">
+              Nos Domaines d'Intervention
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              De la simple relecture à la rédaction intégrale, nous proposons une gamme complète de services adaptés aux exigences de l'enseignement supérieur français.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.2, duration: 0.5 }}
+                className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:border-secondary/50 hover:shadow-xl transition-all duration-300 group cursor-pointer"
+              >
+                <div className="text-primary mb-6">{service.icon}</div>
+                <h3 className="text-2xl font-bold text-primary mb-4 font-display group-hover:text-secondary transition-colors">{service.title}</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">{service.description}</p>
+                <Link href="/services" className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2 group-hover:text-secondary transition-colors">
+                  En savoir plus <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+          
+          <div className="mt-16 text-center">
+            <Link 
+              href="/services"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-primary text-primary font-medium hover:bg-primary hover:text-white transition-all duration-300"
+            >
+              Voir tous nos services
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary z-0" />
+        {/* Abstract decorative circles */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 z-0" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 z-0" />
+        
+        <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+            Prêt à valider votre diplôme ?
+          </h2>
+          <p className="text-xl text-white/80 mb-10">
+            Contactez-nous dès aujourd'hui pour évaluer votre projet. Le devis est gratuit et sans engagement.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link 
+              href="/contact"
+              className="px-8 py-4 rounded-xl bg-secondary text-primary font-bold text-lg shadow-lg hover:bg-white transition-all duration-300 hover:-translate-y-1"
+            >
+              Obtenir un devis immédiat
+            </Link>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}

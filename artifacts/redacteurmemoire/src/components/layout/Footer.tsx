@@ -1,0 +1,110 @@
+import { Link } from "wouter";
+import { Mail, Phone, MapPin, ArrowRight, BookOpen, Clock, ShieldCheck } from "lucide-react";
+
+export function Footer() {
+  return (
+    <footer className="bg-primary text-white pt-20 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          {/* Brand */}
+          <div className="space-y-6">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                <img 
+                  src={`${import.meta.env.BASE_URL}images/logo.png`} 
+                  alt="Logo" 
+                  className="w-6 h-6 object-contain filter brightness-0"
+                />
+              </div>
+              <span className="font-display font-bold text-xl tracking-wide">
+                Rédacteur<span className="text-secondary">Mémoire</span>
+              </span>
+            </Link>
+            <p className="text-white/70 text-sm leading-relaxed">
+              Service professionnel d'accompagnement à la rédaction académique en France. Excellence, confidentialité et respect des délais garantis.
+            </p>
+            <div className="flex gap-4">
+              {/* Trust badges */}
+              <div className="flex items-center gap-2 text-white/80 text-xs font-medium">
+                <ShieldCheck size={16} className="text-secondary" />
+                100% Confidentiel
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="font-display font-semibold text-lg mb-6 text-white">Liens Rapides</h3>
+            <ul className="space-y-3">
+              {["Accueil", "Services", "Tarifs", "À Propos", "Blog", "Contact"].map((item) => (
+                <li key={item}>
+                  <Link 
+                    href={item === "Accueil" ? "/" : `/${item.toLowerCase().replace("à ", "a-").replace(" ", "-")}`}
+                    className="text-white/70 hover:text-secondary transition-colors flex items-center gap-2 text-sm group"
+                  >
+                    <ArrowRight size={14} className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300" />
+                    {item}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="font-display font-semibold text-lg mb-6 text-white">Nos Services</h3>
+            <ul className="space-y-3">
+              {[
+                "Rédaction de mémoire",
+                "Aide à la thèse",
+                "Correction & Relecture",
+                "Vérification anti-plagiat",
+                "Reformulation",
+                "Traduction académique"
+              ].map((service) => (
+                <li key={service}>
+                  <Link 
+                    href="/services" 
+                    className="text-white/70 hover:text-secondary transition-colors text-sm"
+                  >
+                    {service}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="font-display font-semibold text-lg mb-6 text-white">Contact</h3>
+            <ul className="space-y-4">
+              <li>
+                <a href="mailto:redaction@redacteurmemoire.com" className="flex items-start gap-3 text-white/70 hover:text-secondary transition-colors">
+                  <Mail size={20} className="mt-0.5 text-secondary flex-shrink-0" />
+                  <span className="text-sm">redaction@redacteurmemoire.com</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-3 text-white/70">
+                <Phone size={20} className="mt-0.5 text-secondary flex-shrink-0" />
+                <span className="text-sm">WhatsApp: +33 6 XX XX XX XX<br/>(Lundi - Samedi, 9h-19h)</span>
+              </li>
+              <li className="flex items-start gap-3 text-white/70">
+                <MapPin size={20} className="mt-0.5 text-secondary flex-shrink-0" />
+                <span className="text-sm">Service disponible partout en France et pays francophones.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50">
+          <p>© {new Date().getFullYear()} Rédacteur Mémoire. Tous droits réservés.</p>
+          <div className="flex gap-6">
+            <Link href="#" className="hover:text-white transition-colors">Mentions Légales</Link>
+            <Link href="#" className="hover:text-white transition-colors">CGV</Link>
+            <Link href="#" className="hover:text-white transition-colors">Politique de Confidentialité</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

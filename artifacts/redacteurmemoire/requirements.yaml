@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For page transitions, scroll animations, and interactive elements"
+  "react-hook-form": "For robust contact form state management"
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form"
+  "clsx": "For conditional class name merging"
+  "tailwind-merge": "For merging Tailwind classes without conflicts"
+
+images:
+  - path: "artifacts/redacteurmemoire/public/images/logo.png"
+    description: "Elegant minimalist logo for an academic writing service. Features a stylized fountain pen or open book in metallic gold on a transparent background."
+    aspect_ratio: "1:1"
+  - path: "artifacts/redacteurmemoire/public/images/hero-bg.png"
+    description: "Dark navy blue textured background with subtle gold accents, resembling a luxurious leather book cover or elegant academic stationery. Professional and trustworthy."
+    aspect_ratio: "16:9"
+  - path: "artifacts/redacteurmemoire/public/images/portrait.png"
+    description: "Professional portrait illustration of an academic writer, elegant French style, wearing a tailored navy suit, subtle gold background, trustworthy expression."
+    aspect_ratio: "3:4"
+
+notes:
+  - Expecting API hooks to be importable from @workspace/api-client-react
+  - Contact form uses POST /api/contact endpoint via useSendContactMessage

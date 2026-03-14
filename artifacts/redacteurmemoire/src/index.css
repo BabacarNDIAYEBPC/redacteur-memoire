@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  --color-background: hsl(0, 0%, 98%); /* Off-white #FAFAFA */
+  --color-foreground: hsl(210, 26%, 14%); /* Dark Slate #1A202C */
+  
+  --color-primary: hsl(211, 64%, 11%); /* Navy Blue #0A192F */
+  --color-primary-foreground: hsl(0, 0%, 100%);
+  
+  --color-secondary: hsl(40, 48%, 56%); /* Elegant Gold #C5A059 */
+  --color-secondary-foreground: hsl(211, 64%, 11%);
+  
+  --color-muted: hsl(210, 20%, 94%); /* Light Gray */
+  --color-muted-foreground: hsl(215, 16%, 47%); /* Slate Gray */
+  
+  --color-accent: hsl(40, 48%, 56%);
+  --color-accent-foreground: hsl(0, 0%, 100%);
+  
+  --color-destructive: hsl(0, 84%, 60%);
+  --color-destructive-foreground: hsl(0, 0%, 100%);
+  
+  --color-border: hsl(214, 32%, 91%);
+  --color-input: hsl(214, 32%, 91%);
+  --color-ring: hsl(40, 48%, 56%);
+  
+  --color-card: hsl(0, 0%, 100%);
+  --color-card-foreground: hsl(210, 26%, 14%);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  --background: 0 0% 98%;
+  --foreground: 210 26% 14%;
+  --primary: 211 64% 11%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 48% 56%;
+  --secondary-foreground: 211 64% 11%;
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 40 48% 56%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 40 48% 56%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 26% 14%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-secondary/30 selection:text-primary;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-primary;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Utilities for glassmorphism */
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20;
+}
+.glass-dark {
+  @apply bg-primary/90 backdrop-blur-md border border-white/10;
+}
