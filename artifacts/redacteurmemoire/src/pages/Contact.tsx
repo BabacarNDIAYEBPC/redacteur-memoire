@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Clock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -9,7 +9,34 @@ import { useSendContactMessage } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 import { applySEO } from "@/lib/seo";
 
-// Zod schema matching the ContactMessage OpenAPI schema
+const COUNTRIES = [
+  { code: "FR", flag: "🇫🇷", name: "France", dial: "+33" },
+  { code: "BE", flag: "🇧🇪", name: "Belgique", dial: "+32" },
+  { code: "CH", flag: "🇨🇭", name: "Suisse", dial: "+41" },
+  { code: "CA", flag: "🇨🇦", name: "Canada", dial: "+1" },
+  { code: "MA", flag: "🇲🇦", name: "Maroc", dial: "+212" },
+  { code: "DZ", flag: "🇩🇿", name: "Algérie", dial: "+213" },
+  { code: "TN", flag: "🇹🇳", name: "Tunisie", dial: "+216" },
+  { code: "SN", flag: "🇸🇳", name: "Sénégal", dial: "+221" },
+  { code: "CI", flag: "🇨🇮", name: "Côte d'Ivoire", dial: "+225" },
+  { code: "CM", flag: "🇨🇲", name: "Cameroun", dial: "+237" },
+  { code: "MG", flag: "🇲🇬", name: "Madagascar", dial: "+261" },
+  { code: "LU", flag: "🇱🇺", name: "Luxembourg", dial: "+352" },
+  { code: "MC", flag: "🇲🇨", name: "Monaco", dial: "+377" },
+  { code: "RE", flag: "🇷🇪", name: "La Réunion", dial: "+262" },
+  { code: "GP", flag: "🇬🇵", name: "Guadeloupe", dial: "+590" },
+  { code: "MQ", flag: "🇲🇶", name: "Martinique", dial: "+596" },
+  { code: "GF", flag: "🇬🇫", name: "Guyane", dial: "+594" },
+  { code: "MU", flag: "🇲🇺", name: "Maurice", dial: "+230" },
+  { code: "GB", flag: "🇬🇧", name: "Royaume-Uni", dial: "+44" },
+  { code: "DE", flag: "🇩🇪", name: "Allemagne", dial: "+49" },
+  { code: "ES", flag: "🇪🇸", name: "Espagne", dial: "+34" },
+  { code: "IT", flag: "🇮🇹", name: "Italie", dial: "+39" },
+  { code: "PT", flag: "🇵🇹", name: "Portugal", dial: "+351" },
+  { code: "US", flag: "🇺🇸", name: "États-Unis", dial: "+1" },
+  { code: "OTHER", flag: "🌍", name: "Autre pays", dial: "+" },
+];
+
 const contactSchema = z.object({
   name: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
   email: z.string().email("Email invalide"),
@@ -17,22 +44,26 @@ const contactSchema = z.object({
   subject: z.string().optional(),
   message: z.string().min(10, "Le message doit contenir au moins 10 caractères"),
   service: z.string().optional(),
+  pages: z.string().optional(),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function Contact() {
-  applySEO("Devis Gratuit - Aide Rédaction Académique | Rédacteur Mémoire", "Demandez votre devis gratuit pour la rédaction de votre mémoire, thèse ou rapport. Réponse rapide et confidentielle sous 24h.");
+  applySEO(
+    "Demande de Devis Gratuit - Rédaction Mémoire, Thèse, VAE | Rédacteur Mémoire",
+    "Demandez votre devis gratuit pour la rédaction de votre mémoire, thèse ou rapport. Réponse rapide et confidentielle sous 24h. Service disponible en France et pays francophones."
+  );
   const { toast } = useToast();
-  // We use URLSearchParams to pre-fill the service if passed from another page
   const [defaultService, setDefaultService] = useState("");
-  
+  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const [phoneNumber, setPhoneNumber] = useState("");
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get("service");
-    if (serviceParam) {
-      setDefaultService(serviceParam);
-    }
+    if (serviceParam) setDefaultService(serviceParam);
   }, []);
 
   const {
@@ -46,26 +77,28 @@ export function Contact() {
   });
 
   useEffect(() => {
-    if (defaultService) {
-      setValue("service", defaultService);
-    }
+    if (defaultService) setValue("service", defaultService);
   }, [defaultService, setValue]);
+
+  useEffect(() => {
+    setValue("phone", phoneNumber ? `${selectedCountry.dial} ${phoneNumber}` : "");
+  }, [phoneNumber, selectedCountry, setValue]);
 
   const contactMutation = useSendContactMessage({
     mutation: {
       onSuccess: () => {
         toast({
-          title: "Message envoyé !",
+          title: "Demande envoyée !",
           description: "Nous avons bien reçu votre demande. Nous vous répondrons dans les plus brefs délais.",
           variant: "default",
         });
         reset();
+        setPhoneNumber("");
       },
-      onError: (error) => {
-        console.error("Contact error:", error);
+      onError: () => {
         toast({
           title: "Erreur d'envoi",
-          description: "Une erreur est survenue. Veuillez réessayer ou nous contacter directement par email.",
+          description: "Une erreur est survenue. Veuillez réessayer ou nous contacter par WhatsApp.",
           variant: "destructive",
         });
       }
@@ -78,16 +111,17 @@ export function Contact() {
 
   return (
     <Layout>
-      <section className="pt-32 pb-16 bg-primary text-white">
+      {/* Header */}
+      <section className="pt-32 pb-12 bg-primary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4"
           >
-            Contactez-<span className="text-secondary italic">Nous</span>
+            Demande de <span className="text-secondary italic">Devis</span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
@@ -98,165 +132,234 @@ export function Contact() {
         </div>
       </section>
 
-      <section className="py-24 bg-gray-50">
+      {/* Main Content */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
-            {/* Contact Info */}
-            <motion.div 
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+            {/* Left: Handshake photo */}
+            <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-1 space-y-8"
+              className="lg:col-span-2 hidden lg:block"
             >
-              <div className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
-                <h3 className="text-2xl font-display font-bold text-primary mb-8">Informations Directes</h3>
-                
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-secondary flex-shrink-0">
-                      <Mail size={24} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-primary">Email</h4>
-                      <a href="mailto:redaction@redacteurmemoire.com" className="text-muted-foreground hover:text-secondary transition-colors">
-                        redaction@redacteurmemoire.com
-                      </a>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-[#25D366] flex-shrink-0">
-                      <Phone size={24} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-primary">WhatsApp / Téléphone</h4>
-                      <p className="text-muted-foreground">
-                        +33 6 XX XX XX XX
-                      </p>
-                      <p className="text-xs text-gray-400 mt-1">Lun - Sam, 9h à 19h</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-secondary flex-shrink-0">
-                      <MapPin size={24} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-primary">Zone d'intervention</h4>
-                      <p className="text-muted-foreground">
-                        France entière et pays francophones (100% en ligne)
-                      </p>
-                    </div>
-                  </div>
+              <div className="h-full rounded-3xl overflow-hidden shadow-xl relative min-h-[500px]">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/handshake.png`}
+                  alt="Collaboration et confiance - Rédacteur Mémoire"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
+                  <h3 className="text-2xl font-display font-bold mb-2">Une relation de confiance</h3>
+                  <p className="text-white/80 text-sm">Nous travaillons en totale transparence avec chaque étudiant pour garantir votre réussite.</p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Contact Form */}
-            <motion.div 
+            {/* Middle: Form */}
+            <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               className="lg:col-span-2"
             >
-              <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full -z-0" />
-                
-                <h3 className="text-2xl font-display font-bold text-primary mb-8 relative z-10">Envoyer un message</h3>
-                
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 relative z-10">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium text-foreground">Nom complet *</label>
+              <div className="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full" />
+                <h3 className="text-2xl font-display font-bold text-primary mb-6 relative z-10">
+                  Demande de devis
+                </h3>
+
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 relative z-10">
+                  {/* Nom & Prénom */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Prénom *</label>
                       <input
-                        id="name"
                         {...register("name")}
-                        className={`w-full px-4 py-3 rounded-xl bg-gray-50 border ${errors.name ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all`}
-                        placeholder="Jean Dupont"
+                        className={`w-full px-3 py-2.5 rounded-xl bg-gray-50 border text-sm ${errors.name ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all`}
+                        placeholder="Jean"
                       />
-                      {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
+                      {errors.name && <p className="text-red-500 text-xs">{errors.name.message}</p>}
                     </div>
-                    
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium text-foreground">Email *</label>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Nom *</label>
                       <input
-                        id="email"
-                        type="email"
-                        {...register("email")}
-                        className={`w-full px-4 py-3 rounded-xl bg-gray-50 border ${errors.email ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all`}
-                        placeholder="jean@exemple.com"
+                        className="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                        placeholder="Dupont"
                       />
-                      {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="phone" className="text-sm font-medium text-foreground">Téléphone</label>
-                      <input
-                        id="phone"
-                        {...register("phone")}
-                        className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                        placeholder="+33 6 00 00 00 00"
-                      />
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <label htmlFor="service" className="text-sm font-medium text-foreground">Service souhaité</label>
-                      <select
-                        id="service"
-                        {...register("service")}
-                        className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all appearance-none"
+                  {/* Téléphone avec sélecteur de pays */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Téléphone *</label>
+                    <div className="flex rounded-xl overflow-hidden border border-gray-200 bg-gray-50 focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all relative">
+                      {/* Country Selector */}
+                      <button
+                        type="button"
+                        onClick={() => setShowCountryDropdown(!showCountryDropdown)}
+                        className="flex items-center gap-1.5 px-3 py-2.5 bg-gray-100 border-r border-gray-200 hover:bg-gray-200 transition-colors flex-shrink-0 text-sm font-medium"
                       >
-                        <option value="">Sélectionnez un service...</option>
-                        <option value="Rédaction de Mémoire">Rédaction de Mémoire</option>
-                        <option value="Aide à la Thèse">Aide à la Thèse</option>
-                        <option value="Correction Simple">Correction Simple</option>
-                        <option value="Vérification Anti-plagiat">Vérification Anti-plagiat</option>
-                        <option value="Autre">Autre demande</option>
-                      </select>
+                        <span className="text-lg">{selectedCountry.flag}</span>
+                        <span className="text-gray-600">{selectedCountry.dial}</span>
+                        <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                      </button>
+                      <input
+                        type="tel"
+                        value={phoneNumber}
+                        onChange={e => setPhoneNumber(e.target.value)}
+                        className="flex-1 px-3 py-2.5 bg-transparent text-sm focus:outline-none"
+                        placeholder="06 12 34 56 78"
+                      />
+                      {/* Dropdown */}
+                      {showCountryDropdown && (
+                        <div className="absolute top-full left-0 z-50 mt-1 w-72 bg-white border border-gray-200 rounded-xl shadow-xl max-h-60 overflow-y-auto">
+                          {COUNTRIES.map(c => (
+                            <button
+                              key={c.code}
+                              type="button"
+                              onClick={() => { setSelectedCountry(c); setShowCountryDropdown(false); }}
+                              className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 text-left text-sm"
+                            >
+                              <span className="text-lg">{c.flag}</span>
+                              <span className="flex-1 font-medium text-gray-700">{c.name}</span>
+                              <span className="text-gray-400 text-xs">{c.dial}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="subject" className="text-sm font-medium text-foreground">Sujet / Domaine d'études</label>
+                  {/* Email */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-foreground uppercase tracking-wide">E-mail *</label>
                     <input
-                      id="subject"
-                      {...register("subject")}
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                      placeholder="Ex: Droit des affaires, Marketing digital..."
+                      type="email"
+                      {...register("email")}
+                      className={`w-full px-3 py-2.5 rounded-xl bg-gray-50 border text-sm ${errors.email ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all`}
+                      placeholder="jean@exemple.com"
+                    />
+                    {errors.email && <p className="text-red-500 text-xs">{errors.email.message}</p>}
+                  </div>
+
+                  {/* Type de prestation */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Type de prestation *</label>
+                    <select
+                      {...register("service")}
+                      className="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                    >
+                      <option value="">Sélectionnez...</option>
+                      <option value="Rédaction de Mémoire">Rédaction de Mémoire</option>
+                      <option value="Aide à la Thèse">Aide à la Thèse</option>
+                      <option value="TFE Infirmier">TFE Infirmier</option>
+                      <option value="VAE">VAE (Validation des Acquis)</option>
+                      <option value="Rapport de Stage">Rapport de Stage</option>
+                      <option value="Article Scientifique">Article Scientifique</option>
+                      <option value="Correction & Relecture">Correction & Relecture</option>
+                      <option value="Vérification Anti-plagiat">Vérification Anti-plagiat</option>
+                      <option value="Reformulation">Reformulation / Paraphrase</option>
+                      <option value="Traduction">Traduction Académique</option>
+                      <option value="Autre">Autre demande</option>
+                    </select>
+                  </div>
+
+                  {/* Nombre de pages */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Nombre de pages</label>
+                    <input
+                      {...register("pages")}
+                      type="number"
+                      min="1"
+                      className="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                      placeholder="Ex: 50"
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium text-foreground">Détails de votre projet *</label>
+                  {/* Votre demande */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Votre demande *</label>
                     <textarea
-                      id="message"
                       {...register("message")}
-                      rows={5}
-                      className={`w-full px-4 py-3 rounded-xl bg-gray-50 border ${errors.message ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all resize-none`}
-                      placeholder="Décrivez votre besoin (nombre de pages, délai souhaité, contraintes particulières...)"
+                      rows={4}
+                      className={`w-full px-3 py-2.5 rounded-xl bg-gray-50 border text-sm ${errors.message ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all resize-none`}
+                      placeholder="Décrivez votre projet, délai souhaité, contraintes particulières..."
                     />
-                    {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
+                    {errors.message && <p className="text-red-500 text-xs">{errors.message.message}</p>}
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting || contactMutation.isPending}
-                    className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full py-3.5 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting || contactMutation.isPending ? (
-                      "Envoi en cours..."
-                    ) : (
-                      <>Envoyer la demande <Send size={20} /></>
+                    {isSubmitting || contactMutation.isPending ? "Envoi en cours..." : (
+                      <><Send size={16} /> Envoyer ma demande</>
                     )}
                   </button>
-                  <p className="text-center text-xs text-muted-foreground mt-4">
+                  <p className="text-center text-xs text-muted-foreground">
                     Vos données sont confidentielles et ne seront jamais partagées.
                   </p>
                 </form>
               </div>
             </motion.div>
 
+            {/* Right: Horaires + Contact */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="lg:col-span-1 space-y-6"
+            >
+              {/* Horaires */}
+              <div className="bg-primary text-white p-6 rounded-3xl shadow-lg">
+                <div className="flex items-center gap-2 mb-5">
+                  <Clock size={20} className="text-secondary" />
+                  <h3 className="text-xl font-display font-bold">Horaire</h3>
+                </div>
+                <div className="space-y-4 text-sm">
+                  <div>
+                    <p className="font-semibold text-secondary">Du Lundi au Vendredi :</p>
+                    <p className="text-white/80">De 9H à 19H</p>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-secondary">Samedi :</p>
+                    <p className="text-white/80">De 10H à 15H</p>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-secondary">Dimanche :</p>
+                    <p className="text-white/50 italic">Fermé</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contacts */}
+              <div className="bg-white p-6 rounded-3xl shadow-lg border border-gray-100 space-y-4">
+                <h3 className="text-xl font-display font-bold text-primary">Contacts</h3>
+                <a href="tel:+33661956495" className="flex items-start gap-3 group">
+                  <Phone size={16} className="text-secondary mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground group-hover:text-secondary transition-colors">+33 06 61 95 64 95</span>
+                </a>
+                <a href="mailto:redaction@redacteurmemoire.com" className="flex items-start gap-3 group">
+                  <Mail size={16} className="text-secondary mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground group-hover:text-secondary transition-colors break-all">redaction@redacteurmemoire.com</span>
+                </a>
+                <div className="flex items-start gap-3">
+                  <MapPin size={16} className="text-secondary mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground">10 Rue Penthièvre<br/>Paris 75008</span>
+                </div>
+                {/* WhatsApp direct */}
+                <a
+                  href="https://wa.me/33661956495?text=Bonjour%2C%20je%20souhaite%20un%20devis"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 rounded-xl text-sm font-bold hover:bg-[#22c55e] transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                  Contacter sur WhatsApp
+                </a>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
