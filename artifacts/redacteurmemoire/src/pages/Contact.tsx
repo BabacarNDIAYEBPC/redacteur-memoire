@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, Clock } from "lucide-react";
@@ -173,6 +173,18 @@ export function Contact() {
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countrySearch, setCountrySearch] = useState("");
+  const countryDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (countryDropdownRef.current && !countryDropdownRef.current.contains(e.target as Node)) {
+        setShowCountryDropdown(false);
+        setCountrySearch("");
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -307,7 +319,8 @@ export function Contact() {
                   {/* Téléphone avec sélecteur de pays */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Téléphone *</label>
-                    <div className="flex rounded-xl overflow-hidden border border-gray-200 bg-gray-50 focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all relative">
+                    <div ref={countryDropdownRef} className="relative">
+                    <div className="flex rounded-xl border border-gray-200 bg-gray-50 focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all overflow-hidden">
                       {/* Country Selector */}
                       <button
                         type="button"
@@ -325,7 +338,8 @@ export function Contact() {
                         className="flex-1 px-3 py-2.5 bg-transparent text-sm focus:outline-none"
                         placeholder="06 12 34 56 78"
                       />
-                      {/* Dropdown */}
+                    </div>
+                      {/* Dropdown — outside overflow-hidden */}
                       {showCountryDropdown && (
                         <div className="absolute top-full left-0 z-50 mt-1 w-80 bg-white border border-gray-200 rounded-xl shadow-xl">
                           <div className="p-2 border-b border-gray-100">

@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText } from "lucide-react";
+import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { applySEO } from "@/lib/seo";
+import { useSendContactMessage } from "@workspace/api-client-react";
+import { useToast } from "@/hooks/use-toast";
 
 const memoireTypes = [
   { title: "Mémoire DSCG", path: "/memoire-dscg" },
@@ -63,6 +66,28 @@ const services = [
 
 export function Home() {
   applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique France", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques en France. Zéro plagiat, confidentialité garantie.");
+
+  const { toast } = useToast();
+  const [quickForm, setQuickForm] = useState({ name: "", email: "", service: "", message: "" });
+  const [quickSent, setQuickSent] = useState(false);
+
+  const contactMutation = useSendContactMessage({
+    mutation: {
+      onSuccess: () => {
+        setQuickSent(true);
+        setQuickForm({ name: "", email: "", service: "", message: "" });
+        toast({ title: "Message envoyé !", description: "Nous vous répondrons sous 24h." });
+      },
+      onError: () => {
+        toast({ title: "Erreur", description: "Veuillez réessayer ou nous contacter par WhatsApp.", variant: "destructive" });
+      }
+    }
+  });
+
+  const handleQuickSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    contactMutation.mutate({ data: { firstName: quickForm.name, lastName: "", email: quickForm.email, service: quickForm.service, message: quickForm.message, phone: "" } });
+  };
 
   return (
     <Layout>
@@ -351,6 +376,145 @@ export function Home() {
             >
               Voir tous nos services
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Formulaire de Contact */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left info */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <div>
+                <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-4">
+                  Demandez votre devis <span className="text-secondary italic">gratuit</span>
+                </h2>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Décrivez votre projet en quelques mots — notre équipe vous répond sous 24h avec une offre personnalisée et sans engagement.
+                </p>
+              </div>
+              <div className="space-y-4">
+                {[
+                  { icon: <CheckCircle className="w-5 h-5 text-secondary" />, text: "Devis gratuit et sans engagement" },
+                  { icon: <Shield className="w-5 h-5 text-secondary" />, text: "100% confidentiel — vos données sont protégées" },
+                  { icon: <Clock className="w-5 h-5 text-secondary" />, text: "Réponse garantie sous 24h" },
+                  { icon: <GraduationCap className="w-5 h-5 text-secondary" />, text: "Rédacteurs experts Master & Doctorat" },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    {item.icon}
+                    <span className="text-gray-700">{item.text}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                  <span className="text-2xl">📱</span>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide font-semibold mb-0.5">Préférez WhatsApp ?</p>
+                  <a href="https://wa.me/33661956495" target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:text-secondary transition-colors">
+                    +33 6 61 95 64 95
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: Form */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100 shadow-sm">
+                {quickSent ? (
+                  <div className="text-center py-8">
+                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <CheckCircle className="w-8 h-8 text-green-600" />
+                    </div>
+                    <h3 className="text-xl font-bold text-primary mb-2">Message envoyé !</h3>
+                    <p className="text-muted-foreground mb-6">Nous vous répondons sous 24h ouvrables.</p>
+                    <button onClick={() => setQuickSent(false)} className="text-secondary font-semibold hover:underline text-sm">
+                      Envoyer un autre message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleQuickSubmit} className="space-y-4">
+                    <h3 className="text-xl font-display font-bold text-primary mb-2">Votre projet en 1 minute</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">Nom complet *</label>
+                        <input
+                          type="text"
+                          required
+                          value={quickForm.name}
+                          onChange={e => setQuickForm(f => ({ ...f, name: e.target.value }))}
+                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                          placeholder="Jean Dupont"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">E-mail *</label>
+                        <input
+                          type="email"
+                          required
+                          value={quickForm.email}
+                          onChange={e => setQuickForm(f => ({ ...f, email: e.target.value }))}
+                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                          placeholder="jean@exemple.com"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">Type de prestation *</label>
+                      <select
+                        required
+                        value={quickForm.service}
+                        onChange={e => setQuickForm(f => ({ ...f, service: e.target.value }))}
+                        className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                      >
+                        <option value="">Sélectionnez...</option>
+                        <option>Rédaction de Mémoire</option>
+                        <option>Aide à la Thèse</option>
+                        <option>TFE Infirmier</option>
+                        <option>VAE (Validation des Acquis)</option>
+                        <option>Rapport de Stage</option>
+                        <option>Article Scientifique</option>
+                        <option>Correction & Relecture</option>
+                        <option>Autre demande</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">Votre message *</label>
+                      <textarea
+                        required
+                        value={quickForm.message}
+                        onChange={e => setQuickForm(f => ({ ...f, message: e.target.value }))}
+                        rows={4}
+                        className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all resize-none"
+                        placeholder="Décrivez votre projet, le délai souhaité, le nombre de pages..."
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={contactMutation.isPending}
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 disabled:opacity-60 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                    >
+                      <Send className="w-4 h-4" />
+                      {contactMutation.isPending ? "Envoi en cours..." : "Envoyer ma demande"}
+                    </button>
+                    <p className="text-xs text-center text-muted-foreground">
+                      En soumettant ce formulaire, vous acceptez notre politique de confidentialité.
+                    </p>
+                  </form>
+                )}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
