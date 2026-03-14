@@ -89,24 +89,12 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/logo.png`} 
-                alt="Logo" 
-                className="w-6 h-6 object-contain"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                  (e.target as HTMLImageElement).parentElement!.innerHTML = '<span class="text-secondary font-display font-bold text-xl">R</span>';
-                }}
-              />
-            </div>
-            <span className={cn(
-              "font-display font-bold text-xl tracking-wide",
-              isScrolled || mobileMenuOpen ? "text-primary" : "text-primary md:text-white"
-            )}>
-              Rédacteur<span className="text-secondary">Mémoire</span>
-            </span>
+          <Link href="/" className="flex items-center group hover:opacity-90 transition-opacity">
+            <img
+              src={`${import.meta.env.BASE_URL}images/logo.png`}
+              alt="Rédacteur Mémoire"
+              className="h-14 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Nav */}

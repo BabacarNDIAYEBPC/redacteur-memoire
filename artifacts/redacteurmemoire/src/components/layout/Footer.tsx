@@ -8,17 +8,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
-                <img 
-                  src={`${import.meta.env.BASE_URL}images/logo.png`} 
-                  alt="Logo" 
-                  className="w-6 h-6 object-contain filter brightness-0"
-                />
-              </div>
-              <span className="font-display font-bold text-xl tracking-wide">
-                Rédacteur<span className="text-secondary">Mémoire</span>
-              </span>
+            <Link href="/" className="inline-flex hover:opacity-90 transition-opacity">
+              <img
+                src={`${import.meta.env.BASE_URL}images/logo.png`}
+                alt="Rédacteur Mémoire"
+                className="h-14 w-auto object-contain brightness-0 invert"
+              />
             </Link>
             <p className="text-white/70 text-sm leading-relaxed">
               Service professionnel d'accompagnement à la rédaction académique en France. Excellence, confidentialité et respect des délais garantis.
