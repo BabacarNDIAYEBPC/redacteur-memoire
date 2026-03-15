@@ -105,7 +105,7 @@ export function Home() {
         </div>
 
         {/* Carte texte sous la photo */}
-        <div className="relative z-10 -mt-4 bg-white rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.07)] px-5 pt-6 pb-10 space-y-4">
+        <div className="relative z-10 -mt-52 bg-white rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.07)] px-5 pt-6 pb-10 space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
