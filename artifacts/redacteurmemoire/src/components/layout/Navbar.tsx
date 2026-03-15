@@ -75,7 +75,7 @@ export function Navbar() {
                 <span className="text-sm font-semibold tracking-wide">redaction@redacteurmemoire.com</span>
               </a>
             </div>
-            <a href="https://wa.me/33661956495?text=Bonjour%2C%20je%20souhaite%20un%20devis" target="_blank" rel="noopener noreferrer" className="bg-secondary text-primary text-sm font-bold px-4 py-1.5 rounded-full hover:bg-white transition-colors">
+            <a href="#devis" onClick={(e) => { e.preventDefault(); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }} className="bg-secondary text-primary text-sm font-bold px-4 py-1.5 rounded-full hover:bg-white transition-colors cursor-pointer">
               Demander un devis →
             </a>
           </div>
@@ -208,15 +208,16 @@ export function Navbar() {
                 )}
               </Link>
             ))}
-            <Link 
-              href="/contact" 
+            <a 
+              href="#devis"
+              onClick={(e) => { e.preventDefault(); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }}
               className={cn(
-                "px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5",
+                "px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer",
                 "bg-primary text-white hover:bg-primary/90"
               )}
             >
               Devis Gratuit
-            </Link>
+            </a>
           </nav>
 
           {/* Phone number — mobile only */}
@@ -306,13 +307,13 @@ export function Navbar() {
                   {link.name}
                 </Link>
               ))}
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 text-center px-5 py-3 rounded-xl bg-primary text-white font-medium shadow-md"
+              <a
+                href="#devis"
+                onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="mt-4 text-center px-5 py-3 rounded-xl bg-primary text-white font-medium shadow-md cursor-pointer"
               >
                 Demander un devis
-              </Link>
+              </a>
             </div>
           </motion.nav>
         )}

@@ -68,14 +68,14 @@ export function Home() {
   applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique France", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques en France. Zéro plagiat, confidentialité garantie.");
 
   const { toast } = useToast();
-  const [quickForm, setQuickForm] = useState({ name: "", email: "", service: "", message: "" });
+  const [quickForm, setQuickForm] = useState({ name: "", email: "", phone: "", pages: "", service: "", message: "" });
   const [quickSent, setQuickSent] = useState(false);
 
   const contactMutation = useSendContactMessage({
     mutation: {
       onSuccess: () => {
         setQuickSent(true);
-        setQuickForm({ name: "", email: "", service: "", message: "" });
+        setQuickForm({ name: "", email: "", phone: "", pages: "", service: "", message: "" });
         toast({ title: "Message envoyé !", description: "Nous vous répondrons sous 24h." });
       },
       onError: () => {
@@ -86,7 +86,8 @@ export function Home() {
 
   const handleQuickSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    contactMutation.mutate({ data: { firstName: quickForm.name, lastName: "", email: quickForm.email, service: quickForm.service, message: quickForm.message, phone: "" } });
+    const pagesInfo = quickForm.pages ? `\n\nNombre de pages souhaité : ${quickForm.pages}` : "";
+    contactMutation.mutate({ data: { firstName: quickForm.name, lastName: "", email: quickForm.email, service: quickForm.service, message: quickForm.message + pagesInfo, phone: quickForm.phone } });
   };
 
   return (
@@ -120,12 +121,13 @@ export function Home() {
           </p>
 
           <div className="flex flex-col gap-2">
-            <Link
-              href="/contact"
-              className="w-full py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm text-center flex items-center justify-center gap-2"
+            <a
+              href="#devis"
+              onClick={(e) => { e.preventDefault(); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }}
+              className="w-full py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm text-center flex items-center justify-center gap-2 cursor-pointer"
             >
               Demander un devis gratuit <ArrowRight size={15} />
-            </Link>
+            </a>
             <Link
               href="/services"
               className="w-full py-3 rounded-xl border-2 border-primary/40 text-primary font-semibold text-sm text-center bg-white/60 backdrop-blur-sm"
@@ -169,13 +171,14 @@ export function Home() {
                   avec validation et confidentialité garanties. Délais express disponibles.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                  <Link
-                    href="/contact"
-                    className="px-7 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center hover:bg-primary hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group"
+                  <a
+                    href="#devis"
+                    onClick={(e) => { e.preventDefault(); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }}
+                    className="px-7 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center hover:bg-primary hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
                   >
                     Demander un devis gratuit
                     <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                  </a>
                   <Link
                     href="/services"
                     className="px-7 py-4 rounded-xl border border-primary/30 text-primary font-medium text-base text-center hover:bg-primary/5 transition-all duration-300"
@@ -418,7 +421,7 @@ export function Home() {
       </section>
 
       {/* Section Formulaire de Contact */}
-      <section className="py-24 bg-white">
+      <section id="devis" className="py-24 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left info */}
@@ -504,6 +507,31 @@ export function Home() {
                           onChange={e => setQuickForm(f => ({ ...f, email: e.target.value }))}
                           className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
                           placeholder="jean@exemple.com"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">Téléphone *</label>
+                        <input
+                          type="tel"
+                          required
+                          value={quickForm.phone}
+                          onChange={e => setQuickForm(f => ({ ...f, phone: e.target.value }))}
+                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                          placeholder="06 12 34 56 78"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">Nombre de pages *</label>
+                        <input
+                          type="number"
+                          required
+                          min="1"
+                          value={quickForm.pages}
+                          onChange={e => setQuickForm(f => ({ ...f, pages: e.target.value }))}
+                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                          placeholder="30"
                         />
                       </div>
                     </div>
