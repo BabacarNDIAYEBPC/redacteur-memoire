@@ -45,7 +45,7 @@ const articles = [
 ];
 
 export function Blog() {
-  applySEO("Blog - Conseils Rédaction Mémoire et Thèse | Rédacteur Mémoire", "Retrouvez tous nos conseils, astuces et méthodologies pour réussir la rédaction de votre mémoire, thèse ou rapport de stage.");
+  applySEO("Blog - Conseils Rédaction Mémoire et Thèse | Rédacteur Mémoire", "Retrouvez tous nos conseils, astuces et méthodologies pour réussir la rédaction de votre mémoire, thèse ou rapport de stage.", "/blog");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white">

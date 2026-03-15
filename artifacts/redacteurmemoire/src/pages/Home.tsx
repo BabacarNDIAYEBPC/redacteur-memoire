@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
-import { applySEO } from "@/lib/seo";
+import { applySEO, applyStructuredData } from "@/lib/seo";
 import { useSendContactMessage } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -65,7 +65,15 @@ const services = [
 ];
 
 export function Home() {
-  applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique France", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques en France. Zéro plagiat, confidentialité garantie.");
+  applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique France", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques en France. Zéro plagiat, confidentialité garantie. Devis gratuit sous 24h.", "/");
+
+  applyStructuredData({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Rédacteur Mémoire",
+    "url": "https://www.redacteurmemoire.com",
+    "description": "Service professionnel d'aide à la rédaction de mémoires, thèses, VAE et travaux académiques en France."
+  });
 
   const { toast } = useToast();
   const [quickForm, setQuickForm] = useState({ name: "", email: "", phone: "", pages: "", service: "", message: "" });

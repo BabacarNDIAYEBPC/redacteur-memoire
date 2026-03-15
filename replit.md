@@ -94,3 +94,18 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+## SEO Implementation
+
+All 22 public pages have complete SEO coverage:
+
+- **Meta tags**: Title, description, canonical URL, Open Graph (title, description, image, url, locale fr_FR), Twitter Cards (summary_large_image)
+- **Structured data (JSON-LD)**: ProfessionalService schema in index.html (organization info, services, ratings), FAQPage schema on all memoire/service pages via MemoireTemplate, WebSite schema on home page
+- **robots.txt**: Allows all crawlers + explicitly allows AI bots (GPTBot, PerplexityBot, ClaudeBot, ChatGPT-User, Google-Extended, Amazonbot, CCBot, Bytespider)
+- **sitemap.xml**: 22 URLs with lastmod dates, proper priorities
+- **llms.txt**: Full site description for AI engine consumption (services, tarifs, contact, all page URLs)
+- **.well-known/ai-plugin.json**: AI plugin manifest for OpenAI/Perplexity discoverability
+- **SEO function**: `applySEO(title, description, path)` in `src/lib/seo.ts` handles all meta tags dynamically; `applyStructuredData(data)` injects JSON-LD
+
+### Pages (22 public)
+Home `/`, Services `/services`, Tarifs `/tarifs`, À Propos `/a-propos`, Blog `/blog`, Contact `/contact`, 10 memoire pages (`/memoire-dscg`, `/memoire-dec`, `/memoire-finance`, `/memoire-marketing`, `/memoire-psychologie`, `/memoire-management`, `/memoire-educateur-specialise`, `/memoire-rh`, `/tfe-infirmier`, `/memoire-communication`), Rapport de Stage `/rapport-de-stage`, Article Scientifique `/article-scientifique`, VAE `/vae`, PowerPoint Soutenance `/powerpoint-soutenance`, Pitch Soutenance `/pitch-soutenance`, Coaching Soutenance `/coaching-soutenance`

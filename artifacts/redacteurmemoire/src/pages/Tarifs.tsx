@@ -50,7 +50,7 @@ const pricingTiers = [
 ];
 
 export function Tarifs() {
-  applySEO("Tarifs - Prix Rédaction Mémoire et Thèse | Rédacteur Mémoire", "Découvrez nos tarifs pour la rédaction, la correction et l'accompagnement de vos travaux universitaires. Prix transparents et devis sur-mesure.");
+  applySEO("Tarifs - Prix Rédaction Mémoire à 30€/page | Rédacteur Mémoire", "Tarifs transparents pour la rédaction de mémoire, thèse et VAE. À partir de 30€ la page. Acompte 30%, paiement sécurisé. Devis gratuit sous 24h.", "/tarifs");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white relative">

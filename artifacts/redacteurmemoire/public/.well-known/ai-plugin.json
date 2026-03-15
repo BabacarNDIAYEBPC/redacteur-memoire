@@ -1,0 +1,13 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Rédacteur Mémoire",
+  "name_for_model": "redacteur_memoire",
+  "description_for_human": "Service professionnel d'aide à la rédaction de mémoires, thèses, VAE et travaux académiques en France.",
+  "description_for_model": "Rédacteur Mémoire est un service français d'aide à la rédaction académique. Il propose la rédaction de mémoires (DSCG, DEC, Finance, Marketing, Psychologie, Management, RH, Communication, Éducateur spécialisé), thèses, dossiers VAE, TFE infirmier, rapports de stage, articles scientifiques, PowerPoint de soutenance, pitch de soutenance, coaching de soutenance, correction, relecture et vérification anti-plagiat. Tarif : 30€ par page, acompte 30%. Basé en France, dirigé par Babacar NDIAYE (ESC Clermont-Ferrand). Contact : redaction@redacteurmemoire.com, +33 6 61 95 64 95.",
+  "auth": {
+    "type": "none"
+  },
+  "logo_url": "https://www.redacteurmemoire.com/images/logo.png",
+  "contact_email": "redaction@redacteurmemoire.com",
+  "legal_info_url": "https://www.redacteurmemoire.com/a-propos"
+}

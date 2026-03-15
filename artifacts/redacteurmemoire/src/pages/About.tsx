@@ -4,7 +4,7 @@ import { Award, Target, Users, GraduationCap, MapPin, Clock, BookOpen, CheckCirc
 import { applySEO } from "@/lib/seo";
 
 export function About() {
-  applySEO("À Propos - Babacar NDIAYE, Expert Rédaction Académique | Rédacteur Mémoire", "Découvrez Babacar NDIAYE, rédacteur expert diplômé ESC Clermont-Ferrand, spécialiste de la rédaction de mémoires, thèses, VAE et TFE infirmier en France.");
+  applySEO("À Propos - Babacar NDIAYE, Expert Rédaction Académique | Rédacteur Mémoire", "Découvrez Babacar NDIAYE, rédacteur expert diplômé ESC Clermont-Ferrand, spécialiste de la rédaction de mémoires, thèses, VAE et TFE infirmier en France.", "/a-propos");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white">

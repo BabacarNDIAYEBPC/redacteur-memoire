@@ -96,7 +96,7 @@ const allServices = [
 ];
 
 export function Services() {
-  applySEO("Nos Services - Rédaction Mémoire, Thèse, VAE, TFE | Rédacteur Mémoire", "Découvrez tous nos services d'aide à la rédaction académique : mémoire, thèse, VAE, rapport de stage, correction, anti-plagiat.");
+  applySEO("Nos Services - Rédaction Mémoire, Thèse, VAE, TFE | Rédacteur Mémoire", "Découvrez tous nos services d'aide à la rédaction académique : mémoire, thèse, VAE, TFE infirmier, rapport de stage, PowerPoint soutenance, correction, anti-plagiat.", "/services");
   return (
     <Layout>
       {/* Page Header */}

@@ -165,7 +165,8 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 export function Contact() {
   applySEO(
     "Demande de Devis Gratuit - Rédaction Mémoire, Thèse, VAE | Rédacteur Mémoire",
-    "Demandez votre devis gratuit pour la rédaction de votre mémoire, thèse ou rapport. Réponse rapide et confidentielle sous 24h. Service disponible en France et pays francophones."
+    "Demandez votre devis gratuit pour la rédaction de votre mémoire, thèse ou rapport. Réponse rapide et confidentielle sous 24h. Service disponible en France et pays francophones.",
+    "/contact"
   );
   const { toast } = useToast();
   const [formSent, setFormSent] = useState(false);

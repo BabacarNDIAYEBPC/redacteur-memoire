@@ -1,16 +1,79 @@
 import { useEffect } from "react";
 
-export function applySEO(title: string, description: string) {
+const SITE_URL = "https://www.redacteurmemoire.com";
+const SITE_NAME = "Rédacteur Mémoire";
+const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
+
+interface SEOOptions {
+  title: string;
+  description: string;
+  path?: string;
+  type?: "website" | "article";
+  ogImage?: string;
+}
+
+function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
+  let el = document.querySelector(`meta[${attr}="${name}"]`);
+  if (el) {
+    el.setAttribute("content", content);
+  } else {
+    const m = document.createElement("meta");
+    m.setAttribute(attr, name);
+    m.content = content;
+    document.head.appendChild(m);
+  }
+}
+
+function setLink(rel: string, href: string) {
+  let el = document.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
+  if (el) {
+    el.href = href;
+  } else {
+    const l = document.createElement("link");
+    l.rel = rel;
+    l.href = href;
+    document.head.appendChild(l);
+  }
+}
+
+export function applySEO(title: string, description: string, path?: string) {
   useEffect(() => {
     document.title = title;
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', description);
-    } else {
-      const m = document.createElement('meta');
-      m.name = 'description';
-      m.content = description;
-      document.head.appendChild(m);
+
+    const canonical = path ? `${SITE_URL}${path}` : SITE_URL;
+
+    setMeta("description", description);
+    setLink("canonical", canonical);
+
+    setMeta("og:title", title, "property");
+    setMeta("og:description", description, "property");
+    setMeta("og:url", canonical, "property");
+    setMeta("og:type", "website", "property");
+    setMeta("og:site_name", SITE_NAME, "property");
+    setMeta("og:image", DEFAULT_OG_IMAGE, "property");
+    setMeta("og:locale", "fr_FR", "property");
+
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", description);
+    setMeta("twitter:image", DEFAULT_OG_IMAGE);
+
+    setMeta("robots", "index, follow");
+  }, [title, description, path]);
+}
+
+export function applyStructuredData(data: Record<string, unknown>) {
+  useEffect(() => {
+    let script = document.querySelector('script[data-seo-ld]') as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.setAttribute("data-seo-ld", "true");
+      document.head.appendChild(script);
     }
-  }, [title, description]);
+    script.textContent = JSON.stringify(data);
+    return () => {
+      script?.remove();
+    };
+  }, [JSON.stringify(data)]);
 }

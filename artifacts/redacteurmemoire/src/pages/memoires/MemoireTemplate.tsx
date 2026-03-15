@@ -1,8 +1,9 @@
-import { useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { BookOpen, CheckCircle, Shield, Clock, GraduationCap, ArrowRight, MessageCircle } from "lucide-react";
+import { applySEO, applyStructuredData } from "@/lib/seo";
+import { useLocation } from "wouter";
 
 interface MemoireTemplateProps {
   title: string;
@@ -15,22 +16,24 @@ interface MemoireTemplateProps {
 }
 
 export function MemoireTemplate({ title, metaDescription, h1, type, introduction, services, faqs }: MemoireTemplateProps) {
-  useEffect(() => {
-    document.title = title;
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', metaDescription);
-    } else {
-      const m = document.createElement('meta');
-      m.name = 'description';
-      m.content = metaDescription;
-      document.head.appendChild(m);
-    }
-  }, [title, metaDescription]);
+  const [location] = useLocation();
+  applySEO(title, metaDescription, location);
+
+  applyStructuredData({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  });
 
   return (
     <Layout>
-      {/* Hero Section */}
       <section className="pt-24 md:pt-32 pb-12 md:pb-16 bg-primary text-white relative overflow-hidden">
         <div className="absolute right-0 top-0 opacity-10 pointer-events-none hidden md:block">
           <BookOpen className="w-96 h-96 -translate-y-20 translate-x-20" />
@@ -68,14 +71,12 @@ export function MemoireTemplate({ title, metaDescription, h1, type, introduction
         </div>
       </section>
 
-      {/* Introduction */}
       <section className="py-20 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg text-muted-foreground leading-relaxed">
           {introduction}
         </div>
       </section>
 
-      {/* Nos Services */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-12 text-center">
@@ -102,7 +103,6 @@ export function MemoireTemplate({ title, metaDescription, h1, type, introduction
         </div>
       </section>
 
-      {/* Pourquoi nous choisir */}
       <section className="py-20 bg-primary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-16 text-center">
@@ -134,7 +134,6 @@ export function MemoireTemplate({ title, metaDescription, h1, type, introduction
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="py-20 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-12 text-center">
@@ -154,7 +153,6 @@ export function MemoireTemplate({ title, metaDescription, h1, type, introduction
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-24 relative overflow-hidden bg-primary">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 z-0" />
