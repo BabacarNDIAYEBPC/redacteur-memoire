@@ -1,13 +1,10 @@
 import PDFDocument from "pdfkit";
 import path from "path";
-import { fileURLToPath } from "url";
 import fs from "fs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-const IMAGES_DIR = path.join(
-  __dirname,
-  "../../../redacteurmemoire/public/images"
+const IMAGES_DIR = path.resolve(
+  process.cwd(),
+  "artifacts/redacteurmemoire/public/images"
 );
 
 const COLORS = {
