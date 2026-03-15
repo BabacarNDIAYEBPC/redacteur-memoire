@@ -101,39 +101,36 @@ export function Home() {
           className="absolute inset-0 w-full h-full object-cover object-left"
         />
 
-        {/* Dégradé : transparent en haut (visages visibles) → blanc en bas (texte lisible) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-white" />
+        {/* Dégradé : transparent en haut → blanc en bas à partir du milieu */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[45%] to-white" />
 
-        {/* Texte compact ancré en bas — boutons visibles sans scroller */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-6 space-y-2.5 z-10">
+        {/* Texte ancré en bas — commence à mi-image */}
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-5 space-y-2 z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
           </div>
 
           <h1 className="text-2xl font-display font-bold text-primary leading-tight">
-            Rédaction de mémoire<br />
-            <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
+            Rédaction de mémoire <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
           </h1>
 
-          <p className="text-sm text-gray-600 leading-snug">
-            Aide à la rédaction — mémoires, thèses, TFE, VAE.{" "}
-            <strong className="text-primary">+500 travaux rédigés</strong>, confidentialité garantie.
+          <p className="text-xs text-[#1a6fb5] font-semibold italic">
+            Taux de plagiat garanti &lt; 5% — +500 travaux rédigés
           </p>
 
-          <div className="flex flex-col gap-2.5 pt-1">
+          <div className="flex gap-2.5">
             <Link
               href="/contact"
-              className="px-6 py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm text-center flex items-center justify-center gap-2"
+              className="flex-1 py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm text-center flex items-center justify-center gap-1.5"
             >
-              Demander un devis gratuit
-              <ArrowRight size={16} />
+              Devis gratuit <ArrowRight size={15} />
             </Link>
             <Link
               href="/services"
-              className="px-6 py-3 rounded-xl border-2 border-primary/30 text-primary font-medium text-sm text-center"
+              className="flex-1 py-3.5 rounded-xl border-2 border-primary/30 text-primary font-semibold text-sm text-center"
             >
-              Découvrir nos services
+              Nos services
             </Link>
           </div>
         </div>
