@@ -79,8 +79,23 @@ function email1_notification(data: { name: string; email: string; phone?: string
   `);
 }
 
-function email2_welcome(name: string, service: string, devisNum: string): string {
+function email2_welcome(name: string, service: string, devisNum: string, wantsCallback: boolean): string {
   const firstName = name.split(" ")[0];
+  const callbackBlock = wantsCallback
+    ? `<div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 24px 28px; margin-bottom: 24px; text-align: center;">
+        <p style="font-size: 32px; margin: 0 0 8px;">📞</p>
+        <p style="margin: 0 0 8px; font-weight: 700; color: #166534; font-size: 16px;">Babacar va vous appeler dans les 24h</p>
+        <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6;">
+          Notre expert vous contactera personnellement pour répondre à toutes vos questions, 
+          affiner votre projet et convenir ensemble des modalités de démarrage.
+        </p>
+      </div>`
+    : `<div style="background: #eff6ff; border-radius: 14px; padding: 20px 24px; margin-bottom: 24px; text-align: center;">
+        <p style="margin: 0 0 10px; color: #374151; font-size: 14px; line-height: 1.6;">
+          Une question sur votre devis ? Nous sommes disponibles immédiatement sur WhatsApp ou par email.
+        </p>
+        <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px;">💬 Nous rejoindre sur WhatsApp</a>
+      </div>`;
   return emailBase(`
     <h2 style="color: #0f2862; font-size: 22px; margin: 0 0 8px;">Bonjour ${firstName}, votre devis est prêt ✅</h2>
     <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px; font-style: italic;">Devis n° ${devisNum} — ${service || "Projet académique"}</p>
@@ -90,14 +105,7 @@ function email2_welcome(name: string, service: string, devisNum: string): string
       Vous y trouverez le détail complet de notre accompagnement pour votre <strong>${service || "projet académique"}</strong>.
     </p>
 
-    <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 24px 28px; margin-bottom: 24px; text-align: center;">
-      <p style="font-size: 32px; margin: 0 0 8px;">📞</p>
-      <p style="margin: 0 0 8px; font-weight: 700; color: #166534; font-size: 16px;">Babacar va vous appeler dans les 24h</p>
-      <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6;">
-        Notre expert vous contactera personnellement pour répondre à toutes vos questions, 
-        affiner votre projet et convenir ensemble des modalités de démarrage.
-      </p>
-    </div>
+    ${callbackBlock}
 
     <div style="background: #eff6ff; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px;">
       <p style="margin: 0 0 10px; font-weight: 700; color: #0f2862; font-size: 14px;">Ce que contient votre devis :</p>
@@ -237,6 +245,8 @@ router.post("/contact", async (req, res) => {
   }
 
   const { name, email, phone, subject, message, service } = parsed.data;
+  const wantsCallback = message.startsWith("[📞 DEMANDE DE RAPPEL");
+  const cleanMessage = wantsCallback ? message.replace(/^\[📞 DEMANDE DE RAPPEL TÉLÉPHONIQUE\]\n\n/, "") : message;
   const phoneClean = phone ? cleanPhone(phone) : "";
   const waLink = phoneClean ? `https://wa.me/${phoneClean}?text=${WA_TEMPLATE}` : null;
   const transporter = createTransporter();
@@ -251,7 +261,7 @@ router.post("/contact", async (req, res) => {
     validUntil: formatDate(addDays(today, 30)),
     client: { name, email, phone },
     service: service || "Rédaction de mémoire / Travaux académiques",
-    description: message.slice(0, 200) + (message.length > 200 ? "…" : ""),
+    description: cleanMessage.slice(0, 200) + (cleanMessage.length > 200 ? "…" : ""),
     pages: 50,
     unitPrice: 30,
   };
@@ -274,44 +284,45 @@ router.post("/contact", async (req, res) => {
       });
     }
 
+    const callbackNote = wantsCallback ? " [📞 RAPPEL DEMANDÉ]" : "";
     await sendEmail(transporter, {
       to: RECIPIENT_EMAIL,
       replyTo: email,
       from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
-      subject: `📬 [Devis ${devisNum}] ${service || "Demande"} — ${name}`,
-      html: email1_notification({ name, email, phone, service, message, waLink }),
+      subject: `📬 [Devis ${devisNum}]${callbackNote} ${service || "Demande"} — ${name}`,
+      html: email1_notification({ name, email, phone, service, message: cleanMessage, waLink }),
       attachments,
     });
 
     res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
 
-    // ─── Email 1 : Devis PDF + "Babacar va vous appeler" (15 sec) ───────
+    // ─── Email 1 : Devis PDF + message selon callback (10 min) ──────────
     setTimeout(() => {
       sendEmail(transporter, {
         to: email,
         subject: `📋 Votre devis n° ${devisNum} — ${SITE_NAME}`,
-        html: email2_welcome(name, service ?? "", devisNum),
+        html: email2_welcome(name, service ?? "", devisNum, wantsCallback),
         attachments,
       });
-    }, 15 * 1000);
+    }, 10 * 60 * 1000);
 
-    // ─── Email 2 : Proposition tarifaire (45 min) ────────────────────────
+    // ─── Email 2 : Relance J+1 (24h) ─────────────────────────────────────
     setTimeout(() => {
       sendEmail(transporter, {
         to: email,
         subject: `📄 Votre proposition tarifaire personnalisée | ${SITE_NAME}`,
         html: email3_proposal(name, service ?? ""),
       });
-    }, 45 * 60 * 1000);
+    }, 24 * 60 * 60 * 1000);
 
-    // ─── Email 3 : Relance (4h) ───────────────────────────────────────────
+    // ─── Email 3 : Relance J+2 (48h) ─────────────────────────────────────
     setTimeout(() => {
       sendEmail(transporter, {
         to: email,
         subject: `🎓 Un accompagnement sur mesure vous attend | ${SITE_NAME}`,
         html: email4_followup(name, service ?? ""),
       });
-    }, 4 * 60 * 60 * 1000);
+    }, 48 * 60 * 60 * 1000);
 
   } catch (err) {
     console.error("Email send error:", err);
