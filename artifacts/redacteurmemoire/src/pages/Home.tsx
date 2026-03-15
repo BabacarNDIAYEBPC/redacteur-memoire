@@ -94,11 +94,11 @@ export function Home() {
       {/* Hero Section — full-screen background, unified layout */}
       {/* ══ MOBILE HERO ══ image + dégradé transparent→blanc + texte ancré en bas */}
       <div className="md:hidden relative mt-14" style={{ height: "calc(100dvh - 56px)" }}>
-        {/* Image — NE PAS MODIFIER */}
+        {/* Image */}
         <img
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
           alt="Babacar NDIAYE, expert en rédaction académique"
-          className="absolute inset-0 w-full h-full object-cover object-left"
+          className="absolute inset-0 w-full h-full object-cover [object-position:15%_center]"
         />
 
         {/* Dégradé : transparent en haut → blanc en bas à partir du milieu */}
@@ -115,8 +115,8 @@ export function Home() {
             Rédaction de mémoire <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
           </h1>
 
-          <p className="text-xs text-[#1a6fb5] font-semibold italic">
-            Taux de plagiat garanti &lt; 5% — +500 travaux rédigés
+          <p className="text-xs text-gray-700 leading-snug">
+            Rédacteurs experts en mémoires, thèses, TFE & VAE — <strong>+500 travaux rédigés</strong>, confidentialité et délais garantis.
           </p>
 
           <div className="flex flex-col gap-2">
