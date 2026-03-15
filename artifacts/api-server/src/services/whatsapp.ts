@@ -1,22 +1,15 @@
-import makeWASocket, {
-  DisconnectReason,
-  useMultiFileAuthState,
-  fetchLatestBaileysVersion,
-  type WASocket,
-} from "@whiskeysockets/baileys";
-import { Boom } from "@hapi/boom";
 import qrcode from "qrcode";
 import path from "path";
-import pino from "pino";
 
-const SESSION_DIR = path.join(process.cwd(), ".whatsapp_session");
+const SESSION_DIR = path.join(process.cwd(), "artifacts/api-server/.whatsapp_session");
 const BUSINESS_NUMBER = "33661956495";
 const SITE_URL = "https://redacteurmemoire.com";
 
-let sock: WASocket | null = null;
+let sock: any = null;
 let currentQRData: string | null = null;
 let isConnected = false;
 let isConnecting = false;
+let waAvailable = false;
 
 function getRIB(): string {
   return process.env.WHATSAPP_RIB ||
@@ -39,8 +32,6 @@ async function handleIncomingMessage(msg: any) {
 
   const from = msg.key.remoteJid;
   if (!from || msg.key.fromMe) return;
-
-  const firstName = from.split("@")[0].slice(-4);
 
   if (
     text.includes("rib") ||
@@ -124,7 +115,7 @@ async function handleIncomingMessage(msg: any) {
   }
 }
 
-async function sendText(jid: string, text: string) {
+async function sendText(jid: string, text: string): Promise<boolean> {
   if (!sock || !isConnected) return false;
   try {
     await sock.sendMessage(jid, { text });
@@ -141,7 +132,7 @@ export async function sendWhatsAppMessage(
   pdfBuffer?: Buffer,
   pdfName?: string
 ): Promise<boolean> {
-  if (!sock || !isConnected) {
+  if (!waAvailable || !sock || !isConnected) {
     console.log("[WA] Not connected — message skipped for", toPhone);
     return false;
   }
@@ -163,58 +154,85 @@ export async function sendWhatsAppMessage(
   }
 }
 
-export function getWhatsAppStatus(): { connected: boolean; qr: string | null; connecting: boolean } {
-  return { connected: isConnected, qr: currentQRData, connecting: isConnecting };
+export function getWhatsAppStatus(): { connected: boolean; hasQR: boolean; connecting: boolean; available: boolean } {
+  return {
+    connected: isConnected,
+    hasQR: !!currentQRData,
+    connecting: isConnecting,
+    available: waAvailable,
+  };
+}
+
+export function getWhatsAppQR(): string | null {
+  return currentQRData;
 }
 
 export async function initWhatsApp() {
   if (isConnecting) return;
-  isConnecting = true;
 
-  const { state, saveCreds } = await useMultiFileAuthState(SESSION_DIR);
-  const { version } = await fetchLatestBaileysVersion();
+  try {
+    const [
+      { default: makeWASocket, DisconnectReason, useMultiFileAuthState, fetchLatestBaileysVersion },
+      { default: pino },
+    ] = await Promise.all([
+      import("@whiskeysockets/baileys") as any,
+      import("pino") as any,
+    ]);
 
-  sock = makeWASocket({
-    version,
-    auth: state,
-    logger: pino({ level: "silent" }) as any,
-    browser: ["Rédacteur Mémoire", "Chrome", "1.0"],
-    getMessage: async () => undefined,
-  });
+    waAvailable = true;
+    isConnecting = true;
 
-  sock.ev.on("creds.update", saveCreds);
+    const { state, saveCreds } = await useMultiFileAuthState(SESSION_DIR);
+    const { version } = await fetchLatestBaileysVersion();
 
-  sock.ev.on("connection.update", async (update) => {
-    const { connection, lastDisconnect, qr } = update;
+    sock = makeWASocket({
+      version,
+      auth: state,
+      logger: pino({ level: "silent" }),
+      browser: ["Rédacteur Mémoire", "Chrome", "1.0"],
+      getMessage: async () => undefined,
+    });
 
-    if (qr) {
-      currentQRData = await qrcode.toDataURL(qr);
-      console.log("[WA] QR code ready — scan at /api/whatsapp/qr");
-    }
+    sock.ev.on("creds.update", saveCreds);
 
-    if (connection === "close") {
-      isConnected = false;
-      isConnecting = false;
-      currentQRData = null;
-      const statusCode = (lastDisconnect?.error as Boom)?.output?.statusCode;
-      const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
-      console.log(`[WA] Connection closed (code ${statusCode}), reconnect: ${shouldReconnect}`);
-      if (shouldReconnect) {
-        setTimeout(initWhatsApp, 5000);
+    sock.ev.on("connection.update", async (update: any) => {
+      const { connection, lastDisconnect, qr } = update;
+
+      if (qr) {
+        currentQRData = await qrcode.toDataURL(qr);
+        console.log("[WA] QR code ready — scan at /api/whatsapp/qr");
       }
-    } else if (connection === "open") {
-      isConnected = true;
-      isConnecting = false;
-      currentQRData = null;
-      console.log("[WA] ✅ WhatsApp connected successfully!");
-    }
-  });
 
-  sock.ev.on("messages.upsert", async (m) => {
-    for (const msg of m.messages) {
-      if (!msg.key.fromMe && m.type === "notify") {
-        await handleIncomingMessage(msg);
+      if (connection === "close") {
+        isConnected = false;
+        isConnecting = false;
+        currentQRData = null;
+        const statusCode = (lastDisconnect?.error as any)?.output?.statusCode;
+        const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
+        console.log(`[WA] Connection closed (code ${statusCode}), reconnect: ${shouldReconnect}`);
+        if (shouldReconnect) {
+          setTimeout(initWhatsApp, 5000);
+        }
+      } else if (connection === "open") {
+        isConnected = true;
+        isConnecting = false;
+        currentQRData = null;
+        console.log("[WA] ✅ WhatsApp connected successfully!");
       }
-    }
-  });
+    });
+
+    sock.ev.on("messages.upsert", async (m: any) => {
+      for (const msg of m.messages) {
+        if (!msg.key.fromMe && m.type === "notify") {
+          await handleIncomingMessage(msg);
+        }
+      }
+    });
+
+  } catch (err) {
+    isConnecting = false;
+    waAvailable = false;
+    console.error("[WA] Failed to initialize WhatsApp (Baileys unavailable):", (err as Error).message);
+    console.log("[WA] Server will continue without WhatsApp integration.");
+  }
 }
