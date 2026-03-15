@@ -94,7 +94,7 @@ export function Navbar() {
             <img
               src={`${import.meta.env.BASE_URL}images/logo.png`}
               alt="Rédacteur Mémoire"
-              className="h-14 md:h-20 w-auto object-contain"
+              className="h-[72px] md:h-[104px] w-auto object-contain"
             />
           </Link>
 
