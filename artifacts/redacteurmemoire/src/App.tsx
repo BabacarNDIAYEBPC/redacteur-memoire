@@ -31,6 +31,10 @@ import DevisGenerator from "./pages/DevisGenerator";
 import { MentionsLegales } from "./pages/MentionsLegales";
 import { CGV } from "./pages/CGV";
 import { PolitiqueConfidentialite } from "./pages/PolitiqueConfidentialite";
+import { StructurerMemoire } from "./pages/blog/StructurerMemoire";
+import { NormesAPA } from "./pages/blog/NormesAPA";
+import { ReussirSoutenance } from "./pages/blog/ReussirSoutenance";
+import { EviterPlagiat } from "./pages/blog/EviterPlagiat";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -49,6 +53,10 @@ function Router() {
       <Route path="/tarifs" component={Tarifs} />
       <Route path="/a-propos" component={About} />
       <Route path="/blog" component={Blog} />
+      <Route path="/blog/comment-structurer-memoire-master" component={StructurerMemoire} />
+      <Route path="/blog/normes-apa-guide-complet" component={NormesAPA} />
+      <Route path="/blog/comment-reussir-soutenance-these" component={ReussirSoutenance} />
+      <Route path="/blog/eviter-plagiat-memoire" component={EviterPlagiat} />
       <Route path="/contact" component={Contact} />
       
       {/* Pages spécifiques mémoires */}

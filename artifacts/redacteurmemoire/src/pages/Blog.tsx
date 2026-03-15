@@ -4,48 +4,47 @@ import { Link } from "wouter";
 import { Calendar, User, ArrowRight } from "lucide-react";
 import { applySEO } from "@/lib/seo";
 
-// Placeholder blog articles
 const articles = [
   {
-    id: 1,
+    slug: "comment-structurer-memoire-master",
     title: "Comment structurer parfaitement son mémoire de Master ?",
-    excerpt: "La structure est l'épine dorsale de votre travail. Découvrez les éléments indispensables d'un plan académique réussi.",
-    date: "12 Oct 2023",
-    author: "Équipe RM",
+    excerpt: "La structure est l'épine dorsale de votre travail. Découvrez les éléments indispensables d'un plan académique réussi : introduction, cadre théorique, méthodologie, résultats et conclusion.",
+    date: "12 Oct 2025",
+    author: "Babacar NDIAYE",
     category: "Méthodologie",
-    imageUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80" // study books desk
+    imageUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80"
   },
   {
-    id: 2,
-    title: "Les normes APA expliquées simplement",
-    excerpt: "Citer ses sources est fondamental. Voici un guide pratique pour maîtriser les normes APA sans s'arracher les cheveux.",
-    date: "28 Sep 2023",
-    author: "Expert Rédaction",
+    slug: "normes-apa-guide-complet",
+    title: "Les normes APA expliquées simplement : guide complet",
+    excerpt: "Citer ses sources est fondamental. Voici un guide pratique pour maîtriser les normes APA 7e édition : citations dans le texte, bibliographie, DOI, livres et articles.",
+    date: "28 Sep 2025",
+    author: "Babacar NDIAYE",
     category: "Règles Académiques",
-    imageUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80" // coding typing typing
+    imageUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80"
   },
   {
-    id: 3,
-    title: "Comment réussir sa soutenance de thèse ?",
-    excerpt: "La présentation orale est l'aboutissement de vos années de recherche. Conseils pour gérer son stress et convaincre le jury.",
-    date: "05 Sep 2023",
-    author: "Dr. Lemoine",
+    slug: "comment-reussir-soutenance-these",
+    title: "Comment réussir sa soutenance de thèse ? Guide complet",
+    excerpt: "La présentation orale est l'aboutissement de vos années de recherche. Conseils pour préparer votre PowerPoint, gérer le stress, répondre au jury et maîtriser le timing.",
+    date: "5 Sep 2025",
+    author: "Babacar NDIAYE",
     category: "Soutenance",
-    imageUrl: "https://images.unsplash.com/photo-1475721025504-3f5e02c4812a?w=800&q=80" // lecture hall presentation
+    imageUrl: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80"
   },
   {
-    id: 4,
-    title: "Éviter le plagiat : les bons réflexes",
-    excerpt: "Le plagiat, même involontaire, peut vous coûter votre diplôme. Apprenez à l'éviter grâce à la paraphrase.",
-    date: "15 Aou 2023",
-    author: "Équipe RM",
+    slug: "eviter-plagiat-memoire",
+    title: "Éviter le plagiat dans son mémoire : les bons réflexes",
+    excerpt: "Le plagiat, même involontaire, peut vous coûter votre diplôme. Apprenez les 7 réflexes anti-plagiat : paraphrase, citation, logiciels de vérification et seuils de tolérance.",
+    date: "15 Août 2025",
+    author: "Babacar NDIAYE",
     category: "Conseils",
-    imageUrl: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=800&q=80" // book reading close up
+    imageUrl: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=800&q=80"
   }
 ];
 
 export function Blog() {
-  applySEO("Blog - Conseils Rédaction Mémoire et Thèse | Rédacteur Mémoire", "Retrouvez tous nos conseils, astuces et méthodologies pour réussir la rédaction de votre mémoire, thèse ou rapport de stage.", "/blog");
+  applySEO("Blog - Conseils Rédaction Mémoire et Thèse | Rédacteur Mémoire", "Retrouvez tous nos conseils, astuces et méthodologies pour réussir la rédaction de votre mémoire, thèse ou rapport de stage. Normes APA, structuration, soutenance, anti-plagiat.", "/blog");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white">
@@ -73,23 +72,25 @@ export function Blog() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {articles.map((article, index) => (
               <motion.article
-                key={article.id}
+                key={article.slug}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col"
               >
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={article.imageUrl} 
-                    alt={article.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4 bg-secondary text-primary font-bold text-xs uppercase tracking-widest py-1.5 px-4 rounded-full shadow-md">
-                    {article.category}
+                <Link href={`/blog/${article.slug}`} className="block">
+                  <div className="relative h-64 overflow-hidden">
+                    <img 
+                      src={article.imageUrl} 
+                      alt={article.title} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-4 left-4 bg-secondary text-primary font-bold text-xs uppercase tracking-widest py-1.5 px-4 rounded-full shadow-md">
+                      {article.category}
+                    </div>
                   </div>
-                </div>
+                </Link>
                 
                 <div className="p-8 flex-1 flex flex-col">
                   <div className="flex items-center gap-6 text-sm text-muted-foreground mb-4">
@@ -97,28 +98,24 @@ export function Blog() {
                     <span className="flex items-center gap-2"><User size={16} /> {article.author}</span>
                   </div>
                   
-                  <h2 className="text-2xl font-bold font-display text-primary mb-4 group-hover:text-secondary transition-colors line-clamp-2">
-                    {article.title}
-                  </h2>
+                  <Link href={`/blog/${article.slug}`}>
+                    <h2 className="text-2xl font-bold font-display text-primary mb-4 group-hover:text-secondary transition-colors line-clamp-2 cursor-pointer">
+                      {article.title}
+                    </h2>
+                  </Link>
                   
                   <p className="text-muted-foreground mb-8 line-clamp-3 leading-relaxed">
                     {article.excerpt}
                   </p>
                   
                   <div className="mt-auto pt-4 border-t border-gray-100">
-                    <Link href="#" className="inline-flex items-center gap-2 text-primary font-bold hover:text-secondary transition-colors uppercase tracking-wider text-sm">
+                    <Link href={`/blog/${article.slug}`} className="inline-flex items-center gap-2 text-primary font-bold hover:text-secondary transition-colors uppercase tracking-wider text-sm">
                       Lire l'article <ArrowRight size={16} />
                     </Link>
                   </div>
                 </div>
               </motion.article>
             ))}
-          </div>
-          
-          <div className="mt-16 text-center">
-            <button className="px-8 py-3 rounded-full border-2 border-primary text-primary font-medium hover:bg-primary hover:text-white transition-all duration-300">
-              Charger plus d'articles
-            </button>
           </div>
         </div>
       </section>
