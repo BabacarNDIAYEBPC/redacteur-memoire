@@ -178,7 +178,6 @@ export async function initWhatsApp() {
     version,
     auth: state,
     logger: pino({ level: "silent" }) as any,
-    printQRInTerminal: true,
     browser: ["Rédacteur Mémoire", "Chrome", "1.0"],
     getMessage: async () => undefined,
   });
