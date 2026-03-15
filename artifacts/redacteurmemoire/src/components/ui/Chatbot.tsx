@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, X, Send, Bot, User, ChevronRight } from "lucide-react";
+import { MessageSquare, X, Send, Bot, User } from "lucide-react";
 import { Link } from "wouter";
 
 type Message = {
@@ -8,181 +8,316 @@ type Message = {
   sender: 'bot' | 'user';
   text: string;
   isHtml?: boolean;
+  options?: string[];
 };
 
-const INITIAL_OPTIONS = [
+type QA = {
+  keywords: string[];
+  answer: string;
+  isHtml?: boolean;
+  delay?: number;
+};
+
+const QA_BASE: QA[] = [
+  {
+    keywords: ["délai", "temps", "urgent", "rapide", "semaine", "jour"],
+    answer: "Nos délais s'adaptent à votre situation :\n• Standard : 3 à 6 semaines pour un mémoire complet\n• Express : 7 à 14 jours\n• Urgent : moins de 7 jours (sur devis)\n\nNous livrons toujours à l'heure, même en urgence.",
+    delay: 1200,
+  },
+  {
+    keywords: ["tarif", "prix", "coût", "combien", "budget", "euro"],
+    answer: "Nos tarifs varient selon le type de travail, le nombre de pages et le délai. Ils commencent à partir de 15€/page pour un mémoire standard. Demandez un devis gratuit pour un prix exact — nous nous adaptons à tous les budgets.",
+    delay: 1100,
+  },
+  {
+    keywords: ["comment", "fonctionne", "processus", "étape", "marche"],
+    answer: "Le processus est simple :\n1. Vous demandez un devis gratuit\n2. Nous validons votre plan ensemble\n3. Rédaction avec livraisons partielles\n4. Vous validez chaque partie\n5. Livraison finale + rapport anti-plagiat",
+    delay: 1400,
+  },
+  {
+    keywords: ["thèse", "doctorat", "phd"],
+    answer: "Oui, absolument ! Nous avons des rédacteurs de niveau doctoral pour accompagner la rédaction, structuration, correction et amélioration de votre thèse de doctorat, dans tous les domaines.",
+    delay: 900,
+  },
+  {
+    keywords: ["tfe", "infirmier", "soignant", "infirmière"],
+    answer: "Le TFE infirmier est l'une de nos spécialités ! Nous avons des rédacteurs experts en sciences infirmières, capables de traiter des problématiques cliniques complexes avec rigueur.",
+    delay: 900,
+  },
+  {
+    keywords: ["vae", "validation", "acquis", "expérience"],
+    answer: "Nous rédigeons des dossiers VAE complets — livret 1 et livret 2 — en valorisant votre expérience professionnelle selon les référentiels de compétences de votre certification.",
+    delay: 1000,
+  },
+  {
+    keywords: ["rapport", "stage"],
+    answer: "Oui, nous rédigeons des rapports de stage pour tous les niveaux : BTS, Licence, Master. Structure professionnelle, analyse critique, recommandations — tout y est.",
+    delay: 800,
+  },
+  {
+    keywords: ["plagiat", "original", "copie", "similitude"],
+    answer: "Zéro plagiat garanti ! Chaque document est rédigé 100% sur mesure. Nous utilisons des logiciels professionnels (Unicheck, PlagScan) et livrons un rapport anti-plagiat avec un taux inférieur à 5%.",
+    delay: 1000,
+  },
+  {
+    keywords: ["confidential", "secret", "anonyme", "discret", "privé"],
+    answer: "La confidentialité absolue est notre engagement. Vos informations ne sont jamais partagées. Nous signons si besoin un accord de confidentialité et cédons tous les droits d'auteur.",
+    delay: 900,
+  },
+  {
+    keywords: ["contact", "parler", "humain", "telephone", "whatsapp", "joindre", "appel"],
+    answer: "Bien sûr ! Vous pouvez nous contacter par :\n• 📱 WhatsApp : +33 6 61 95 64 95\n• 📧 Email : redaction@redacteurmemoire.com\n• 📝 Formulaire de devis sur notre site\n\nNous répondons en général dans la journée.",
+    isHtml: false,
+    delay: 800,
+  },
+  {
+    keywords: ["domaine", "matière", "spécialité", "sujet", "droit", "finance", "marketing", "psychologie"],
+    answer: "Nous couvrons tous les domaines : Finance, Marketing, Commerce, Droit, Économie, Sociologie, Psychologie, Géographie, Sciences Politiques, Santé, Éducation spécialisée, Géopolitique et bien d'autres.",
+    delay: 1000,
+  },
+  {
+    keywords: ["paiement", "virement", "carte", "paypal", "acompte"],
+    answer: "Nous acceptons les virements bancaires, PayPal et les cartes bancaires. Un acompte de 30% est demandé au démarrage, le solde à la livraison finale.",
+    delay: 800,
+  },
+  {
+    keywords: ["correction", "relecture", "révision", "améliorer"],
+    answer: "Oui ! Nous proposons aussi des services de correction et relecture approfondies — fond, forme, style, bibliographie — pour des mémoires déjà rédigés.",
+    delay: 800,
+  },
+];
+
+function getResponse(text: string): { answer: string; isHtml?: boolean; delay: number } {
+  const lower = text.toLowerCase();
+  for (const qa of QA_BASE) {
+    if (qa.keywords.some(k => lower.includes(k))) {
+      return { answer: qa.answer, isHtml: qa.isHtml, delay: qa.delay ?? 1000 };
+    }
+  }
+  return {
+    answer: "Je n'ai pas bien compris votre question. Vous pouvez nous écrire directement sur WhatsApp (+33 6 61 95 64 95) ou utiliser le formulaire de devis pour une réponse rapide.",
+    delay: 800,
+  };
+}
+
+const QUICK_OPTIONS = [
   "Quels sont vos délais ?",
   "Quels sont vos tarifs ?",
   "Comment ça marche ?",
   "Faites-vous les thèses ?",
-  "Je veux vous contacter"
+  "TFE infirmier ?",
+  "Zéro plagiat garanti ?",
+  "Je veux vous contacter",
 ];
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const [hasNewMsg, setHasNewMsg] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
       sender: 'bot',
-      text: "Bonjour ! Je suis l'assistant de Rédacteur Mémoire. Comment puis-je vous aider aujourd'hui ?"
+      text: "Bonjour ! 👋 Je suis l'assistant de Rédacteur Mémoire. Comment puis-je vous aider ?",
+      options: QUICK_OPTIONS.slice(0, 4),
     }
   ]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen) {
-      scrollToBottom();
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      inputRef.current?.focus();
     }
-  }, [messages, isOpen]);
+  }, [messages, isOpen, isTyping]);
 
-  const handleOptionClick = (option: string) => {
-    // Add user message
-    const userMsg: Message = { id: Date.now().toString(), sender: 'user', text: option };
+  useEffect(() => {
+    if (!isOpen) {
+      const t = setTimeout(() => setHasNewMsg(true), 8000);
+      return () => clearTimeout(t);
+    } else {
+      setHasNewMsg(false);
+    }
+  }, [isOpen]);
+
+  const sendMessage = (text: string) => {
+    if (!text.trim() || isTyping) return;
+
+    const userMsg: Message = { id: Date.now().toString(), sender: 'user', text };
     setMessages(prev => [...prev, userMsg]);
+    setInputValue("");
+    setIsTyping(true);
 
-    // Simulate thinking
+    const { answer, isHtml, delay } = getResponse(text);
+
     setTimeout(() => {
-      let botResponse = "";
-      let isHtml = false;
+      setIsTyping(false);
+      setMessages(prev => [...prev, {
+        id: (Date.now() + 1).toString(),
+        sender: 'bot',
+        text: answer,
+        isHtml,
+      }]);
+    }, delay);
+  };
 
-      switch (option) {
-        case "Quels sont vos délais ?":
-          botResponse = "Nous pouvons nous adapter à vos contraintes. En général, comptez 2 à 4 semaines pour un mémoire complet, mais nous proposons aussi des services d'urgence (moins de 7 jours).";
-          break;
-        case "Quels sont vos tarifs ?":
-          botResponse = "Nos tarifs dépendent de la complexité, du nombre de pages et du délai. Vous pouvez consulter notre grille indicative sur la page Tarifs, ou demander un devis gratuit pour un prix exact.";
-          break;
-        case "Comment ça marche ?":
-          botResponse = "1. Vous demandez un devis.\n2. Nous validons le plan ensemble.\n3. Rédaction avec livraisons partielles pour validation.\n4. Livraison finale avec rapport anti-plagiat.";
-          break;
-        case "Faites-vous les thèses ?":
-          botResponse = "Oui ! Nous avons des rédacteurs de niveau doctoral pour vous accompagner dans la rédaction, correction ou structuration de votre thèse de doctorat.";
-          break;
-        case "Je veux vous contacter":
-          botResponse = "Parfait ! Vous pouvez utiliser notre formulaire de contact ou nous joindre sur WhatsApp.";
-          break;
-        default:
-          botResponse = "Je n'ai pas bien compris. Souhaitez-vous parler à un humain ?";
-      }
-
-      const botMsg: Message = { 
-        id: (Date.now() + 1).toString(), 
-        sender: 'bot', 
-        text: botResponse,
-        isHtml
-      };
-      setMessages(prev => [...prev, botMsg]);
-    }, 600);
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") sendMessage(inputValue);
   };
 
   return (
     <>
-      {/* Chat Toggle Button (positioned slightly above WhatsApp) */}
-      <motion.button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-24 right-6 z-40 bg-primary text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center border-2 border-secondary/20"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1.2, type: "spring" }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        {isOpen ? <X size={28} /> : <MessageSquare size={28} />}
-      </motion.button>
+      {/* Floating button */}
+      <div className="fixed bottom-24 right-5 z-50">
+        <AnimatePresence>
+          {hasNewMsg && !isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className="absolute -top-12 right-0 bg-white text-primary text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-gray-100 whitespace-nowrap"
+            >
+              💬 Une question ?
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <motion.button
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setIsOpen(!isOpen)}
+          className="relative w-14 h-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center hover:bg-primary/90 transition-colors"
+          aria-label="Chat"
+        >
+          {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
+          {hasNewMsg && !isOpen && (
+            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 border-2 border-white animate-pulse" />
+          )}
+        </motion.button>
+      </div>
 
-      {/* Chat Window */}
+      {/* Chat window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-40 right-6 z-50 w-[350px] max-w-[calc(100vw-3rem)] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
-            style={{ height: '500px', maxHeight: '60vh' }}
+            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            className="fixed bottom-44 right-5 z-50 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
+            style={{ maxHeight: "70vh" }}
           >
             {/* Header */}
-            <div className="bg-primary p-4 flex items-center justify-between text-white">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                  <Bot size={24} className="text-secondary" />
-                </div>
-                <div>
-                  <h3 className="font-display font-bold">Assistant RM</h3>
-                  <p className="text-xs text-white/70">En ligne</p>
+            <div className="bg-primary px-4 py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
+                <Bot className="w-5 h-5 text-white" />
+              </div>
+              <div className="flex-1">
+                <p className="text-white font-semibold text-sm">Assistant Rédacteur Mémoire</p>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  <span className="text-white/70 text-xs">En ligne</span>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="text-white/70 hover:text-white transition-colors">
-                <X size={20} />
+              <button onClick={() => setIsOpen(false)} className="text-white/60 hover:text-white transition-colors">
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-4 bg-gray-50 flex flex-col gap-4">
-              {messages.map((msg) => (
-                <div 
-                  key={msg.id} 
-                  className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div 
-                    className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
-                      msg.sender === 'user' 
-                        ? 'bg-primary text-white rounded-tr-sm' 
-                        : 'bg-white text-gray-800 border border-gray-100 shadow-sm rounded-tl-sm'
-                    }`}
-                  >
-                    <p className="whitespace-pre-line leading-relaxed">{msg.text}</p>
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
+              {messages.map(msg => (
+                <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} gap-2`}>
+                  {msg.sender === 'bot' && (
+                    <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-1">
+                      <Bot className="w-3.5 h-3.5 text-white" />
+                    </div>
+                  )}
+                  <div className="max-w-[78%] space-y-2">
+                    <div className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
+                      msg.sender === 'user'
+                        ? 'bg-primary text-white rounded-tr-sm'
+                        : 'bg-white text-gray-800 shadow-sm border border-gray-100 rounded-tl-sm'
+                    }`}>
+                      {msg.text}
+                    </div>
+                    {msg.options && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {msg.options.map(opt => (
+                          <button
+                            key={opt}
+                            onClick={() => sendMessage(opt)}
+                            className="text-xs px-2.5 py-1.5 rounded-full bg-white border border-primary/20 text-primary hover:bg-primary hover:text-white transition-all font-medium"
+                          >
+                            {opt}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
+                  {msg.sender === 'user' && (
+                    <div className="w-7 h-7 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 mt-1">
+                      <User className="w-3.5 h-3.5 text-primary" />
+                    </div>
+                  )}
                 </div>
               ))}
-              
-              {/* Predefined Options - only show if last message is from bot */}
-              {messages[messages.length - 1].sender === 'bot' && (
-                <div className="flex flex-col gap-2 mt-2">
-                  <p className="text-xs text-gray-500 font-medium ml-1">Questions fréquentes :</p>
-                  <div className="flex flex-wrap gap-2">
-                    {INITIAL_OPTIONS.map((opt) => (
-                      <button
-                        key={opt}
-                        onClick={() => handleOptionClick(opt)}
-                        className="text-left text-xs bg-white border border-secondary/30 text-primary px-3 py-2 rounded-xl hover:bg-secondary hover:text-white transition-colors flex items-center gap-1 group shadow-sm"
-                      >
-                        {opt}
-                        <ChevronRight size={12} className="opacity-50 group-hover:opacity-100" />
-                      </button>
-                    ))}
+
+              {isTyping && (
+                <div className="flex justify-start gap-2">
+                  <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                    <Bot className="w-3.5 h-3.5 text-white" />
                   </div>
-                  <div className="mt-2 text-center">
-                    <Link 
-                      href="/contact"
-                      onClick={() => setIsOpen(false)}
-                      className="inline-block text-xs font-medium text-secondary hover:underline"
-                    >
-                      Aller au formulaire de contact
-                    </Link>
+                  <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm border border-gray-100">
+                    <div className="flex gap-1 items-center">
+                      {[0, 1, 2].map(i => (
+                        <motion.span
+                          key={i}
+                          animate={{ y: [0, -4, 0] }}
+                          transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.15 }}
+                          className="w-2 h-2 rounded-full bg-primary/40 block"
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
+
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input Area (Disabled for this simple version, forces use of options) */}
+            {/* Quick options row */}
+            <div className="px-3 pt-2 pb-1 bg-white border-t border-gray-100 flex gap-1.5 overflow-x-auto scrollbar-none">
+              {QUICK_OPTIONS.slice(4).map(opt => (
+                <button
+                  key={opt}
+                  onClick={() => sendMessage(opt)}
+                  className="text-xs whitespace-nowrap px-2.5 py-1.5 rounded-full bg-gray-100 text-gray-600 hover:bg-primary hover:text-white transition-all font-medium flex-shrink-0"
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+
+            {/* Input */}
             <div className="p-3 bg-white border-t border-gray-100 flex gap-2">
-              <input 
-                type="text" 
-                placeholder="Choisissez une question ci-dessus..." 
-                className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-4 text-sm focus:outline-none focus:border-secondary cursor-not-allowed text-gray-400"
-                disabled
+              <input
+                ref={inputRef}
+                type="text"
+                value={inputValue}
+                onChange={e => setInputValue(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Posez votre question..."
+                className="flex-1 px-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary/40 focus:ring-2 focus:ring-primary/10 transition-all"
+                disabled={isTyping}
               />
-              <button 
-                disabled
-                className="w-10 h-10 bg-gray-200 text-gray-400 rounded-full flex items-center justify-center cursor-not-allowed"
+              <button
+                onClick={() => sendMessage(inputValue)}
+                disabled={!inputValue.trim() || isTyping}
+                className="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex-shrink-0"
               >
-                <Send size={18} className="ml-1" />
+                <Send className="w-4 h-4" />
               </button>
             </div>
           </motion.div>

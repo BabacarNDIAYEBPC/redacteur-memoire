@@ -1,94 +1,187 @@
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Award, Target, Users } from "lucide-react";
+import { Award, Target, Users, GraduationCap, MapPin, Clock, BookOpen, CheckCircle } from "lucide-react";
 import { applySEO } from "@/lib/seo";
 
 export function About() {
-  applySEO("À Propos - Expert Rédaction Académique France | Rédacteur Mémoire", "Découvrez Rédacteur Mémoire, l'agence experte en accompagnement et rédaction universitaire en France. Notre histoire, nos valeurs et notre équipe.");
+  applySEO("À Propos - Babacar NDIAYE, Expert Rédaction Académique | Rédacteur Mémoire", "Découvrez Babacar NDIAYE, rédacteur expert diplômé ESC Clermont-Ferrand, spécialiste de la rédaction de mémoires, thèses, VAE et TFE infirmier en France.");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4"
           >
-            À <span className="text-secondary italic">Propos</span>
+            Qui suis-<span className="text-secondary italic">je ?</span>
           </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-xl text-white/80 max-w-2xl mx-auto"
+          >
+            Rédacteur expert, passionné par la réussite académique de chaque étudiant.
+          </motion.p>
         </div>
       </section>
 
+      {/* Section Qui suis-je */}
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-16 items-center">
-            
-            {/* Image Side */}
-            <motion.div 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+            {/* Photo + signature */}
+            <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="lg:w-1/2 relative"
+              className="relative flex flex-col items-center"
             >
-              <div className="absolute inset-0 bg-secondary rounded-3xl translate-x-4 translate-y-4" />
-              <img 
-                src={`${import.meta.env.BASE_URL}images/portrait.jpg`}
-                alt="Portrait - Rédacteur Mémoire" 
-                className="relative z-10 rounded-3xl w-full h-auto object-cover shadow-xl border-4 border-white"
-              />
-              {/* Fallback stock image */}
-              {/* portrait professional man suit serious */}
+              <div className="relative">
+                <div className="absolute inset-0 bg-secondary rounded-3xl translate-x-4 translate-y-4" />
+                <div className="relative z-10 rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-primary to-primary/80" style={{minHeight: "400px"}}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+                    alt="Babacar NDIAYE - Rédacteur Mémoire Expert"
+                    className="w-full h-full object-cover object-top"
+                    style={{minHeight: "400px"}}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                    <p className="font-display font-bold text-xl">Babacar NDIAYE</p>
+                    <p className="text-white/80 text-sm">Rédacteur Expert · Master 2 PGE</p>
+                  </div>
+                </div>
+                <div className="absolute -bottom-5 -right-5 z-20 bg-secondary text-primary font-bold px-4 py-2 rounded-xl shadow-lg text-sm">
+                  +4 ans d'expérience
+                </div>
+              </div>
+              <div className="mt-12 flex items-center gap-4">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/signature.png`}
+                  alt="Signature Babacar NDIAYE"
+                  className="h-12 opacity-80 brightness-0"
+                />
+              </div>
+              <div className="mt-4 flex flex-wrap gap-3 justify-center">
+                {[
+                  { icon: <MapPin className="w-3.5 h-3.5" />, label: "Canet-en-Roussillon" },
+                  { icon: <GraduationCap className="w-3.5 h-3.5" />, label: "Master 2 PGE, ESC Clermont" },
+                  { icon: <Clock className="w-3.5 h-3.5" />, label: "Disponible 7j/7" },
+                ].map((tag, i) => (
+                  <span key={i} className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 bg-primary/5 text-primary rounded-full border border-primary/10">
+                    {tag.icon} {tag.label}
+                  </span>
+                ))}
+              </div>
             </motion.div>
 
-            {/* Text Side */}
-            <motion.div 
+            {/* Texte / Q&A */}
+            <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="lg:w-1/2 space-y-8"
+              className="space-y-8"
             >
               <div>
-                <h2 className="text-sm font-bold text-secondary uppercase tracking-widest mb-2">Notre Histoire</h2>
-                <h3 className="text-3xl md:text-4xl font-display font-bold text-primary mb-6">
-                  L'excellence académique à portée de main.
-                </h3>
+                <p className="text-sm font-bold text-secondary uppercase tracking-widest mb-2">Présentation</p>
+                <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-4">
+                  Babacar NDIAYE, 36 ans
+                </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Rédacteur Mémoire est né du constat simple que de nombreux étudiants, brillants dans leur domaine de compétence, rencontrent des difficultés face aux exigences rigides de la rédaction académique française.
+                  Après une classe préparatoire HEC option scientifique, j'ai intégré l'ESC Clermont-Ferrand où je suis diplômé d'un <strong>Master 2 PGE (Programme Grande École)</strong>. Depuis Canet-en-Roussillon, je me charge de la rédaction de votre mémoire dans les moindres détails.
                 </p>
               </div>
 
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center flex-shrink-0 text-primary">
-                    <Award size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold font-display text-primary mb-2">Expertise Confirmée</h4>
-                    <p className="text-muted-foreground">Notre équipe est composée exclusivement de rédacteurs diplômés (Master minimum) issus des meilleures universités francophones.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center flex-shrink-0 text-primary">
-                    <Target size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold font-display text-primary mb-2">Méthodologie Rigoureuse</h4>
-                    <p className="text-muted-foreground">Nous respectons scrupuleusement les consignes de votre établissement et les normes bibliographiques (APA, Vancouver, etc.).</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center flex-shrink-0 text-primary">
-                    <Users size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold font-display text-primary mb-2">Accompagnement Humain</h4>
-                    <p className="text-muted-foreground">Au-delà de la rédaction, nous vous offrons un véritable coaching pour vous préparer à la soutenance.</p>
-                  </div>
-                </div>
+              <div className="space-y-5">
+                {[
+                  {
+                    q: "Depuis combien de temps exercez-vous ce métier ?",
+                    a: "Je fais ce métier de rédacteur depuis bientôt 4 ans, avec plus de 500 travaux réalisés et des centaines d'étudiants accompagnés jusqu'à la soutenance."
+                  },
+                  {
+                    q: "Quels types de mémoires rédigez-vous ?",
+                    a: "Je rédige tous types de mémoires : scientifique, universitaire, professionnel. Également des VAE, TFE infirmier, rapports de stage, thèses doctorales tous domaines, devoirs et dissertations pour les étudiants."
+                  },
+                  {
+                    q: "Travaillez-vous sur tous les domaines ?",
+                    a: "Je rédige pour tous les domaines : Économie, Finance, Marketing, Commerce, Géopolitique, Géographie, Éducateurs spécialisés, Sociologie, Psychologie, Droit, Sciences."
+                  },
+                ].map((item, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    className="bg-gray-50 rounded-2xl p-5 border border-gray-100"
+                  >
+                    <p className="font-bold text-primary mb-2 flex items-start gap-2">
+                      <span className="text-secondary mt-0.5">❓</span>
+                      {item.q}
+                    </p>
+                    <p className="text-muted-foreground text-sm leading-relaxed pl-6">{item.a}</p>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="py-16 bg-primary text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {[
+              { value: "+500", label: "Travaux rédigés" },
+              { value: "4 ans", label: "D'expérience" },
+              { value: "4.9/5", label: "Note Superprof" },
+              { value: "< 5%", label: "Taux de plagiat" },
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <div className="text-4xl md:text-5xl font-display font-bold text-secondary mb-2">{stat.value}</div>
+                <div className="text-white/70 text-sm uppercase tracking-wide">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Valeurs */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary">Mon engagement envers vous</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { icon: <Award className="w-8 h-8 text-secondary" />, title: "Expertise Confirmée", desc: "Diplômé d'une Grande École, je maîtrise les normes universitaires françaises." },
+              { icon: <Target className="w-8 h-8 text-secondary" />, title: "Méthodologie Rigoureuse", desc: "Respect des consignes et normes bibliographiques (APA, Vancouver, Chicago)." },
+              { icon: <Users className="w-8 h-8 text-secondary" />, title: "Accompagnement Humain", desc: "Je vous accompagne jusqu'à la soutenance, pas seulement la rédaction." },
+              { icon: <CheckCircle className="w-8 h-8 text-secondary" />, title: "Zéro Plagiat Garanti", desc: "Chaque document est original et vérifié avec des outils anti-plagiat professionnels." },
+            ].map((val, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center mx-auto mb-4">{val.icon}</div>
+                <h4 className="font-display font-bold text-primary mb-2">{val.title}</h4>
+                <p className="text-sm text-muted-foreground">{val.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

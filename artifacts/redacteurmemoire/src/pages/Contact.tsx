@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Clock, CheckCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -168,6 +168,7 @@ export function Contact() {
     "Demandez votre devis gratuit pour la rédaction de votre mémoire, thèse ou rapport. Réponse rapide et confidentielle sous 24h. Service disponible en France et pays francophones."
   );
   const { toast } = useToast();
+  const [formSent, setFormSent] = useState(false);
   const [defaultService, setDefaultService] = useState("");
   const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
@@ -213,11 +214,7 @@ export function Contact() {
   const contactMutation = useSendContactMessage({
     mutation: {
       onSuccess: () => {
-        toast({
-          title: "Demande envoyée !",
-          description: "Nous avons bien reçu votre demande. Nous vous répondrons dans les plus brefs délais.",
-          variant: "default",
-        });
+        setFormSent(true);
         reset();
         setPhoneNumber("");
       },
@@ -291,6 +288,29 @@ export function Contact() {
             >
               <div className="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full" />
+
+                {formSent ? (
+                  <div className="text-center py-8 relative z-10">
+                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Mail className="w-8 h-8 text-green-600" />
+                    </div>
+                    <h3 className="text-2xl font-display font-bold text-primary mb-2">Demande envoyée !</h3>
+                    <p className="text-muted-foreground mb-6 text-sm">Nous avons bien reçu votre demande. Vous recevrez une réponse sous 24h.</p>
+                    <a
+                      href={`https://wa.me/33661956495`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#25d366] text-white font-bold rounded-xl shadow hover:bg-[#22c55e] transition-all mb-4"
+                    >
+                      <span>💬</span> Contacter sur WhatsApp
+                    </a>
+                    <br />
+                    <button onClick={() => setFormSent(false)} className="text-sm text-muted-foreground hover:text-primary underline mt-2">
+                      Envoyer une autre demande
+                    </button>
+                  </div>
+                ) : (
+                <>
                 <h3 className="text-2xl font-display font-bold text-primary mb-6 relative z-10">
                   Demande de devis
                 </h3>
@@ -445,6 +465,8 @@ export function Contact() {
                     Vos données sont confidentielles et ne seront jamais partagées.
                   </p>
                 </form>
+                </>
+                )}
               </div>
             </motion.div>
 
