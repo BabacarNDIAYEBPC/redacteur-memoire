@@ -115,6 +115,7 @@ export function Chatbot() {
   const [isTyping, setIsTyping] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [hasNewMsg, setHasNewMsg] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -172,7 +173,7 @@ export function Chatbot() {
       {/* Floating button */}
       <div className="fixed bottom-24 right-5 z-50">
         <AnimatePresence>
-          {hasNewMsg && !isOpen && (
+          {(isHovered || hasNewMsg) && !isOpen && (
             <motion.div
               initial={{ opacity: 0, y: 10, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -187,6 +188,8 @@ export function Chatbot() {
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsOpen(!isOpen)}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
           className="relative w-14 h-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center hover:bg-primary/90 transition-colors"
           aria-label="Chat"
         >
