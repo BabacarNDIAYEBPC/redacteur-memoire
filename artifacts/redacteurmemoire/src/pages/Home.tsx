@@ -97,7 +97,7 @@ export function Home() {
         <img
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
           alt="Rédacteur Mémoire - Service d'aide à la rédaction académique"
-          className="absolute inset-0 w-full h-full object-cover [object-position:center_40%] md:object-left"
+          className="absolute inset-0 w-full h-full object-cover [object-position:18%_top] md:[object-position:left_center]"
         />
 
         {/* Mobile overlay: 100% transparent at top (faces clear), white only at bottom (text) */}
