@@ -173,7 +173,7 @@ export function Chatbot() {
       {/* Floating button */}
       <div className="fixed bottom-24 right-5 z-50">
         <AnimatePresence>
-          {(isHovered || hasNewMsg) && !isOpen && (
+          {isHovered && !isOpen && (
             <motion.div
               initial={{ opacity: 0, y: 10, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
