@@ -1,7 +1,14 @@
 # Rédacteur Mémoire - redacteurmemoire.com
 
 ## À propos
-Rédacteur Mémoire est un service professionnel français d'aide à la rédaction de travaux académiques, fondé par Babacar NDIAYE, diplômé ESC Clermont-Ferrand. L'entreprise accompagne les étudiants francophones dans la rédaction de mémoires, thèses, dossiers VAE et tous types de travaux universitaires.
+Rédacteur Mémoire est un service professionnel d'aide à la rédaction de travaux académiques, fondé par Babacar NDIAYE, diplômé ESC Clermont-Ferrand. L'entreprise accompagne les étudiants francophones du monde entier dans la rédaction de mémoires, thèses, dossiers VAE et tous types de travaux universitaires.
+
+## Zones géographiques desservies
+- **Europe francophone** : France (métropole), Belgique, Suisse, Luxembourg, Monaco, Andorre
+- **DOM-TOM** : Guadeloupe, Martinique, Guyane française
+- **Amérique du Nord** : Canada (Québec et provinces francophones), États-Unis (communauté francophone)
+- **Afrique francophone** : Côte d'Ivoire, Mali, Guinée (Conakry)
+- Service disponible partout dans le monde en langue française, livraison par voie électronique
 
 ## Services proposés
 
@@ -48,10 +55,11 @@ Rédacteur Mémoire est un service professionnel français d'aide à la rédacti
 ## Contact
 - Site web : https://www.redacteurmemoire.com
 - Email : redaction@redacteurmemoire.com
-- Téléphone / WhatsApp : +33 6 61 95 64 95
+- Téléphone / WhatsApp : +33 6 61 95 64 95 (joignable depuis tous les pays)
 - Société : PERFORMANCE CONSULTING GROUPE
 - Adresse : Résidence IPANEMA, 3 Avenue de Toulouse, 66140 Canet-en-Roussillon, France
 - SIRET : 839 481 234 00019
+- Langues de service : Français (principal), accompagnement possible pour travaux en anglais
 
 ## Pages du site
 - Accueil : https://www.redacteurmemoire.com/

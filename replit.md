@@ -97,15 +97,17 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 
 ## SEO Implementation
 
-All 22 public pages have complete SEO coverage:
+All 25 public pages have complete SEO coverage:
 
-- **Meta tags**: Title, description, canonical URL, Open Graph (title, description, image, url, locale fr_FR), Twitter Cards (summary_large_image)
-- **Structured data (JSON-LD)**: ProfessionalService schema in index.html (organization info, services, ratings), FAQPage schema on all memoire/service pages via MemoireTemplate, WebSite schema on home page
+- **Meta tags**: Title, description, canonical URL, Open Graph (title, description, image, url, locale fr_FR + alternates fr_BE, fr_CH, fr_CA), Twitter Cards (summary_large_image)
+- **Hreflang tags**: 16 locales injected dynamically on every page: fr, fr-FR, fr-BE, fr-CH, fr-LU, fr-CA, fr-MC, fr-GP, fr-MQ, fr-GF, fr-CI, fr-ML, fr-GN, fr-AD, en-US, x-default
+- **Geo-targeting**: France, Belgique, Suisse, Luxembourg, Canada, USA, Monaco, Andorre, Guadeloupe, Martinique, Guyane française, Côte d'Ivoire, Mali, Guinée
+- **Structured data (JSON-LD)**: ProfessionalService schema in index.html (organization info, services, ratings, areaServed: 14 countries/territories), FAQPage schema on all memoire/service pages via MemoireTemplate, WebSite schema on home page
 - **robots.txt**: Allows all crawlers + explicitly allows AI bots (GPTBot, PerplexityBot, ClaudeBot, ChatGPT-User, Google-Extended, Amazonbot, CCBot, Bytespider)
-- **sitemap.xml**: 22 URLs with lastmod dates, proper priorities
-- **llms.txt**: Full site description for AI engine consumption (services, tarifs, contact, all page URLs)
+- **sitemap.xml**: 25 URLs with lastmod dates, proper priorities
+- **llms.txt**: Full site description for AI engine consumption (services, tarifs, contact, all page URLs, zones géographiques desservies)
 - **.well-known/ai-plugin.json**: AI plugin manifest for OpenAI/Perplexity discoverability
-- **SEO function**: `applySEO(title, description, path)` in `src/lib/seo.ts` handles all meta tags dynamically; `applyStructuredData(data)` injects JSON-LD
+- **SEO function**: `applySEO(title, description, path)` in `src/lib/seo.ts` handles all meta tags + hreflang dynamically; `applyStructuredData(data)` injects JSON-LD
 
 ### Pages (25 public)
 Home `/`, Services `/services`, Tarifs `/tarifs`, À Propos `/a-propos`, Blog `/blog`, Contact `/contact`, 10 memoire pages (`/memoire-dscg`, `/memoire-dec`, `/memoire-finance`, `/memoire-marketing`, `/memoire-psychologie`, `/memoire-management`, `/memoire-educateur-specialise`, `/memoire-rh`, `/tfe-infirmier`, `/memoire-communication`), Rapport de Stage `/rapport-de-stage`, Article Scientifique `/article-scientifique`, VAE `/vae`, PowerPoint Soutenance `/powerpoint-soutenance`, Pitch Soutenance `/pitch-soutenance`, Coaching Soutenance `/coaching-soutenance`, Mentions Légales `/mentions-legales`, CGV `/cgv`, Politique de Confidentialité `/politique-de-confidentialite`

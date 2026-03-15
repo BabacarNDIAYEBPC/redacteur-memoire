@@ -42,7 +42,7 @@ const features = [
   {
     icon: <GraduationCap className="w-8 h-8 text-secondary" />,
     title: "Qualité Académique",
-    description: "Rédacteurs diplômés (Master et Doctorat) maîtrisant les normes universitaires françaises."
+    description: "Rédacteurs diplômés (Master et Doctorat) maîtrisant les normes universitaires françaises, belges, suisses et canadiennes."
   }
 ];
 
@@ -65,14 +65,14 @@ const services = [
 ];
 
 export function Home() {
-  applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique France", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques en France. Zéro plagiat, confidentialité garantie. Devis gratuit sous 24h.", "/");
+  applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique Francophone", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques. France, Belgique, Suisse, Canada, Afrique. Zéro plagiat, confidentialité garantie. Devis gratuit sous 24h.", "/");
 
   applyStructuredData({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Rédacteur Mémoire",
     "url": "https://www.redacteurmemoire.com",
-    "description": "Service professionnel d'aide à la rédaction de mémoires, thèses, VAE et travaux académiques en France."
+    "description": "Service professionnel d'aide à la rédaction de mémoires, thèses, VAE et travaux académiques pour étudiants francophones. France, Belgique, Suisse, Luxembourg, Canada, USA, Monaco, Andorre, Guadeloupe, Martinique, Guyane, Côte d'Ivoire, Mali, Guinée."
   });
 
   const { toast } = useToast();
@@ -125,7 +125,7 @@ export function Home() {
           </h1>
 
           <p className="text-xs text-gray-700 leading-snug">
-            Rédacteurs experts en mémoires, thèses, TFE & VAE — <strong>+500 travaux rédigés</strong>, confidentialité et délais garantis.
+            Rédacteurs experts en mémoires, thèses, TFE & VAE — <strong>+500 travaux rédigés</strong>. France, Belgique, Suisse, Canada, Afrique.
           </p>
 
           <div className="flex flex-col gap-2">
@@ -174,7 +174,7 @@ export function Home() {
                   Taux de plagiat garanti &lt; 5%
                 </p>
                 <p className="text-base text-gray-700 leading-relaxed">
-                  Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
+                  Vous cherchez une aide à la rédaction de mémoire ? Que vous soyez en France, Belgique, Suisse, Canada ou Afrique, notre équipe de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
                   <strong className="text-primary">+500 travaux rédigés</strong>{" "}
                   avec validation et confidentialité garanties. Délais express disponibles.
                 </p>
@@ -393,7 +393,7 @@ export function Home() {
               Nos Domaines d'Intervention
             </h2>
             <p className="text-lg text-muted-foreground">
-              De la simple relecture à la rédaction intégrale, nous proposons une gamme complète de services adaptés aux exigences de l'enseignement supérieur français.
+              De la simple relecture à la rédaction intégrale, nous proposons une gamme complète de services adaptés aux exigences de l'enseignement supérieur francophone.
             </p>
           </div>
 

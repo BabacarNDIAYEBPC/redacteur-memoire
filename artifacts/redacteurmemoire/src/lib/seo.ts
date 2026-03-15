@@ -4,13 +4,11 @@ const SITE_URL = "https://www.redacteurmemoire.com";
 const SITE_NAME = "Rédacteur Mémoire";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
 
-interface SEOOptions {
-  title: string;
-  description: string;
-  path?: string;
-  type?: "website" | "article";
-  ogImage?: string;
-}
+const HREFLANG_LOCALES = [
+  "fr", "fr-FR", "fr-BE", "fr-CH", "fr-LU", "fr-CA",
+  "fr-MC", "fr-GP", "fr-MQ", "fr-GF", "fr-CI", "fr-ML",
+  "fr-GN", "fr-AD", "en-US", "x-default"
+];
 
 function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
   let el = document.querySelector(`meta[${attr}="${name}"]`);
@@ -36,6 +34,17 @@ function setLink(rel: string, href: string) {
   }
 }
 
+function setHreflangLinks(canonical: string) {
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
+  for (const locale of HREFLANG_LOCALES) {
+    const link = document.createElement("link");
+    link.rel = "alternate";
+    link.setAttribute("hreflang", locale);
+    link.href = canonical;
+    document.head.appendChild(link);
+  }
+}
+
 export function applySEO(title: string, description: string, path?: string) {
   useEffect(() => {
     document.title = title;
@@ -44,6 +53,8 @@ export function applySEO(title: string, description: string, path?: string) {
 
     setMeta("description", description);
     setLink("canonical", canonical);
+
+    setHreflangLinks(canonical);
 
     setMeta("og:title", title, "property");
     setMeta("og:description", description, "property");
