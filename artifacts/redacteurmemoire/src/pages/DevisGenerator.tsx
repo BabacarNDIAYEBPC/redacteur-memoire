@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { FileText, Download, RefreshCw, CheckCircle, Upload, Image } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { FileText, Download, RefreshCw, CheckCircle, Upload, Image, Wifi, WifiOff, Smartphone } from "lucide-react";
 import { SignaturePad } from "@/components/ui/SignaturePad";
 
 const API_BASE = import.meta.env.BASE_URL?.replace(/\/$/, "")
@@ -40,6 +40,28 @@ export default function DevisGenerator() {
   const sigFileRef = useRef<HTMLInputElement>(null);
   const stampFileRef = useRef<HTMLInputElement>(null);
   const [activeTab, setActiveTab] = useState<"client" | "admin">("client");
+  const [waStatus, setWaStatus] = useState<{ connected: boolean; hasQR: boolean; connecting: boolean } | null>(null);
+  const [waQR, setWaQR] = useState<string | null>(null);
+
+  useEffect(() => {
+    const poll = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/whatsapp/status`);
+        const data = await res.json();
+        setWaStatus(data);
+        if (!data.connected && data.hasQR) {
+          const qrRes = await fetch(`${API_BASE}/whatsapp/qr`);
+          const qrData = await qrRes.json();
+          setWaQR(qrData.qr || null);
+        } else if (data.connected) {
+          setWaQR(null);
+        }
+      } catch {}
+    };
+    poll();
+    const interval = setInterval(poll, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   function loadImage(file: File, setter: (s: string) => void) {
     const reader = new FileReader();
@@ -362,6 +384,72 @@ export default function DevisGenerator() {
             </div>
           </div>
         </div>
+
+        {/* ── WhatsApp Connection Panel ─────────────────────────────── */}
+        <div className="mt-8 bg-white rounded-2xl border border-gray-200 p-6">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="bg-[#25d366] rounded-xl p-2.5">
+              <Smartphone size={20} className="text-white" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-[#0f2862]">Connexion WhatsApp</h2>
+              <p className="text-xs text-gray-500">Messagerie automatique depuis votre numéro +33 6 61 95 64 95</p>
+            </div>
+            <div className="ml-auto">
+              {waStatus?.connected ? (
+                <span className="flex items-center gap-1.5 bg-green-50 text-green-700 border border-green-200 text-xs font-semibold px-3 py-1.5 rounded-full">
+                  <Wifi size={12} /> Connecté
+                </span>
+              ) : waStatus?.connecting ? (
+                <span className="flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-3 py-1.5 rounded-full">
+                  <RefreshCw size={12} className="animate-spin" /> Connexion…
+                </span>
+              ) : (
+                <span className="flex items-center gap-1.5 bg-red-50 text-red-600 border border-red-200 text-xs font-semibold px-3 py-1.5 rounded-full">
+                  <WifiOff size={12} /> Déconnecté
+                </span>
+              )}
+            </div>
+          </div>
+
+          {waStatus?.connected ? (
+            <div className="bg-green-50 border border-green-200 rounded-xl p-5 text-center">
+              <p className="text-2xl mb-2">✅</p>
+              <p className="font-semibold text-green-800 text-sm">WhatsApp connecté avec succès !</p>
+              <p className="text-green-700 text-xs mt-1">Les messages automatiques aux clients sont actifs. Le chatbot répond aux messages entrants.</p>
+            </div>
+          ) : waQR ? (
+            <div className="text-center">
+              <p className="text-sm text-gray-600 mb-4">
+                Ouvrez WhatsApp sur votre téléphone → <strong>Appareils liés</strong> → <strong>Lier un appareil</strong> → scannez ce code :
+              </p>
+              <div className="inline-block border-4 border-[#25d366] rounded-2xl p-3 bg-white shadow-lg">
+                <img src={waQR} alt="QR Code WhatsApp" className="w-56 h-56 object-contain" />
+              </div>
+              <p className="text-xs text-gray-400 mt-3 flex items-center justify-center gap-1">
+                <RefreshCw size={10} className="animate-spin" /> Ce QR code se rafraîchit automatiquement toutes les 5 secondes
+              </p>
+            </div>
+          ) : (
+            <div className="text-center py-6">
+              <RefreshCw size={24} className="animate-spin text-gray-300 mx-auto mb-3" />
+              <p className="text-sm text-gray-500">Génération du QR code en cours…</p>
+              <p className="text-xs text-gray-400 mt-1">Le serveur démarre WhatsApp, veuillez patienter quelques secondes.</p>
+            </div>
+          )}
+
+          {!waStatus?.connected && (
+            <div className="mt-4 bg-blue-50 rounded-xl p-4 text-xs text-blue-800 space-y-1">
+              <p className="font-semibold">Comment connecter :</p>
+              <p>1. Ouvrez WhatsApp sur votre téléphone (+33 6 61 95 64 95)</p>
+              <p>2. Appuyez sur ⋮ (3 points) → <strong>Appareils liés</strong></p>
+              <p>3. Appuyez sur <strong>Lier un appareil</strong></p>
+              <p>4. Scannez le QR code ci-dessus</p>
+              <p>5. La connexion restera active tant que votre téléphone est connecté à Internet</p>
+            </div>
+          )}
+        </div>
+
       </div>
     </div>
   );

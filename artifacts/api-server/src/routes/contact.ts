@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { SendContactMessageBody } from "@workspace/api-zod";
 import nodemailer from "nodemailer";
 import { generatePdf, buildDevisNumber, formatDate, addDays, type DevisData } from "../utils/generatePdf.js";
+import { sendWhatsAppMessage } from "../services/whatsapp.js";
 
 const router: IRouter = Router();
 
@@ -296,7 +297,7 @@ router.post("/contact", async (req, res) => {
 
     res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
 
-    // ─── Email 1 : Devis PDF + message selon callback (10 min) ──────────
+    // ─── Email + WA 1 : Devis PDF (10 min) ───────────────────────────────
     setTimeout(() => {
       sendEmail(transporter, {
         to: email,
@@ -304,24 +305,57 @@ router.post("/contact", async (req, res) => {
         html: email2_welcome(name, service ?? "", devisNum, wantsCallback),
         attachments,
       });
+      if (phone) {
+        const firstName = name.split(" ")[0];
+        const callbackMsg = wantsCallback
+          ? `📞 Babacar va vous appeler dans les 24h pour en discuter.`
+          : `💬 Des questions ? Répondez ici ou sur WhatsApp — nous répondons rapidement !`;
+        sendWhatsAppMessage(
+          phone,
+          `👋 Bonjour ${firstName} !\n\n` +
+          `Votre devis n° *${devisNum}* pour *${service || "votre projet académique"}* vient de vous être envoyé par email.\n\n` +
+          `${callbackMsg}\n\n` +
+          `🌐 ${SITE_URL}`
+        );
+      }
     }, 10 * 60 * 1000);
 
-    // ─── Email 2 : Relance J+1 (24h) ─────────────────────────────────────
+    // ─── Email + WA 2 : Relance J+1 (24h) ───────────────────────────────
     setTimeout(() => {
       sendEmail(transporter, {
         to: email,
         subject: `📄 Votre proposition tarifaire personnalisée | ${SITE_NAME}`,
         html: email3_proposal(name, service ?? ""),
       });
+      if (phone) {
+        const firstName = name.split(" ")[0];
+        sendWhatsAppMessage(
+          phone,
+          `🎓 Bonjour ${firstName},\n\n` +
+          `Avez-vous eu le temps de consulter votre devis ?\n\n` +
+          `📋 *Rappel tarifs :*\n• 30€ / page rédigée\n• Acompte 30% au démarrage\n• Anti-plagiat inclus\n\n` +
+          `Pour démarrer votre projet, répondez ici ou visitez :\n${SITE_URL}/contact`
+        );
+      }
     }, 24 * 60 * 60 * 1000);
 
-    // ─── Email 3 : Relance J+2 (48h) ─────────────────────────────────────
+    // ─── Email + WA 3 : Relance J+2 (48h) ───────────────────────────────
     setTimeout(() => {
       sendEmail(transporter, {
         to: email,
         subject: `🎓 Un accompagnement sur mesure vous attend | ${SITE_NAME}`,
         html: email4_followup(name, service ?? ""),
       });
+      if (phone) {
+        const firstName = name.split(" ")[0];
+        sendWhatsAppMessage(
+          phone,
+          `⏰ Bonjour ${firstName},\n\n` +
+          `Votre place est encore disponible ! Les délais académiques approchent et nos rédacteurs experts sont prêts pour votre *${service || "projet"}*.\n\n` +
+          `➡️ Un simple message ici suffit pour démarrer.\n\n` +
+          `Si vous ne souhaitez plus être contacté, répondez *STOP*.`
+        );
+      }
     }, 48 * 60 * 60 * 1000);
 
   } catch (err) {
