@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { FileText, Download, RefreshCw, CheckCircle } from "lucide-react";
+import { useState, useRef } from "react";
+import { FileText, Download, RefreshCw, CheckCircle, Upload, Image } from "lucide-react";
+import { SignaturePad } from "@/components/ui/SignaturePad";
 
 const API_BASE = import.meta.env.BASE_URL?.replace(/\/$/, "")
   ? `${window.location.origin}${import.meta.env.BASE_URL?.replace(/\/$/, "")}/api`
@@ -33,6 +34,18 @@ export default function DevisGenerator() {
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [clientSignature, setClientSignature] = useState<string | null>(null);
+  const [companySignature, setCompanySignature] = useState<string | null>(null);
+  const [companyStamp, setCompanyStamp] = useState<string | null>(null);
+  const sigFileRef = useRef<HTMLInputElement>(null);
+  const stampFileRef = useRef<HTMLInputElement>(null);
+  const [activeTab, setActiveTab] = useState<"client" | "admin">("client");
+
+  function loadImage(file: File, setter: (s: string) => void) {
+    const reader = new FileReader();
+    reader.onload = (e) => { if (e.target?.result) setter(e.target.result as string); };
+    reader.readAsDataURL(file);
+  }
 
   const totalHT = Number(form.pages) * Number(form.unitPrice);
   const acompteVal = form.acompte ? Number(form.acompte) : totalHT * 0.3;
@@ -60,6 +73,9 @@ export default function DevisGenerator() {
         acompte: form.acompte ? Number(form.acompte) : undefined,
         notes: form.notes || undefined,
         number: form.number || undefined,
+        clientSignature: clientSignature || undefined,
+        companySignature: companySignature || undefined,
+        companyStamp: companyStamp || undefined,
       };
 
       const res = await fetch(`${API_BASE}/devis`, {
@@ -207,6 +223,66 @@ export default function DevisGenerator() {
                 <label className={labelCls}>N° de document (optionnel)</label>
                 <input className={inputCls} value={form.number} onChange={(e) => set("number", e.target.value)} placeholder="Auto-généré si vide" />
               </div>
+            </div>
+
+            {/* Signature client */}
+            <div className="bg-white rounded-xl border border-gray-200 p-5">
+              <p className="text-sm font-bold text-[#0f2862] mb-1 flex items-center gap-2">
+                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">4</span>
+                Signature électronique du client
+              </p>
+              <p className="text-xs text-gray-400 mb-3">Le client dessine sa signature directement sur le document</p>
+              <SignaturePad
+                onSigned={setClientSignature}
+                label="Le client trace sa signature ici"
+                height={120}
+              />
+              {clientSignature && (
+                <p className="text-xs text-green-600 mt-2 flex items-center gap-1">
+                  <CheckCircle size={12} /> Signature enregistrée — elle apparaîtra dans le PDF
+                </p>
+              )}
+            </div>
+
+            {/* Admin — tampon & signature prestataire */}
+            <div className="bg-[#eff6ff] rounded-xl border border-blue-100 p-5">
+              <p className="text-sm font-bold text-[#0f2862] mb-1 flex items-center gap-2">
+                ⚙️ Options prestataire (admin)
+              </p>
+              <p className="text-xs text-gray-500 mb-4">Personnalisez la signature et le tampon qui apparaissent sur le PDF</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className={labelCls}>Signature prestataire</label>
+                  <input ref={sigFileRef} type="file" accept="image/*" className="hidden"
+                    onChange={(e) => { if (e.target.files?.[0]) loadImage(e.target.files[0], setCompanySignature); }} />
+                  <button type="button" onClick={() => sigFileRef.current?.click()}
+                    className={`w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed rounded-lg text-sm transition-all ${companySignature ? "border-green-400 bg-green-50 text-green-700" : "border-gray-300 text-gray-500 hover:border-[#0f2862]"}`}>
+                    {companySignature ? <><CheckCircle size={14} /> Signature chargée</> : <><Upload size={14} /> Charger une signature</>}
+                  </button>
+                  {companySignature && (
+                    <div className="mt-2 p-2 bg-white border border-gray-100 rounded-lg">
+                      <img src={companySignature} alt="Signature" className="h-10 object-contain" />
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <label className={labelCls}>Tampon / Cachet</label>
+                  <input ref={stampFileRef} type="file" accept="image/*" className="hidden"
+                    onChange={(e) => { if (e.target.files?.[0]) loadImage(e.target.files[0], setCompanyStamp); }} />
+                  <button type="button" onClick={() => stampFileRef.current?.click()}
+                    className={`w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed rounded-lg text-sm transition-all ${companyStamp ? "border-green-400 bg-green-50 text-green-700" : "border-gray-300 text-gray-500 hover:border-[#0f2862]"}`}>
+                    {companyStamp ? <><CheckCircle size={14} /> Tampon chargé</> : <><Image size={14} /> Charger un tampon</>}
+                  </button>
+                  {companyStamp && (
+                    <div className="mt-2 p-2 bg-white border border-gray-100 rounded-lg flex items-center justify-center">
+                      <img src={companyStamp} alt="Tampon" className="h-10 object-contain" />
+                    </div>
+                  )}
+                </div>
+              </div>
+              <p className="text-xs text-gray-400 mt-3">
+                💡 Par défaut le PDF utilise la signature et le tampon intégrés au serveur. Ces options remplacent les visuels par défaut.
+              </p>
             </div>
           </div>
 

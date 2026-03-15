@@ -322,6 +322,9 @@ router.post("/devis", async (req, res) => {
     acompte,
     notes,
     number,
+    clientSignature,
+    companySignature,
+    companyStamp,
   } = req.body;
 
   if (!name || !email) {
@@ -342,6 +345,9 @@ router.post("/devis", async (req, res) => {
     unitPrice: Number(unitPrice) || 30,
     acompte: acompte ? Number(acompte) : undefined,
     notes,
+    clientSignature: typeof clientSignature === "string" ? clientSignature : undefined,
+    companySignature: typeof companySignature === "string" ? companySignature : undefined,
+    companyStamp: typeof companyStamp === "string" ? companyStamp : undefined,
   };
 
   try {

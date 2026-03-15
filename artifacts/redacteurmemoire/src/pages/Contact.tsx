@@ -169,6 +169,7 @@ export function Contact() {
   );
   const { toast } = useToast();
   const [formSent, setFormSent] = useState(false);
+  const [wantsCallback, setWantsCallback] = useState(false);
   const [defaultService, setDefaultService] = useState("");
   const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
@@ -229,7 +230,13 @@ export function Contact() {
   });
 
   const onSubmit = (data: ContactFormValues) => {
-    contactMutation.mutate({ data });
+    const fullData = {
+      ...data,
+      message: wantsCallback
+        ? `[📞 DEMANDE DE RAPPEL TÉLÉPHONIQUE]\n\n${data.message}`
+        : data.message,
+    };
+    contactMutation.mutate({ data: fullData });
   };
 
   return (
@@ -295,7 +302,18 @@ export function Contact() {
                       <Mail className="w-8 h-8 text-green-600" />
                     </div>
                     <h3 className="text-2xl font-display font-bold text-primary mb-2">Demande envoyée !</h3>
-                    <p className="text-muted-foreground mb-6 text-sm">Nous avons bien reçu votre demande. Vous recevrez une réponse sous 24h.</p>
+                    <p className="text-muted-foreground mb-4 text-sm">Nous avons bien reçu votre demande. Vous recevrez une confirmation par email dans quelques instants.</p>
+                    {wantsCallback && (
+                      <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 mb-5 text-left">
+                        <p className="text-amber-800 font-semibold text-sm flex items-center gap-2">
+                          📞 Rappel téléphonique confirmé
+                        </p>
+                        <p className="text-amber-700 text-xs mt-1">
+                          Babacar vous appellera personnellement dans les 24h au numéro que vous avez fourni.
+                          Assurez-vous d'être disponible.
+                        </p>
+                      </div>
+                    )}
                     <a
                       href={`https://wa.me/33661956495`}
                       target="_blank"
@@ -305,7 +323,7 @@ export function Contact() {
                       <span>💬</span> Contacter sur WhatsApp
                     </a>
                     <br />
-                    <button onClick={() => setFormSent(false)} className="text-sm text-muted-foreground hover:text-primary underline mt-2">
+                    <button onClick={() => { setFormSent(false); setWantsCallback(false); }} className="text-sm text-muted-foreground hover:text-primary underline mt-2">
                       Envoyer une autre demande
                     </button>
                   </div>
@@ -450,6 +468,28 @@ export function Contact() {
                       placeholder="Décrivez votre projet, délai souhaité, contraintes particulières..."
                     />
                     {errors.message && <p className="text-red-500 text-xs">{errors.message.message}</p>}
+                  </div>
+
+                  {/* Rappel téléphonique */}
+                  <div
+                    onClick={() => setWantsCallback(!wantsCallback)}
+                    className={`cursor-pointer flex items-start gap-3 p-3 rounded-xl border-2 transition-all ${
+                      wantsCallback
+                        ? "border-secondary bg-secondary/10"
+                        : "border-gray-200 bg-gray-50 hover:border-gray-300"
+                    }`}
+                  >
+                    <div className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center flex-shrink-0 border-2 transition-all ${
+                      wantsCallback ? "bg-secondary border-secondary" : "border-gray-300 bg-white"
+                    }`}>
+                      {wantsCallback && <span className="text-white text-[10px] font-bold">✓</span>}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">📞 Je souhaite être rappelé(e)</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        Babacar vous appellera personnellement dans les 24h pour répondre à toutes vos questions.
+                      </p>
+                    </div>
                   </div>
 
                   <button

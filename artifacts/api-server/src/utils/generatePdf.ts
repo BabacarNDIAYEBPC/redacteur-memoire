@@ -138,6 +138,9 @@ export interface DevisData {
   unitPrice: number;
   acompte?: number;
   notes?: string;
+  clientSignature?: string;
+  companySignature?: string;
+  companyStamp?: string;
 }
 
 export function generatePdf(data: DevisData): Promise<Buffer> {
@@ -358,23 +361,57 @@ export function generatePdf(data: DevisData): Promise<Buffer> {
     const sigBoxL = margin;
     const sigBoxR = 330;
 
-    doc.rect(sigBoxL, y, 240, 80).strokeColor(COLORS.border).lineWidth(0.5).stroke();
+    doc.rect(sigBoxL, y, 240, 90).strokeColor(COLORS.border).lineWidth(0.5).stroke();
     doc.font("Helvetica-Bold").fontSize(7.5).fillColor(COLORS.navy).text("Signature et cachet du prestataire", sigBoxL + 8, y + 4, { lineBreak: false });
     doc.font("Helvetica").fontSize(7).fillColor(COLORS.midGray).text("Babacar NDIAYE — Gérant PERFORMANCE CONSULTING GROUPE", sigBoxL + 8, y + 14, { lineBreak: false });
 
-    const sigPath = path.join(IMAGES_DIR, "signature.png");
-    if (fs.existsSync(sigPath)) {
-      doc.image(sigPath, sigBoxL + 8, y + 20, { height: 38, fit: [100, 38] });
+    // Company signature — custom or default file
+    const useSig = data.companySignature ?? null;
+    if (useSig && useSig.startsWith("data:")) {
+      const buf = Buffer.from(useSig.split(",")[1], "base64");
+      doc.image(buf, sigBoxL + 8, y + 22, { height: 36, fit: [110, 36] });
+    } else {
+      const sigPath = path.join(IMAGES_DIR, "signature.png");
+      if (fs.existsSync(sigPath)) {
+        doc.image(sigPath, sigBoxL + 8, y + 22, { height: 36, fit: [110, 36] });
+      }
     }
 
-    // Stamp
-    drawStamp(doc, sigBoxL + 196, y + 44, 34);
+    // Company stamp — custom or programmatic
+    if (data.companyStamp && data.companyStamp.startsWith("data:")) {
+      const buf = Buffer.from(data.companyStamp.split(",")[1], "base64");
+      doc.image(buf, sigBoxL + 178, y + 18, { width: 54, height: 54, fit: [54, 54] });
+    } else {
+      drawStamp(doc, sigBoxL + 205, y + 52, 34);
+    }
 
     // Client signature box
-    doc.rect(sigBoxR, y, 233, 80).strokeColor(COLORS.border).lineWidth(0.5).stroke();
+    doc.rect(sigBoxR, y, 233, 90).strokeColor(COLORS.border).lineWidth(0.5).stroke();
     doc.font("Helvetica-Bold").fontSize(7.5).fillColor(COLORS.navy).text("Bon pour accord — Signature du client", sigBoxR + 8, y + 4, { lineBreak: false });
     doc.font("Helvetica").fontSize(7).fillColor(COLORS.midGray).text(data.client.name, sigBoxR + 8, y + 14, { lineBreak: false });
-    doc.font("Helvetica").fontSize(7).fillColor(COLORS.midGray).text("Date : _____ / _____ / __________", sigBoxR + 8, y + 60, { lineBreak: false });
+
+    if (data.clientSignature && data.clientSignature.startsWith("data:")) {
+      const buf = Buffer.from(data.clientSignature.split(",")[1], "base64");
+      doc.image(buf, sigBoxR + 8, y + 24, { height: 40, fit: [215, 40] });
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(7)
+        .fillColor(COLORS.green)
+        .text("✓ Signé électroniquement", sigBoxR + 8, y + 66, { lineBreak: false });
+    } else {
+      doc
+        .rect(sigBoxR + 8, y + 24, 215, 40)
+        .dash(3, { space: 3 })
+        .strokeColor("#d1d5db")
+        .lineWidth(0.5)
+        .stroke();
+      doc
+        .font("Helvetica")
+        .fontSize(7.5)
+        .fillColor("#d1d5db")
+        .text("Signature du client", sigBoxR + 70, y + 40, { lineBreak: false });
+    }
+    doc.font("Helvetica").fontSize(7).fillColor(COLORS.midGray).text("Date : _____ / _____ / __________", sigBoxR + 8, y + 72, { lineBreak: false });
 
     // ── FOOTER ───────────────────────────────────────────────────────────────
     doc.rect(0, doc.page.height - 36, pageW, 36).fillColor(COLORS.navy).fill();
