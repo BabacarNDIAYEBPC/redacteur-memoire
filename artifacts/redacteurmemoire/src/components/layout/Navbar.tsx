@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -218,6 +218,15 @@ export function Navbar() {
               Devis Gratuit
             </Link>
           </nav>
+
+          {/* Phone number — mobile only */}
+          <a
+            href="tel:+33661956495"
+            className="md:hidden flex items-center gap-1.5 text-primary font-semibold text-sm bg-white/90 px-3 py-2 rounded-lg shadow-sm"
+          >
+            <Phone size={15} className="text-secondary flex-shrink-0" />
+            <span>+33 6 61 95 64 95</span>
+          </a>
 
           {/* Mobile Menu Button */}
           <button
