@@ -92,21 +92,20 @@ export function Home() {
   return (
     <Layout>
       {/* Hero Section — full-screen background, unified layout */}
-      {/* ══ MOBILE HERO ══ photo court (deux visages) + carte texte qui remonte */}
-      <div className="md:hidden">
-        {/* Zone photo — hauteur 55vw → contrainte largeur → les deux visages visibles */}
-        <div className="relative w-full mt-14" style={{ height: "65vh" }}>
-          <img
-            src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
-            alt="Babacar NDIAYE, expert en rédaction académique"
-            className="absolute inset-0 w-full h-full object-cover object-left"
-          />
-          {/* Dégradé bas pour fondre la photo dans la carte */}
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent" />
-        </div>
+      {/* ══ MOBILE HERO ══ texte en overlay bas de la photo */}
+      <div className="md:hidden relative" style={{ height: "100dvh", maxHeight: 844 }}>
+        {/* Photo plein cadre */}
+        <img
+          src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+          alt="Babacar NDIAYE, expert en rédaction académique"
+          className="absolute inset-0 w-full h-full object-cover object-left"
+        />
 
-        {/* Carte texte qui remonte sur la photo (card-lift) */}
-        <div className="relative z-10 -mt-6 bg-white rounded-t-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.08)] px-5 pt-7 pb-10 space-y-4">
+        {/* Dégradé du bas — transparent → blanc pour lisibilité du texte */}
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-white via-white/90 to-transparent" />
+
+        {/* Texte en overlay, ancré en bas */}
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-8 space-y-3 z-10" style={{ paddingTop: 56 }}>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
@@ -117,14 +116,8 @@ export function Home() {
             <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
           </h1>
 
-          <p className="text-base text-[#1a6fb5] font-semibold italic">
-            Taux de plagiat garanti &lt; 5%
-          </p>
-
-          <p className="text-sm text-gray-700 leading-relaxed">
-            Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
-            <strong className="text-primary">+500 travaux rédigés</strong>{" "}
-            avec validation et confidentialité garanties.
+          <p className="text-sm text-[#1a6fb5] font-semibold italic">
+            Taux de plagiat garanti &lt; 5% — +500 travaux rédigés
           </p>
 
           <div className="flex flex-col gap-3 pt-1">
@@ -143,10 +136,10 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
             {["100% confidentiel", "Livraison garantie", "Devis gratuit 24h"].map((t) => (
-              <div key={t} className="flex items-center gap-2 text-gray-600 text-sm">
-                <CheckCircle size={13} className="text-[#1a6fb5] flex-shrink-0" />
+              <div key={t} className="flex items-center gap-1.5 text-gray-600 text-xs">
+                <CheckCircle size={12} className="text-[#1a6fb5] flex-shrink-0" />
                 <span>{t}</span>
               </div>
             ))}
