@@ -84,7 +84,7 @@ export function Navbar() {
       <div
         className={cn(
           "transition-all duration-300 w-full",
-          isScrolled || mobileMenuOpen ? "bg-white/95 backdrop-blur-sm shadow-sm py-2" : "bg-transparent py-3"
+          isScrolled || mobileMenuOpen ? "bg-white shadow-sm py-2" : "bg-transparent py-3"
         )}
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -221,7 +221,7 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2.5 rounded-lg bg-white/80 backdrop-blur-sm text-primary shadow-sm"
+            className="md:hidden p-2.5 rounded-lg bg-white text-primary shadow-sm"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
