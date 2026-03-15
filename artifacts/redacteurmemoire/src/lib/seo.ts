@@ -58,7 +58,7 @@ export function applySEO(title: string, description: string, path?: string) {
     setMeta("twitter:description", description);
     setMeta("twitter:image", DEFAULT_OG_IMAGE);
 
-    setMeta("robots", "index, follow");
+    setMeta("robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
   }, [title, description, path]);
 }
 

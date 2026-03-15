@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Mail, Phone, MapPin, ArrowRight, BookOpen, Clock, ShieldCheck } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, BookOpen, Clock, ShieldCheck, Facebook, Youtube } from "lucide-react";
 import { useState } from "react";
 
 export function Footer() {
@@ -37,11 +37,30 @@ export function Footer() {
               Service professionnel d'accompagnement à la rédaction académique en France. Excellence, confidentialité et respect des délais garantis.
             </p>
             <div className="flex gap-4">
-              {/* Trust badges */}
               <div className="flex items-center gap-2 text-white/80 text-xs font-medium">
                 <ShieldCheck size={16} className="text-secondary" />
                 100% Confidentiel
               </div>
+            </div>
+            <div className="flex gap-3 mt-2">
+              <a
+                href="https://www.facebook.com/RedacteurMemoire"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Rédacteur Mémoire"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-secondary hover:text-primary transition-all duration-300"
+              >
+                <Facebook size={18} />
+              </a>
+              <a
+                href="https://www.youtube.com/@redacteurmemoire"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube Rédacteur Mémoire"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-secondary hover:text-primary transition-all duration-300"
+              >
+                <Youtube size={18} />
+              </a>
             </div>
           </div>
 
@@ -97,9 +116,11 @@ export function Footer() {
                   <span className="text-sm">redaction@redacteurmemoire.com</span>
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-white/70">
-                <Phone size={20} className="mt-0.5 text-secondary flex-shrink-0" />
-                <span className="text-sm">WhatsApp: +33 6 XX XX XX XX<br/>(Lundi - Samedi, 9h-19h)</span>
+              <li>
+                <a href="https://wa.me/33661956495" target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-white/70 hover:text-secondary transition-colors">
+                  <Phone size={20} className="mt-0.5 text-secondary flex-shrink-0" />
+                  <span className="text-sm">+33 6 61 95 64 95<br/>(Lundi - Dimanche, 8h-22h)</span>
+                </a>
               </li>
               <li className="flex items-start gap-3 text-white/70">
                 <MapPin size={20} className="mt-0.5 text-secondary flex-shrink-0" />
