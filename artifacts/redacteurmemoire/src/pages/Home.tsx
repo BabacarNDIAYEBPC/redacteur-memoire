@@ -92,23 +92,78 @@ export function Home() {
   return (
     <Layout>
       {/* Hero Section — full-screen background, unified layout */}
-      <section className="relative min-h-screen flex items-end md:items-center overflow-hidden">
-        {/* Background photo — faces visible on mobile with center-40% anchor */}
+      {/* ══ MOBILE HERO ══ photo court (deux visages) + carte texte qui remonte */}
+      <div className="md:hidden">
+        {/* Zone photo — hauteur 55vw → contrainte largeur → les deux visages visibles */}
+        <div className="relative w-full mt-14" style={{ height: "58vw", minHeight: 210, maxHeight: 260 }}>
+          <img
+            src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+            alt="Babacar NDIAYE, expert en rédaction académique"
+            className="absolute inset-0 w-full h-full object-cover object-left"
+          />
+          {/* Dégradé bas pour fondre la photo dans la carte */}
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent" />
+        </div>
+
+        {/* Carte texte qui remonte sur la photo (card-lift) */}
+        <div className="relative z-10 -mt-6 bg-white rounded-t-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.08)] px-5 pt-7 pb-10 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+            Service d'excellence académique
+          </div>
+
+          <h1 className="text-3xl font-display font-bold text-primary leading-tight">
+            Rédaction de mémoire<br />
+            <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
+          </h1>
+
+          <p className="text-base text-[#1a6fb5] font-semibold italic">
+            Taux de plagiat garanti &lt; 5%
+          </p>
+
+          <p className="text-sm text-gray-700 leading-relaxed">
+            Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
+            <strong className="text-primary">+500 travaux rédigés</strong>{" "}
+            avec validation et confidentialité garanties.
+          </p>
+
+          <div className="flex flex-col gap-3 pt-1">
+            <Link
+              href="/contact"
+              className="px-6 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center flex items-center justify-center gap-2 group"
+            >
+              Demander un devis gratuit
+              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <Link
+              href="/services"
+              className="px-6 py-3 rounded-xl border-2 border-primary/30 text-primary font-medium text-base text-center"
+            >
+              Découvrir nos services
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+            {["100% confidentiel", "Livraison garantie", "Devis gratuit 24h"].map((t) => (
+              <div key={t} className="flex items-center gap-2 text-gray-600 text-sm">
+                <CheckCircle size={13} className="text-[#1a6fb5] flex-shrink-0" />
+                <span>{t}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ══ DESKTOP HERO ══ original full-screen layout */}
+      <section className="relative min-h-screen hidden md:flex items-center overflow-hidden">
         <img
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
           alt="Rédacteur Mémoire - Service d'aide à la rédaction académique"
-          className="absolute inset-0 w-full h-full object-cover [object-position:18%_top] md:[object-position:left_center]"
+          className="absolute inset-0 w-full h-full object-cover object-left"
         />
-
-        {/* Mobile overlay: 100% transparent at top (faces clear), white only at bottom (text) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-50% to-white md:hidden" />
-
-        {/* Desktop: no overlay needed (photo grey area on the right holds the text) */}
-
-        {/* Text */}
-        <div className="relative z-10 w-full pb-10 md:pb-0">
+        <div className="relative z-10 w-full">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex md:justify-end">
+            <div className="flex justify-end">
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -119,39 +174,34 @@ export function Home() {
                   <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
                   Service d'excellence académique
                 </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary leading-tight">
+                <h1 className="text-4xl md:text-5xl font-display font-bold text-primary leading-tight">
                   Rédaction de mémoire<br />
                   <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
                 </h1>
-
-                <p className="text-lg sm:text-xl text-[#1a6fb5] font-semibold italic">
+                <p className="text-xl text-[#1a6fb5] font-semibold italic">
                   Taux de plagiat garanti &lt; 5%
                 </p>
-
-                <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                <p className="text-base text-gray-700 leading-relaxed">
                   Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
                   <strong className="text-primary">+500 travaux rédigés</strong>{" "}
                   avec validation et confidentialité garanties. Délais express disponibles.
                 </p>
-
-                <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                <div className="flex flex-col sm:flex-row gap-4 pt-2">
                   <Link
                     href="/contact"
-                    className="px-6 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center hover:bg-primary hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group"
+                    className="px-7 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center hover:bg-primary hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group"
                   >
                     Demander un devis gratuit
                     <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
                   <Link
                     href="/services"
-                    className="px-6 py-4 rounded-xl border-2 border-primary/30 text-primary font-medium text-base text-center hover:bg-primary/5 transition-all duration-300"
+                    className="px-7 py-4 rounded-xl border border-primary/30 text-primary font-medium text-base text-center hover:bg-primary/5 transition-all duration-300"
                   >
                     Découvrir nos services
                   </Link>
                 </div>
-
-                <div className="flex flex-wrap gap-3 pt-1">
+                <div className="flex flex-wrap gap-4 pt-2">
                   <div className="flex items-center gap-2 text-gray-600 text-sm">
                     <CheckCircle size={15} className="text-[#1a6fb5] flex-shrink-0" />
                     <span>100% confidentiel</span>
