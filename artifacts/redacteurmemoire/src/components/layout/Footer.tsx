@@ -1,7 +1,25 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Mail, Phone, MapPin, ArrowRight, BookOpen, Clock, ShieldCheck } from "lucide-react";
+import { useState } from "react";
 
 export function Footer() {
+  const [, setLocation] = useLocation();
+  const [clicks, setClicks] = useState(0);
+  const [timer, setTimer] = useState<ReturnType<typeof setTimeout> | null>(null);
+
+  function handleAdminClick() {
+    const next = clicks + 1;
+    setClicks(next);
+    if (timer) clearTimeout(timer);
+    if (next >= 3) {
+      setClicks(0);
+      setLocation("/admin/devis");
+    } else {
+      const t = setTimeout(() => setClicks(0), 2000);
+      setTimer(t);
+    }
+  }
+
   return (
     <footer className="bg-primary text-white pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -92,7 +110,16 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50">
-          <p>© {new Date().getFullYear()} Rédacteur Mémoire. Tous droits réservés.</p>
+          <p
+            onClick={handleAdminClick}
+            className="cursor-default select-none"
+            title=""
+          >
+            © {new Date().getFullYear()} Rédacteur Mémoire. Tous droits réservés.
+            {clicks > 0 && (
+              <span className="ml-1 opacity-30">{Array(clicks).fill("·").join("")}</span>
+            )}
+          </p>
           <div className="flex gap-6">
             <Link href="#" className="hover:text-white transition-colors">Mentions Légales</Link>
             <Link href="#" className="hover:text-white transition-colors">CGV</Link>
