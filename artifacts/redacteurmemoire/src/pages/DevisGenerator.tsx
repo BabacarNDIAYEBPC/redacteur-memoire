@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect } from "react";
-import { FileText, Download, RefreshCw, CheckCircle, Upload, Image, Wifi, WifiOff, Smartphone } from "lucide-react";
+import { useState, useEffect } from "react";
+import { FileText, Download, RefreshCw, CheckCircle, Wifi, WifiOff, Smartphone } from "lucide-react";
 import { SignaturePad } from "@/components/ui/SignaturePad";
+import { StampGenerator } from "@/components/ui/StampGenerator";
 
 const API_BASE = import.meta.env.BASE_URL?.replace(/\/$/, "")
   ? `${window.location.origin}${import.meta.env.BASE_URL?.replace(/\/$/, "")}/api`
@@ -37,8 +38,6 @@ export default function DevisGenerator() {
   const [clientSignature, setClientSignature] = useState<string | null>(null);
   const [companySignature, setCompanySignature] = useState<string | null>(null);
   const [companyStamp, setCompanyStamp] = useState<string | null>(null);
-  const sigFileRef = useRef<HTMLInputElement>(null);
-  const stampFileRef = useRef<HTMLInputElement>(null);
   const [activeTab, setActiveTab] = useState<"client" | "admin">("client");
   const [waStatus, setWaStatus] = useState<{ connected: boolean; hasQR: boolean; connecting: boolean } | null>(null);
   const [waQR, setWaQR] = useState<string | null>(null);
@@ -62,12 +61,6 @@ export default function DevisGenerator() {
     const interval = setInterval(poll, 5000);
     return () => clearInterval(interval);
   }, []);
-
-  function loadImage(file: File, setter: (s: string) => void) {
-    const reader = new FileReader();
-    reader.onload = (e) => { if (e.target?.result) setter(e.target.result as string); };
-    reader.readAsDataURL(file);
-  }
 
   const totalHT = Number(form.pages) * Number(form.unitPrice);
   const acompteVal = form.acompte ? Number(form.acompte) : totalHT * 0.3;
@@ -266,45 +259,49 @@ export default function DevisGenerator() {
               )}
             </div>
 
-            {/* Admin — tampon & signature prestataire */}
+            {/* Admin — signature prestataire */}
             <div className="bg-[#eff6ff] rounded-xl border border-blue-100 p-5">
               <p className="text-sm font-bold text-[#0f2862] mb-1 flex items-center gap-2">
-                ⚙️ Options prestataire (admin)
+                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">5</span>
+                Signature du prestataire
               </p>
-              <p className="text-xs text-gray-500 mb-4">Personnalisez la signature et le tampon qui apparaissent sur le PDF</p>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className={labelCls}>Signature prestataire</label>
-                  <input ref={sigFileRef} type="file" accept="image/*" className="hidden"
-                    onChange={(e) => { if (e.target.files?.[0]) loadImage(e.target.files[0], setCompanySignature); }} />
-                  <button type="button" onClick={() => sigFileRef.current?.click()}
-                    className={`w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed rounded-lg text-sm transition-all ${companySignature ? "border-green-400 bg-green-50 text-green-700" : "border-gray-300 text-gray-500 hover:border-[#0f2862]"}`}>
-                    {companySignature ? <><CheckCircle size={14} /> Signature chargée</> : <><Upload size={14} /> Charger une signature</>}
-                  </button>
-                  {companySignature && (
-                    <div className="mt-2 p-2 bg-white border border-gray-100 rounded-lg">
-                      <img src={companySignature} alt="Signature" className="h-10 object-contain" />
-                    </div>
-                  )}
-                </div>
-                <div>
-                  <label className={labelCls}>Tampon / Cachet</label>
-                  <input ref={stampFileRef} type="file" accept="image/*" className="hidden"
-                    onChange={(e) => { if (e.target.files?.[0]) loadImage(e.target.files[0], setCompanyStamp); }} />
-                  <button type="button" onClick={() => stampFileRef.current?.click()}
-                    className={`w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed rounded-lg text-sm transition-all ${companyStamp ? "border-green-400 bg-green-50 text-green-700" : "border-gray-300 text-gray-500 hover:border-[#0f2862]"}`}>
-                    {companyStamp ? <><CheckCircle size={14} /> Tampon chargé</> : <><Image size={14} /> Charger un tampon</>}
-                  </button>
-                  {companyStamp && (
-                    <div className="mt-2 p-2 bg-white border border-gray-100 rounded-lg flex items-center justify-center">
-                      <img src={companyStamp} alt="Tampon" className="h-10 object-contain" />
-                    </div>
-                  )}
-                </div>
-              </div>
-              <p className="text-xs text-gray-400 mt-3">
-                💡 Par défaut le PDF utilise la signature et le tampon intégrés au serveur. Ces options remplacent les visuels par défaut.
+              <p className="text-xs text-gray-500 mb-3">Tracez votre signature — elle sera intégrée dans le PDF</p>
+              <SignaturePad
+                onSigned={setCompanySignature}
+                label="Babacar NDIAYE — tracez votre signature"
+                height={110}
+              />
+              {companySignature && (
+                <p className="text-xs text-green-600 mt-2 flex items-center gap-1">
+                  <CheckCircle size={12} /> Signature enregistrée — elle apparaîtra dans le PDF
+                </p>
+              )}
+            </div>
+
+            {/* Admin — tampon généré */}
+            <div className="bg-[#eff6ff] rounded-xl border border-blue-100 p-5">
+              <p className="text-sm font-bold text-[#0f2862] mb-1 flex items-center gap-2">
+                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">6</span>
+                Tampon officiel
               </p>
+              <p className="text-xs text-gray-500 mb-4">Générez votre cachet officiel — personnalisez la couleur et le texte</p>
+              <StampGenerator onGenerated={setCompanyStamp} />
+              {companyStamp && (
+                <div className="mt-3 flex items-center gap-3 bg-white border border-gray-100 rounded-xl p-3">
+                  <img src={companyStamp} alt="Tampon" className="h-14 w-14 object-contain" />
+                  <div>
+                    <p className="text-xs font-semibold text-gray-700">Tampon actif</p>
+                    <p className="text-xs text-gray-400">Ce tampon sera intégré au bas du PDF</p>
+                    <button
+                      type="button"
+                      onClick={() => setCompanyStamp(null)}
+                      className="text-xs text-red-400 hover:text-red-600 mt-1"
+                    >
+                      Retirer le tampon
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
