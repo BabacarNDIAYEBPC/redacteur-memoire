@@ -93,7 +93,7 @@ export function Home() {
     <Layout>
       {/* Hero Section — full-screen background, unified layout */}
       {/* ══ MOBILE HERO ══ texte en overlay bas de la photo */}
-      <div className="md:hidden relative" style={{ height: "100dvh", maxHeight: 844 }}>
+      <div className="md:hidden relative overflow-hidden" style={{ height: "65vh", minHeight: 480 }}>
         {/* Photo plein cadre */}
         <img
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
@@ -105,7 +105,7 @@ export function Home() {
         <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-white via-white/90 to-transparent" />
 
         {/* Texte en overlay, ancré en bas */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-8 space-y-3 z-10" style={{ paddingTop: 56 }}>
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-6 space-y-2.5 z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
