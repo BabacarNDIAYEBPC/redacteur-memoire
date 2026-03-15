@@ -98,14 +98,14 @@ export function Home() {
         <img
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
           alt="Babacar NDIAYE, expert en rédaction académique"
-          className="absolute inset-0 w-full h-full object-cover [object-position:15%_center]"
+          className="absolute inset-0 w-full h-full object-cover [object-position:10%_center]"
         />
 
         {/* Dégradé : transparent en haut → blanc en bas à partir du milieu */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[45%] to-white" />
 
         {/* Texte ancré en bas — commence à mi-image */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-24 space-y-2 z-10">
+        <div className="absolute inset-x-0 bottom-0 pl-5 pr-20 pb-8 space-y-2 z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
