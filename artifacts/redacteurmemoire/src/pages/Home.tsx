@@ -102,7 +102,7 @@ export function Home() {
         />
 
         {/* Dégradé : transparent en haut → blanc en bas à partir du milieu */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[45%] to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[35%] via-white/85 via-[52%] to-white" />
 
         {/* Texte ancré en bas — commence à mi-image */}
         <div className="absolute inset-x-0 bottom-0 pl-5 pr-20 pb-16 space-y-2 z-10">
