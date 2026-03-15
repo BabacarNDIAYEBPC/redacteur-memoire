@@ -28,6 +28,9 @@ import { PowerpointSoutenance } from "./pages/memoires/PowerpointSoutenance";
 import { PitchSoutenance } from "./pages/memoires/PitchSoutenance";
 import { CoachingSoutenance } from "./pages/memoires/CoachingSoutenance";
 import DevisGenerator from "./pages/DevisGenerator";
+import { MentionsLegales } from "./pages/MentionsLegales";
+import { CGV } from "./pages/CGV";
+import { PolitiqueConfidentialite } from "./pages/PolitiqueConfidentialite";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -65,6 +68,9 @@ function Router() {
       <Route path="/powerpoint-soutenance" component={PowerpointSoutenance} />
       <Route path="/pitch-soutenance" component={PitchSoutenance} />
       <Route path="/coaching-soutenance" component={CoachingSoutenance} />
+      <Route path="/mentions-legales" component={MentionsLegales} />
+      <Route path="/cgv" component={CGV} />
+      <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
       <Route path="/admin/devis" component={DevisGenerator} />
 
       <Route component={NotFound} />

@@ -107,5 +107,8 @@ All 22 public pages have complete SEO coverage:
 - **.well-known/ai-plugin.json**: AI plugin manifest for OpenAI/Perplexity discoverability
 - **SEO function**: `applySEO(title, description, path)` in `src/lib/seo.ts` handles all meta tags dynamically; `applyStructuredData(data)` injects JSON-LD
 
-### Pages (22 public)
-Home `/`, Services `/services`, Tarifs `/tarifs`, À Propos `/a-propos`, Blog `/blog`, Contact `/contact`, 10 memoire pages (`/memoire-dscg`, `/memoire-dec`, `/memoire-finance`, `/memoire-marketing`, `/memoire-psychologie`, `/memoire-management`, `/memoire-educateur-specialise`, `/memoire-rh`, `/tfe-infirmier`, `/memoire-communication`), Rapport de Stage `/rapport-de-stage`, Article Scientifique `/article-scientifique`, VAE `/vae`, PowerPoint Soutenance `/powerpoint-soutenance`, Pitch Soutenance `/pitch-soutenance`, Coaching Soutenance `/coaching-soutenance`
+### Pages (25 public)
+Home `/`, Services `/services`, Tarifs `/tarifs`, À Propos `/a-propos`, Blog `/blog`, Contact `/contact`, 10 memoire pages (`/memoire-dscg`, `/memoire-dec`, `/memoire-finance`, `/memoire-marketing`, `/memoire-psychologie`, `/memoire-management`, `/memoire-educateur-specialise`, `/memoire-rh`, `/tfe-infirmier`, `/memoire-communication`), Rapport de Stage `/rapport-de-stage`, Article Scientifique `/article-scientifique`, VAE `/vae`, PowerPoint Soutenance `/powerpoint-soutenance`, Pitch Soutenance `/pitch-soutenance`, Coaching Soutenance `/coaching-soutenance`, Mentions Légales `/mentions-legales`, CGV `/cgv`, Politique de Confidentialité `/politique-de-confidentialite`
+
+### Security Headers
+Express middleware in `api-server/src/app.ts` sets: HSTS, X-Frame-Options, X-Content-Type-Options, X-XSS-Protection, Referrer-Policy, Permissions-Policy, and Content-Security-Policy (with environment-aware `frame-ancestors` and `connect-src` — relaxed in dev for Replit preview, strict in production).

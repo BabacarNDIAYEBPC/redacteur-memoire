@@ -12,6 +12,27 @@ app.use((_req, res, next) => {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  const isDev = process.env.NODE_ENV !== "production";
+  const cspDirectives = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com https://www.google.com https://www.gstatic.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https: blob:",
+    "frame-src 'self' https://www.youtube.com https://www.google.com",
+    isDev
+      ? "connect-src 'self' https://www.redacteurmemoire.com https://*.replit.dev https://*.replit.app wss://*.replit.dev"
+      : "connect-src 'self' https://www.redacteurmemoire.com",
+    "media-src 'self' https:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    isDev
+      ? "frame-ancestors 'self' https://*.replit.dev https://*.replit.app"
+      : "frame-ancestors 'self'",
+    "upgrade-insecure-requests",
+  ];
+  res.setHeader("Content-Security-Policy", cspDirectives.join("; "));
   next();
 });
 
