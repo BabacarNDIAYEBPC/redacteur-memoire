@@ -93,7 +93,7 @@ export function Home() {
     <Layout>
       {/* Hero Section — full-screen background, unified layout */}
       {/* ══ MOBILE HERO ══ image + dégradé transparent→blanc + texte ancré en bas */}
-      <div className="md:hidden relative mt-14" style={{ height: "65vh", minHeight: 420 }}>
+      <div className="md:hidden relative mt-14" style={{ height: "calc(100dvh - 56px)" }}>
         {/* Image — NE PAS MODIFIER */}
         <img
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
@@ -105,7 +105,7 @@ export function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[45%] to-white" />
 
         {/* Texte ancré en bas — commence à mi-image */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-5 space-y-2 z-10">
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-24 space-y-2 z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
@@ -119,18 +119,18 @@ export function Home() {
             Taux de plagiat garanti &lt; 5% — +500 travaux rédigés
           </p>
 
-          <div className="flex gap-2.5">
+          <div className="flex flex-col gap-2">
             <Link
               href="/contact"
-              className="flex-1 py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm text-center flex items-center justify-center gap-1.5"
+              className="w-full py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm text-center flex items-center justify-center gap-2"
             >
-              Devis gratuit <ArrowRight size={15} />
+              Demander un devis gratuit <ArrowRight size={15} />
             </Link>
             <Link
               href="/services"
-              className="flex-1 py-3.5 rounded-xl border-2 border-primary/30 text-primary font-semibold text-sm text-center"
+              className="w-full py-3 rounded-xl border-2 border-primary/40 text-primary font-semibold text-sm text-center bg-white/60 backdrop-blur-sm"
             >
-              Nos services
+              Découvrir nos services
             </Link>
           </div>
         </div>
