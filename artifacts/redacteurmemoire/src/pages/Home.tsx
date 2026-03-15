@@ -551,6 +551,9 @@ export function Home() {
                         <option>Rapport de Stage</option>
                         <option>Article Scientifique</option>
                         <option>Correction & Relecture</option>
+                        <option>PowerPoint de Soutenance</option>
+                        <option>Pitch de Soutenance</option>
+                        <option>Coaching de Soutenance</option>
                         <option>Autre demande</option>
                       </select>
                     </div>

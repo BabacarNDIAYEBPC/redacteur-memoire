@@ -24,6 +24,9 @@ import { MemoireCommunication } from "./pages/memoires/MemoireCommunication";
 import { RapportDeStage } from "./pages/memoires/RapportDeStage";
 import { ArticleScientifique } from "./pages/memoires/ArticleScientifique";
 import { VAE } from "./pages/memoires/VAE";
+import { PowerpointSoutenance } from "./pages/memoires/PowerpointSoutenance";
+import { PitchSoutenance } from "./pages/memoires/PitchSoutenance";
+import { CoachingSoutenance } from "./pages/memoires/CoachingSoutenance";
 import DevisGenerator from "./pages/DevisGenerator";
 
 const queryClient = new QueryClient({
@@ -59,6 +62,9 @@ function Router() {
       <Route path="/rapport-de-stage" component={RapportDeStage} />
       <Route path="/article-scientifique" component={ArticleScientifique} />
       <Route path="/vae" component={VAE} />
+      <Route path="/powerpoint-soutenance" component={PowerpointSoutenance} />
+      <Route path="/pitch-soutenance" component={PitchSoutenance} />
+      <Route path="/coaching-soutenance" component={CoachingSoutenance} />
       <Route path="/admin/devis" component={DevisGenerator} />
 
       <Route component={NotFound} />

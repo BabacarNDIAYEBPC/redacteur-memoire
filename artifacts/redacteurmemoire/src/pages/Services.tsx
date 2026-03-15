@@ -1,6 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { BookOpen, GraduationCap, PenTool, Search, Languages, FileText, CheckCircle2, Briefcase, Award } from "lucide-react";
+import { BookOpen, GraduationCap, PenTool, Search, Languages, FileText, CheckCircle2, Briefcase, Award, Presentation, Mic, UserCheck } from "lucide-react";
 import { Link } from "wouter";
 import { applySEO } from "@/lib/seo";
 
@@ -36,6 +36,30 @@ const allServices = [
     description: "Aide à la rédaction du Travail de Fin d'Études pour les étudiants en soins infirmiers (IFSI).",
     features: ["Analyse de situation d'appel", "Questionnement", "Cadre conceptuel", "Analyse des entretiens"],
     link: "/tfe-infirmier"
+  },
+  {
+    id: "powerpoint-soutenance",
+    title: "PowerPoint de Soutenance",
+    icon: <Presentation className="w-10 h-10" />,
+    description: "Création professionnelle de votre diaporama de soutenance. Design académique, slides percutantes et support visuel impactant.",
+    features: ["Design professionnel", "Synthèse du mémoire", "Graphiques et schémas", "Notes du présentateur"],
+    link: "/powerpoint-soutenance"
+  },
+  {
+    id: "pitch-soutenance",
+    title: "Pitch de Soutenance",
+    icon: <Mic className="w-10 h-10" />,
+    description: "Rédaction de votre discours de soutenance. Script structuré, transitions fluides et préparation aux questions du jury.",
+    features: ["Script minute par minute", "Formulations académiques", "Anticipation questions jury", "Adaptation au temps imparti"],
+    link: "/pitch-soutenance"
+  },
+  {
+    id: "coaching-soutenance",
+    title: "Coaching de Soutenance",
+    icon: <UserCheck className="w-10 h-10" />,
+    description: "Préparation personnalisée à l'oral. Simulation devant jury, gestion du stress, posture et expression orale en visioconférence.",
+    features: ["Simulation d'oral", "Gestion du stress", "Posture et expression", "Préparation aux questions"],
+    link: "/coaching-soutenance"
   },
   {
     id: "rapport-stage",

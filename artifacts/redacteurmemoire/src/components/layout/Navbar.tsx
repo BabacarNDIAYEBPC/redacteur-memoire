@@ -22,6 +22,9 @@ const autresServices = [
   { name: "Dossier VAE", path: "/vae" },
   { name: "Rapport de Stage", path: "/rapport-de-stage" },
   { name: "Article Scientifique", path: "/article-scientifique" },
+  { name: "PowerPoint Soutenance", path: "/powerpoint-soutenance" },
+  { name: "Pitch de Soutenance", path: "/pitch-soutenance" },
+  { name: "Coaching Soutenance", path: "/coaching-soutenance" },
 ];
 
 const navLinks = [

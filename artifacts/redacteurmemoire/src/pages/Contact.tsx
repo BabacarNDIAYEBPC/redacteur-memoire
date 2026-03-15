@@ -439,6 +439,9 @@ export function Contact() {
                       <option value="Rapport de Stage">Rapport de Stage</option>
                       <option value="Article Scientifique">Article Scientifique</option>
                       <option value="Correction & Relecture">Correction & Relecture</option>
+                      <option value="PowerPoint de Soutenance">PowerPoint de Soutenance</option>
+                      <option value="Pitch de Soutenance">Pitch de Soutenance</option>
+                      <option value="Coaching de Soutenance">Coaching de Soutenance</option>
                       <option value="Vérification Anti-plagiat">Vérification Anti-plagiat</option>
                       <option value="Reformulation">Reformulation / Paraphrase</option>
                       <option value="Traduction">Traduction Académique</option>
