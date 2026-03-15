@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { SendContactMessageBody } from "@workspace/api-zod";
 import nodemailer from "nodemailer";
+import { generatePdf, buildDevisNumber, formatDate, addDays, type DevisData } from "../utils/generatePdf.js";
 
 const router: IRouter = Router();
 
@@ -201,6 +202,7 @@ async function sendEmail(transporter: nodemailer.Transporter, options: {
   html: string;
   replyTo?: string;
   from?: string;
+  attachments?: nodemailer.Attachment[];
 }) {
   try {
     await transporter.sendMail({
@@ -209,6 +211,7 @@ async function sendEmail(transporter: nodemailer.Transporter, options: {
       replyTo: options.replyTo ?? RECIPIENT_EMAIL,
       subject: options.subject,
       html: options.html,
+      attachments: options.attachments ?? [],
     });
   } catch (err) {
     console.error(`Email send error (to ${options.to}):`, err);
@@ -227,14 +230,46 @@ router.post("/contact", async (req, res) => {
   const waLink = phoneClean ? `https://wa.me/${phoneClean}?text=${WA_TEMPLATE}` : null;
   const transporter = createTransporter();
 
+  // ─── Génération automatique du devis PDF ────────────────────────────────
+  const devisNum = buildDevisNumber();
+  const today = new Date();
+  const devisData: DevisData = {
+    type: "devis",
+    number: devisNum,
+    date: formatDate(today),
+    validUntil: formatDate(addDays(today, 30)),
+    client: { name, email, phone },
+    service: service || "Rédaction de mémoire / Travaux académiques",
+    description: message.slice(0, 200) + (message.length > 200 ? "…" : ""),
+    pages: 50,
+    unitPrice: 30,
+  };
+
+  let pdfBuffer: Buffer | null = null;
   try {
-    // ─── Email 0 : Notification immédiate à Babacar ───────────────────────
+    pdfBuffer = await generatePdf(devisData);
+  } catch (pdfErr) {
+    console.error("PDF generation error:", pdfErr);
+  }
+
+  try {
+    // ─── Email 0 : Notification immédiate à Babacar (avec PDF joint) ─────
+    const attachments: nodemailer.Attachment[] = [];
+    if (pdfBuffer) {
+      attachments.push({
+        filename: `Devis-${devisNum}-${name.replace(/\s+/g, "_")}.pdf`,
+        content: pdfBuffer,
+        contentType: "application/pdf",
+      });
+    }
+
     await sendEmail(transporter, {
       to: RECIPIENT_EMAIL,
       replyTo: email,
       from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
-      subject: `📬 [Devis] ${service || "Demande"} — ${name}`,
+      subject: `📬 [Devis ${devisNum}] ${service || "Demande"} — ${name}`,
       html: email1_notification({ name, email, phone, service, message, waLink }),
+      attachments,
     });
 
     res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
@@ -269,6 +304,57 @@ router.post("/contact", async (req, res) => {
   } catch (err) {
     console.error("Email send error:", err);
     res.status(500).json({ error: "Une erreur est survenue lors de l'envoi. Veuillez nous contacter directement sur WhatsApp ou par email." });
+  }
+});
+
+// ─── Route: Générer un devis ou facture PDF à la demande ──────────────────────
+router.post("/devis", async (req, res) => {
+  const {
+    type = "devis",
+    name,
+    email,
+    phone,
+    address,
+    service,
+    description,
+    pages,
+    unitPrice = 30,
+    acompte,
+    notes,
+    number,
+  } = req.body;
+
+  if (!name || !email) {
+    res.status(400).json({ error: "Nom et email sont requis." });
+    return;
+  }
+
+  const today = new Date();
+  const devisData: DevisData = {
+    type: type === "facture" ? "facture" : "devis",
+    number: number || buildDevisNumber(),
+    date: formatDate(today),
+    validUntil: type === "devis" ? formatDate(addDays(today, 30)) : undefined,
+    client: { name, email, phone, address },
+    service: service || "Rédaction de mémoire / Travaux académiques",
+    description: description || "Prestation de rédaction académique personnalisée",
+    pages: Number(pages) || 50,
+    unitPrice: Number(unitPrice) || 30,
+    acompte: acompte ? Number(acompte) : undefined,
+    notes,
+  };
+
+  try {
+    const pdfBuffer = await generatePdf(devisData);
+    const docLabel = type === "facture" ? "Facture" : "Devis";
+    const fileName = `${docLabel}-${devisData.number}-${name.replace(/\s+/g, "_")}.pdf`;
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${fileName}"`);
+    res.setHeader("Content-Length", pdfBuffer.length);
+    res.send(pdfBuffer);
+  } catch (err) {
+    console.error("PDF generation error:", err);
+    res.status(500).json({ error: "Erreur lors de la génération du PDF." });
   }
 });
 

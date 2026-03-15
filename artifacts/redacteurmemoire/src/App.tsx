@@ -24,6 +24,7 @@ import { MemoireCommunication } from "./pages/memoires/MemoireCommunication";
 import { RapportDeStage } from "./pages/memoires/RapportDeStage";
 import { ArticleScientifique } from "./pages/memoires/ArticleScientifique";
 import { VAE } from "./pages/memoires/VAE";
+import DevisGenerator from "./pages/DevisGenerator";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -58,6 +59,7 @@ function Router() {
       <Route path="/rapport-de-stage" component={RapportDeStage} />
       <Route path="/article-scientifique" component={ArticleScientifique} />
       <Route path="/vae" component={VAE} />
+      <Route path="/admin/devis" component={DevisGenerator} />
 
       <Route component={NotFound} />
     </Switch>
