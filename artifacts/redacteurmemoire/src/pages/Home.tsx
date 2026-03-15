@@ -95,7 +95,7 @@ export function Home() {
       {/* ══ MOBILE HERO ══ photo court (deux visages) + carte texte qui remonte */}
       <div className="md:hidden">
         {/* Zone photo — hauteur 55vw → contrainte largeur → les deux visages visibles */}
-        <div className="relative w-full mt-14" style={{ height: "58vw", minHeight: 210, maxHeight: 260 }}>
+        <div className="relative w-full mt-14" style={{ height: "65vh" }}>
           <img
             src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
             alt="Babacar NDIAYE, expert en rédaction académique"
