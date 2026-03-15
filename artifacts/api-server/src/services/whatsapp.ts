@@ -11,9 +11,15 @@ let isConnected = false;
 let isConnecting = false;
 let waAvailable = false;
 
+const lastBabacarReply: Map<string, number> = new Map();
+const lastAutoReply: Map<string, number> = new Map();
+
+const BABACAR_ACTIVE_WINDOW = 30 * 60 * 1000;
+const AUTO_REPLY_COOLDOWN = 10 * 60 * 1000;
+
 function getRIB(): string {
   return process.env.WHATSAPP_RIB ||
-    "RIB non configuré. Contactez Babacar directement sur WhatsApp.";
+    "RIB non configure. Contactez Babacar directement sur WhatsApp.";
 }
 
 function buildJid(phone: string): string {
@@ -21,8 +27,42 @@ function buildJid(phone: string): string {
   return clean.includes("@") ? clean : `${clean}@s.whatsapp.net`;
 }
 
+function shouldAutoReply(jid: string): boolean {
+  const now = Date.now();
+
+  const lastBab = lastBabacarReply.get(jid);
+  if (lastBab && now - lastBab < BABACAR_ACTIVE_WINDOW) {
+    return false;
+  }
+
+  const lastAuto = lastAutoReply.get(jid);
+  if (lastAuto && now - lastAuto < AUTO_REPLY_COOLDOWN) {
+    return false;
+  }
+
+  return true;
+}
+
+function trackAutoReply(jid: string) {
+  lastAutoReply.set(jid, Date.now());
+}
+
+function trackBabacarReply(jid: string) {
+  lastBabacarReply.set(jid, Date.now());
+}
+
 async function handleIncomingMessage(msg: any) {
   if (!sock || !isConnected) return;
+
+  const from = msg.key.remoteJid;
+  if (!from) return;
+
+  if (msg.key.fromMe) {
+    trackBabacarReply(from);
+    return;
+  }
+
+  if (!shouldAutoReply(from)) return;
 
   const text = (
     msg.message?.conversation ||
@@ -30,20 +70,21 @@ async function handleIncomingMessage(msg: any) {
     ""
   ).toLowerCase().trim();
 
-  const from = msg.key.remoteJid;
-  if (!from || msg.key.fromMe) return;
+  if (!text) return;
 
   if (
     text.includes("rib") ||
     text.includes("virement") ||
+    text.includes("coordonnee") ||
     text.includes("coordonnée") ||
     text.includes("banque") ||
     text.includes("iban")
   ) {
     await sendText(
       from,
-      `💳 *Coordonnées bancaires — Performance Consulting Groupe*\n\n${getRIB()}\n\n_Ces informations sont strictement confidentielles._`
+      `*Coordonnees bancaires - Performance Consulting Groupe*\n\n${getRIB()}\n\nCes informations sont strictement confidentielles.`
     );
+    trackAutoReply(from);
   } else if (
     text.includes("devis") ||
     text.includes("prix") ||
@@ -54,15 +95,16 @@ async function handleIncomingMessage(msg: any) {
   ) {
     await sendText(
       from,
-      `📋 *Tarifs Rédacteur Mémoire*\n\n` +
-      `• *30 € par page rédigée*\n` +
-      `• Acompte de 30% au démarrage\n` +
-      `• Corrections illimitées incluses\n` +
-      `• Anti-plagiat Unicheck fourni\n` +
-      `• Livraison dans les délais garantis\n\n` +
-      `Pour votre devis personnalisé :\n${SITE_URL}/contact\n\n` +
-      `_Babacar vous répondra sous 24h_ 🎓`
+      `*Nos tarifs*\n\n` +
+      `- 30 euros par page redigee\n` +
+      `- Acompte de 30% pour demarrer\n` +
+      `- Corrections illimitees incluses\n` +
+      `- Rapport anti-plagiat Unicheck fourni\n` +
+      `- Livraison dans les delais convenus\n\n` +
+      `Vous pouvez remplir une demande de devis directement ici :\n${SITE_URL}/contact\n\n` +
+      `Babacar revient vers vous rapidement pour en discuter.`
     );
+    trackAutoReply(from);
   } else if (
     text.includes("bonjour") ||
     text.includes("bonsoir") ||
@@ -74,13 +116,14 @@ async function handleIncomingMessage(msg: any) {
   ) {
     await sendText(
       from,
-      `👋 *Bonjour ! Je suis l'assistant de Rédacteur Mémoire.*\n\n` +
-      `Je peux vous aider avec :\n\n` +
-      `📋 Tapez *"devis"* → tarifs et conditions\n` +
-      `💳 Tapez *"rib"* → coordonnées bancaires\n` +
-      `📞 Tapez *"appel"* → demander à être rappelé\n\n` +
-      `Ou Babacar vous répond directement 😊`
+      `Bonjour, bienvenue chez Redacteur Memoire.\n\n` +
+      `Babacar NDIAYE prend en charge votre demande personnellement. Il vous repond dans les meilleurs delais.\n\n` +
+      `Si vous avez besoin d'une information rapide :\n` +
+      `- Tapez "devis" pour connaitre nos tarifs\n` +
+      `- Tapez "rib" pour recevoir nos coordonnees bancaires\n\n` +
+      `Nous accompagnons chaque etudiant avec rigueur et confidentialite.`
     );
+    trackAutoReply(from);
   } else if (
     text.includes("appel") ||
     text.includes("rappel") ||
@@ -89,29 +132,24 @@ async function handleIncomingMessage(msg: any) {
   ) {
     await sendText(
       from,
-      `📞 *Rappel téléphonique*\n\n` +
-      `Votre demande de rappel a bien été notée.\n` +
-      `Babacar NDIAYE vous contactera dans les *24 heures*.\n\n` +
-      `En attendant, vous pouvez :\n` +
-      `• Remplir notre formulaire pour un devis rapide :\n${SITE_URL}/contact\n` +
-      `• Nous écrire directement ici — nous répondons vite !`
+      `Votre demande de rappel est bien notee.\n\n` +
+      `Babacar vous contactera dans les plus brefs delais.\n\n` +
+      `En attendant, vous pouvez consulter nos prestations et remplir une demande de devis :\n${SITE_URL}/contact`
     );
-  } else if (text.includes("merci") || text.includes("ok") || text.includes("super")) {
-    await sendText(
-      from,
-      `😊 Avec plaisir ! N'hésitez pas si vous avez d'autres questions.\n\n` +
-      `Bonne continuation — toute l'équipe de Rédacteur Mémoire est là pour votre réussite ! 🎓`
-    );
+    trackAutoReply(from);
+  } else if (text.includes("merci") || text.includes("ok") || text.includes("super") || text.includes("parfait") || text.includes("d'accord")) {
+    // Ne pas repondre aux messages de politesse - Babacar gere la relation
   } else {
     await sendText(
       from,
-      `🎓 *Rédacteur Mémoire — Service académique d'excellence*\n\n` +
-      `Merci pour votre message ! Babacar NDIAYE vous répondra très prochainement.\n\n` +
-      `En attendant :\n` +
-      `📋 Tapez *"devis"* pour les tarifs\n` +
-      `💳 Tapez *"rib"* pour le virement\n` +
-      `🌐 ${SITE_URL}`
+      `Merci pour votre message.\n\n` +
+      `Babacar NDIAYE, responsable de votre dossier, vous repond personnellement dans les meilleurs delais.\n\n` +
+      `Pour gagner du temps :\n` +
+      `- Tapez "devis" pour nos tarifs\n` +
+      `- Tapez "rib" pour un reglement par virement\n` +
+      `- ${SITE_URL}`
     );
+    trackAutoReply(from);
   }
 }
 
@@ -144,7 +182,7 @@ export async function sendWhatsAppMessage(
         document: pdfBuffer,
         fileName: pdfName,
         mimetype: "application/pdf",
-        caption: `📋 Votre devis personnalisé est en pièce jointe.`,
+        caption: `Votre devis personnalise est en piece jointe.`,
       });
     }
     return true;
@@ -217,13 +255,13 @@ export async function initWhatsApp() {
         isConnected = true;
         isConnecting = false;
         currentQRData = null;
-        console.log("[WA] ✅ WhatsApp connected successfully!");
+        console.log("[WA] WhatsApp connected successfully!");
       }
     });
 
     sock.ev.on("messages.upsert", async (m: any) => {
       for (const msg of m.messages) {
-        if (!msg.key.fromMe && m.type === "notify") {
+        if (m.type === "notify") {
           await handleIncomingMessage(msg);
         }
       }
