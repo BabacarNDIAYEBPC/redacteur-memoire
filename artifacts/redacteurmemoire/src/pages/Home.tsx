@@ -105,7 +105,7 @@ export function Home() {
         <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-white via-white/90 to-transparent" />
 
         {/* Texte en overlay, ancré en bas */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-5 space-y-2 z-10">
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-20 space-y-2 z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-primary/20 text-primary text-xs font-semibold backdrop-blur-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
