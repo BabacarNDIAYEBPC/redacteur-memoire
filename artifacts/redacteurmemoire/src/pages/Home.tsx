@@ -92,63 +92,49 @@ export function Home() {
   return (
     <Layout>
       {/* Hero Section — full-screen background, unified layout */}
-      {/* ══ MOBILE HERO ══ photo (deux visages) + texte en dessous */}
-      <div className="md:hidden">
-        {/* Photo — 65vh, les deux visages visibles, NE PAS MODIFIER */}
-        <div className="relative w-full mt-14" style={{ height: "65vh", minHeight: 420 }}>
-          <img
-            src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
-            alt="Babacar NDIAYE, expert en rédaction académique"
-            className="absolute inset-0 w-full h-full object-cover object-left"
-          />
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent" />
-        </div>
+      {/* ══ MOBILE HERO ══ image + dégradé transparent→blanc + texte ancré en bas */}
+      <div className="md:hidden relative mt-14" style={{ height: "65vh", minHeight: 420 }}>
+        {/* Image — NE PAS MODIFIER */}
+        <img
+          src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+          alt="Babacar NDIAYE, expert en rédaction académique"
+          className="absolute inset-0 w-full h-full object-cover object-left"
+        />
 
-        {/* Carte texte sous la photo */}
-        <div className="relative z-10 -mt-52 bg-white rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.07)] px-5 pt-6 pb-10 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
+        {/* Dégradé : transparent en haut (visages visibles) → blanc en bas (texte lisible) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-white" />
+
+        {/* Texte compact ancré en bas — boutons visibles sans scroller */}
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-6 space-y-2.5 z-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             Service d'excellence académique
           </div>
 
-          <h1 className="text-3xl font-display font-bold text-primary leading-tight">
+          <h1 className="text-2xl font-display font-bold text-primary leading-tight">
             Rédaction de mémoire<br />
             <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
           </h1>
 
-          <p className="text-base text-[#1a6fb5] font-semibold italic">
-            Taux de plagiat garanti &lt; 5%
+          <p className="text-sm text-gray-600 leading-snug">
+            Aide à la rédaction — mémoires, thèses, TFE, VAE.{" "}
+            <strong className="text-primary">+500 travaux rédigés</strong>, confidentialité garantie.
           </p>
 
-          <p className="text-sm text-gray-700 leading-relaxed">
-            Vous cherchez une aide à la rédaction de mémoire en France ? Avec une équipe fiable de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
-            <strong className="text-primary">+500 travaux rédigés</strong>{" "}
-            avec validation et confidentialité garanties. Délais express disponibles.
-          </p>
-
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 pt-1">
             <Link
               href="/contact"
-              className="px-6 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center flex items-center justify-center gap-2 group"
+              className="px-6 py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm text-center flex items-center justify-center gap-2"
             >
               Demander un devis gratuit
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={16} />
             </Link>
             <Link
               href="/services"
-              className="px-6 py-3 rounded-xl border-2 border-primary/30 text-primary font-medium text-base text-center"
+              className="px-6 py-3 rounded-xl border-2 border-primary/30 text-primary font-medium text-sm text-center"
             >
               Découvrir nos services
             </Link>
-          </div>
-
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
-            {["100% confidentiel", "Livraison garantie", "Devis gratuit 24h"].map((t) => (
-              <div key={t} className="flex items-center gap-1.5 text-gray-600 text-xs">
-                <CheckCircle size={12} className="text-[#1a6fb5] flex-shrink-0" />
-                <span>{t}</span>
-              </div>
-            ))}
           </div>
         </div>
       </div>
