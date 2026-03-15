@@ -79,28 +79,39 @@ function email1_notification(data: { name: string; email: string; phone?: string
   `);
 }
 
-function email2_welcome(name: string, service: string): string {
+function email2_welcome(name: string, service: string, devisNum: string): string {
   const firstName = name.split(" ")[0];
   return emailBase(`
-    <h2 style="color: #0f2862; font-size: 22px; margin: 0 0 8px;">Bonjour ${firstName} 👋</h2>
-    <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px; font-style: italic;">Votre demande a bien été reçue — voici la suite</p>
+    <h2 style="color: #0f2862; font-size: 22px; margin: 0 0 8px;">Bonjour ${firstName}, votre devis est prêt ✅</h2>
+    <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px; font-style: italic;">Devis n° ${devisNum} — ${service || "Projet académique"}</p>
 
     <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
-      Merci pour votre confiance. Nous avons bien reçu votre demande concernant <strong>${service || "votre projet académique"}</strong>. 
-      Notre expert Babacar NDIAYE va l'examiner personnellement et vous contactera dans les meilleurs délais.
+      Merci pour votre confiance. <strong>Votre devis personnalisé est joint à cet email</strong> (PDF). 
+      Vous y trouverez le détail complet de notre accompagnement pour votre <strong>${service || "projet académique"}</strong>.
     </p>
 
-    <div style="background: #eff6ff; border-radius: 12px; padding: 24px 28px; margin-bottom: 24px;">
-      <p style="margin: 0 0 16px; font-weight: 700; color: #0f2862; font-size: 15px;">📋 Pour préparer votre devis, merci de réunir :</p>
-      <ol style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2.2;">
-        <li>Le <strong>sujet exact</strong> de votre mémoire (titre provisoire ou thématique)</li>
-        <li>Le <strong>guide méthodologique</strong> de votre établissement (PDF si disponible)</li>
-        <li>Le <strong>nombre de pages</strong> requis par votre école</li>
-        <li>La <strong>date de soutenance</strong> ou le délai de rendu</li>
-        <li>Votre <strong>niveau d'étude</strong> (Licence, Master 1/2, Doctorat…)</li>
-        <li>Un <strong>plan provisoire</strong> ou une ébauche si vous en avez déjà un</li>
-        <li>Une <strong>bibliographie</strong> ou des sources si vous en disposez</li>
-      </ol>
+    <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 24px 28px; margin-bottom: 24px; text-align: center;">
+      <p style="font-size: 32px; margin: 0 0 8px;">📞</p>
+      <p style="margin: 0 0 8px; font-weight: 700; color: #166534; font-size: 16px;">Babacar va vous appeler dans les 24h</p>
+      <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6;">
+        Notre expert vous contactera personnellement pour répondre à toutes vos questions, 
+        affiner votre projet et convenir ensemble des modalités de démarrage.
+      </p>
+    </div>
+
+    <div style="background: #eff6ff; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px;">
+      <p style="margin: 0 0 10px; font-weight: 700; color: #0f2862; font-size: 14px;">Ce que contient votre devis :</p>
+      <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2.2;">
+        <li>Le tarif détaillé pour <strong>${service || "votre projet"}</strong></li>
+        <li>Les modalités de paiement (acompte 30%)</li>
+        <li>Les délais de livraison garantis</li>
+        <li>Les conditions de confidentialité et droits d'auteur</li>
+      </ul>
+    </div>
+
+    <div style="background: #fafafa; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px;">
+      <p style="margin: 0 0 6px; font-weight: 600; color: #0f2862; font-size: 14px;">Vous préférez ne pas attendre ?</p>
+      <p style="margin: 0; color: #374151; font-size: 13px;">Contactez directement Babacar sur WhatsApp pour démarrer immédiatement.</p>
     </div>
 
     <div style="background: #f0fdf4; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
@@ -274,14 +285,15 @@ router.post("/contact", async (req, res) => {
 
     res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
 
-    // ─── Email 1 : Bienvenue + liste documents (2 min) ──────────────────
+    // ─── Email 1 : Devis PDF + "Babacar va vous appeler" (15 sec) ───────
     setTimeout(() => {
       sendEmail(transporter, {
         to: email,
-        subject: `✅ Demande reçue — Voici ce dont nous avons besoin | ${SITE_NAME}`,
-        html: email2_welcome(name, service ?? ""),
+        subject: `📋 Votre devis n° ${devisNum} — ${SITE_NAME}`,
+        html: email2_welcome(name, service ?? "", devisNum),
+        attachments,
       });
-    }, 2 * 60 * 1000);
+    }, 15 * 1000);
 
     // ─── Email 2 : Proposition tarifaire (45 min) ────────────────────────
     setTimeout(() => {
