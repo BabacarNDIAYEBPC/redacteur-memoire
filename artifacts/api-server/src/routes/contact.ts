@@ -5,15 +5,16 @@ import nodemailer from "nodemailer";
 const router: IRouter = Router();
 
 const RECIPIENT_EMAIL = "redaction@redacteurmemoire.com";
-const WA_NUMBER = "33661956495";
+const SITE_NAME = "Rédacteur Mémoire";
+const SITE_URL = "https://redacteurmemoire.com";
 
-const WA_TEMPLATE = `Bonjour,
+const WA_TEMPLATE = encodeURIComponent(`Bonjour,
 
 Merci d'avoir choisi notre accompagnement pour vos projets de mémoire, thèse, VAE ou TFE infirmier. Notre équipe est là pour vous guider.
 
 Pour une aide personnalisée, pourriez-vous préciser votre sujet, le nombre de pages et le délai souhaité ? Forts d'une expérience avec plus de 500 étudiants, nous sommes déterminés à assurer votre réussite.
 
-Hâte de participer à votre succès académique.`;
+Hâte de participer à votre succès académique.`);
 
 function createTransporter() {
   if (process.env.SMTP_HOST) {
@@ -38,6 +39,182 @@ function cleanPhone(phone: string): string {
   return phone.replace(/[\s\-().+]/g, "");
 }
 
+function emailBase(content: string): string {
+  return `
+    <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #f8f9fa;">
+      <div style="background: linear-gradient(135deg, #0f2862 0%, #1a3d8a 100%); padding: 32px 40px; border-radius: 16px 16px 0 0; text-align: center;">
+        <p style="color: #c8a951; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px;">Service académique d'excellence</p>
+        <h1 style="color: #fff; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px;">Rédacteur Mémoire</h1>
+        <p style="color: rgba(255,255,255,0.6); font-size: 12px; margin: 6px 0 0;">redacteurmemoire.com · Paris, France</p>
+      </div>
+      <div style="background: #fff; padding: 36px 40px; border-left: 1px solid #e8ecf0; border-right: 1px solid #e8ecf0;">
+        ${content}
+      </div>
+      <div style="background: #0f2862; padding: 20px 40px; border-radius: 0 0 16px 16px; text-align: center;">
+        <p style="color: rgba(255,255,255,0.5); font-size: 11px; margin: 0;">© ${new Date().getFullYear()} ${SITE_NAME} · 10 Rue Penthièvre, Paris 75008 · <a href="mailto:redaction@redacteurmemoire.com" style="color: #c8a951; text-decoration: none;">redaction@redacteurmemoire.com</a></p>
+      </div>
+    </div>`;
+}
+
+function email1_notification(data: { name: string; email: string; phone?: string; service?: string; message: string; waLink: string | null }): string {
+  return emailBase(`
+    <div style="background: #fffbeb; border-left: 4px solid #c8a951; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
+      <p style="margin: 0; font-size: 15px; font-weight: 600; color: #0f2862;">📬 Nouvelle demande reçue</p>
+      <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280;">Reçue le ${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })}</p>
+    </div>
+    <table style="border-collapse: collapse; width: 100%; margin-bottom: 24px;">
+      <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; width: 140px; color: #0f2862; font-size: 13px;">Nom</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.name}</td></tr>
+      <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0f2862; font-size: 13px;">Email</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;"><a href="mailto:${data.email}" style="color: #0f2862;">${data.email}</a></td></tr>
+      ${data.phone ? `<tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0f2862; font-size: 13px;">Téléphone</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;"><a href="tel:${data.phone}" style="color: #0f2862;">${data.phone}</a></td></tr>` : ""}
+      ${data.service ? `<tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0f2862; font-size: 13px;">Prestation</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.service}</td></tr>` : ""}
+      <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; vertical-align: top; color: #0f2862; font-size: 13px;">Message</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.message.replace(/\n/g, "<br>")}</td></tr>
+    </table>
+    ${data.waLink ? `
+    <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 20px 24px; text-align: center;">
+      <p style="margin: 0 0 14px; color: #15803d; font-size: 14px; font-weight: 600;">📱 Répondre immédiatement par WhatsApp</p>
+      <a href="${data.waLink}" target="_blank" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 15px;">💬 Ouvrir WhatsApp → ${data.phone}</a>
+      <p style="margin: 10px 0 0; color: #6b7280; font-size: 11px;">Message de bienvenue pré-rempli, prêt à envoyer en 1 clic</p>
+    </div>` : ""}
+  `);
+}
+
+function email2_welcome(name: string, service: string): string {
+  const firstName = name.split(" ")[0];
+  return emailBase(`
+    <h2 style="color: #0f2862; font-size: 22px; margin: 0 0 8px;">Bonjour ${firstName} 👋</h2>
+    <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px; font-style: italic;">Votre demande a bien été reçue — voici la suite</p>
+
+    <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
+      Merci pour votre confiance. Nous avons bien reçu votre demande concernant <strong>${service || "votre projet académique"}</strong>. 
+      Notre expert Babacar NDIAYE va l'examiner personnellement et vous contactera dans les meilleurs délais.
+    </p>
+
+    <div style="background: #eff6ff; border-radius: 12px; padding: 24px 28px; margin-bottom: 24px;">
+      <p style="margin: 0 0 16px; font-weight: 700; color: #0f2862; font-size: 15px;">📋 Pour préparer votre devis, merci de réunir :</p>
+      <ol style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2.2;">
+        <li>Le <strong>sujet exact</strong> de votre mémoire (titre provisoire ou thématique)</li>
+        <li>Le <strong>guide méthodologique</strong> de votre établissement (PDF si disponible)</li>
+        <li>Le <strong>nombre de pages</strong> requis par votre école</li>
+        <li>La <strong>date de soutenance</strong> ou le délai de rendu</li>
+        <li>Votre <strong>niveau d'étude</strong> (Licence, Master 1/2, Doctorat…)</li>
+        <li>Un <strong>plan provisoire</strong> ou une ébauche si vous en avez déjà un</li>
+        <li>Une <strong>bibliographie</strong> ou des sources si vous en disposez</li>
+      </ol>
+    </div>
+
+    <div style="background: #f0fdf4; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
+      <span style="font-size: 22px;">💬</span>
+      <div>
+        <p style="margin: 0 0 6px; font-weight: 600; color: #166534; font-size: 14px;">Vous préférez WhatsApp ?</p>
+        <p style="margin: 0; color: #374151; font-size: 13px;">Envoyez-nous ces éléments directement sur <a href="https://wa.me/33661956495" style="color: #16a34a; font-weight: 600;">+33 6 61 95 64 95</a> — nous vous répondons rapidement !</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; padding-top: 8px;">
+      <a href="https://wa.me/33661956495" style="display: inline-block; background: #0f2862; color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-bottom: 12px;">Nous contacter sur WhatsApp</a>
+      <p style="color: #9ca3af; font-size: 12px; margin: 0;">ou répondez directement à cet email — Babacar vous répondra personnellement.</p>
+    </div>
+  `);
+}
+
+function email3_proposal(name: string, service: string): string {
+  const firstName = name.split(" ")[0];
+  return emailBase(`
+    <h2 style="color: #0f2862; font-size: 20px; margin: 0 0 6px;">Votre proposition tarifaire, ${firstName} 📄</h2>
+    <p style="color: #6b7280; font-size: 13px; margin: 0 0 28px;">Transparence totale sur nos tarifs et conditions</p>
+
+    <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 24px;">
+      Nous avons analysé votre demande pour <strong>${service || "votre projet"}</strong>. Voici notre grille tarifaire claire et sans surprise.
+    </p>
+
+    <div style="border: 2px solid #0f2862; border-radius: 14px; overflow: hidden; margin-bottom: 28px;">
+      <div style="background: #0f2862; padding: 16px 24px;">
+        <p style="color: #c8a951; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px;">Tarification</p>
+        <p style="color: #fff; font-size: 20px; font-weight: 700; margin: 0;">30 € <span style="font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.7)">/ page rédigée</span></p>
+      </div>
+      <div style="padding: 20px 24px; background: #fff;">
+        <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2;">
+          <li>Rédaction 100% originale, sans plagiat garanti (&lt; 5%)</li>
+          <li>Rapport anti-plagiat Unicheck inclus</li>
+          <li>Livraisons partielles pour validation étape par étape</li>
+          <li>Corrections illimitées jusqu'à votre satisfaction</li>
+          <li>Confidentialité absolue — cession totale des droits d'auteur</li>
+          <li>Accompagnement jusqu'à la soutenance</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background: #fafafa; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; border: 1px solid #e8ecf0;">
+      <p style="margin: 0 0 10px; font-weight: 700; color: #0f2862; font-size: 14px;">💳 Modalités de paiement</p>
+      <ul style="margin: 0; padding-left: 18px; color: #374151; font-size: 13px; line-height: 2;">
+        <li><strong>Acompte de 30%</strong> au démarrage pour sécuriser votre place</li>
+        <li>Solde à la livraison finale</li>
+        <li>Virement bancaire / PayPal / Carte bancaire acceptés</li>
+        <li>Les coordonnées bancaires sont transmises par WhatsApp sécurisé</li>
+      </ul>
+    </div>
+
+    <div style="text-align: center;">
+      <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-bottom: 10px;">💬 Valider mon projet sur WhatsApp</a>
+      <br>
+      <a href="mailto:redaction@redacteurmemoire.com" style="color: #0f2862; font-size: 13px;">ou répondre à cet email</a>
+    </div>
+  `);
+}
+
+function email4_followup(name: string, service: string): string {
+  const firstName = name.split(" ")[0];
+  return emailBase(`
+    <h2 style="color: #0f2862; font-size: 20px; margin: 0 0 6px;">Avez-vous eu le temps d'y réfléchir, ${firstName} ? 🎓</h2>
+    <p style="color: #6b7280; font-size: 13px; margin: 0 0 28px;">Votre réussite académique est notre priorité</p>
+
+    <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
+      Nous voulions simplement prendre des nouvelles concernant votre projet <strong>${service || "académique"}</strong>. 
+      Babacar est disponible et prêt à démarrer — les places sont limitées et nous voulons nous assurer que vous puissiez bénéficier du meilleur accompagnement dans les délais.
+    </p>
+
+    <div style="background: #fffbeb; border: 1px solid #f59e0b; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px;">
+      <p style="margin: 0 0 12px; font-weight: 700; color: #b45309; font-size: 14px;">⏰ Pourquoi démarrer maintenant ?</p>
+      <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2.1;">
+        <li>Les délais académiques n'attendent pas</li>
+        <li>Plus vous démarrez tôt, plus le travail sera soigné</li>
+        <li>Nos rédacteurs experts ont un agenda chargé</li>
+        <li>Nous garantissons votre livraison à temps</li>
+      </ul>
+    </div>
+
+    <div style="background: #f0fdf4; border-radius: 10px; padding: 18px 22px; margin-bottom: 24px; text-align: center;">
+      <p style="margin: 0 0 8px; color: #166534; font-weight: 600; font-size: 14px;">Vous avez des questions ou souhaitez négocier ?</p>
+      <p style="margin: 0 0 14px; color: #374151; font-size: 13px;">N'hésitez pas — nous sommes flexibles et à l'écoute de votre situation.</p>
+      <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px;">💬 Discutons sur WhatsApp</a>
+    </div>
+
+    <p style="color: #9ca3af; font-size: 12px; text-align: center; margin: 0;">
+      Si votre projet est annulé ou si vous ne souhaitez plus être contacté, répondez à cet email. Nous respectons votre choix.
+    </p>
+  `);
+}
+
+async function sendEmail(transporter: nodemailer.Transporter, options: {
+  to: string;
+  subject: string;
+  html: string;
+  replyTo?: string;
+  from?: string;
+}) {
+  try {
+    await transporter.sendMail({
+      from: options.from ?? `"${SITE_NAME}" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
+      to: options.to,
+      replyTo: options.replyTo ?? RECIPIENT_EMAIL,
+      subject: options.subject,
+      html: options.html,
+    });
+  } catch (err) {
+    console.error(`Email send error (to ${options.to}):`, err);
+  }
+}
+
 router.post("/contact", async (req, res) => {
   const parsed = SendContactMessageBody.safeParse(req.body);
   if (!parsed.success) {
@@ -46,82 +223,52 @@ router.post("/contact", async (req, res) => {
   }
 
   const { name, email, phone, subject, message, service } = parsed.data;
-
-  const waText = encodeURIComponent(WA_TEMPLATE);
   const phoneClean = phone ? cleanPhone(phone) : "";
-  const waLink = phoneClean
-    ? `https://wa.me/${phoneClean}?text=${waText}`
-    : null;
-
-  const htmlBody = `
-    <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto;">
-      <div style="background: #0f2862; padding: 24px 32px; border-radius: 12px 12px 0 0;">
-        <h2 style="color: #fff; margin: 0; font-size: 20px;">📬 Nouvelle demande de contact</h2>
-        <p style="color: rgba(255,255,255,0.7); margin: 6px 0 0; font-size: 14px;">Rédacteur Mémoire — redacteurmemoire.com</p>
-      </div>
-
-      <div style="background: #f9fafb; padding: 24px 32px; border: 1px solid #e5e7eb;">
-        <table style="border-collapse: collapse; width: 100%;">
-          <tr>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #fff; font-weight: bold; width: 160px; color: #0f2862;">Nom complet</td>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #fff;">${name}</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: bold; color: #0f2862;">Email</td>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #f9fafb;"><a href="mailto:${email}" style="color: #0f2862;">${email}</a></td>
-          </tr>
-          ${phone ? `
-          <tr>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #fff; font-weight: bold; color: #0f2862;">Téléphone</td>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #fff;"><a href="tel:${phone}" style="color: #0f2862;">${phone}</a></td>
-          </tr>` : ""}
-          ${service ? `
-          <tr>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: bold; color: #0f2862;">Prestation souhaitée</td>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #f9fafb;">${service}</td>
-          </tr>` : ""}
-          ${subject ? `
-          <tr>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #fff; font-weight: bold; color: #0f2862;">Sujet</td>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #fff;">${subject}</td>
-          </tr>` : ""}
-          <tr>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: bold; vertical-align: top; color: #0f2862;">Message</td>
-            <td style="padding: 10px 12px; border: 1px solid #e5e7eb; background: #f9fafb;">${message.replace(/\n/g, "<br>")}</td>
-          </tr>
-        </table>
-      </div>
-
-      ${waLink ? `
-      <div style="background: #ffffff; padding: 24px 32px; border: 1px solid #e5e7eb; border-top: none;">
-        <p style="margin: 0 0 12px; color: #374151; font-size: 14px;">📱 Ce prospect a fourni un numéro de téléphone. Cliquez ci-dessous pour lui envoyer le message de bienvenue via WhatsApp :</p>
-        <a href="${waLink}" target="_blank" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; font-size: 15px;">
-          💬 Répondre via WhatsApp → ${phone}
-        </a>
-        <p style="margin: 12px 0 0; color: #9ca3af; font-size: 12px;">Ce lien ouvre WhatsApp avec le message de bienvenue pré-rempli, prêt à envoyer.</p>
-      </div>` : ""}
-
-      <div style="background: #f3f4f6; padding: 16px 32px; border-radius: 0 0 12px 12px; border: 1px solid #e5e7eb; border-top: none;">
-        <p style="margin: 0; color: #9ca3af; font-size: 12px;">Message reçu le ${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} · redacteurmemoire.com</p>
-      </div>
-    </div>
-  `;
+  const waLink = phoneClean ? `https://wa.me/${phoneClean}?text=${WA_TEMPLATE}` : null;
+  const transporter = createTransporter();
 
   try {
-    const transporter = createTransporter();
-    await transporter.sendMail({
-      from: `"Rédacteur Mémoire - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
+    // ─── Email 0 : Notification immédiate à Babacar ───────────────────────
+    await sendEmail(transporter, {
       to: RECIPIENT_EMAIL,
       replyTo: email,
-      subject: `[Devis] ${service || "Demande"} — ${name}`,
-      html: htmlBody,
-      text: `Nom: ${name}\nEmail: ${email}\n${phone ? `Téléphone: ${phone}\n` : ""}${service ? `Prestation: ${service}\n` : ""}${subject ? `Sujet: ${subject}\n` : ""}\nMessage:\n${message}${waLink ? `\n\nRépondre sur WhatsApp: ${waLink}` : ""}`,
+      from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
+      subject: `📬 [Devis] ${service || "Demande"} — ${name}`,
+      html: email1_notification({ name, email, phone, service, message, waLink }),
     });
 
-    res.json({ success: true, message: "Votre message a bien été envoyé. Nous vous répondrons dans les plus brefs délais.", whatsapp: waLink });
+    res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
+
+    // ─── Email 1 : Bienvenue + liste documents (2 min) ──────────────────
+    setTimeout(() => {
+      sendEmail(transporter, {
+        to: email,
+        subject: `✅ Demande reçue — Voici ce dont nous avons besoin | ${SITE_NAME}`,
+        html: email2_welcome(name, service ?? ""),
+      });
+    }, 2 * 60 * 1000);
+
+    // ─── Email 2 : Proposition tarifaire (45 min) ────────────────────────
+    setTimeout(() => {
+      sendEmail(transporter, {
+        to: email,
+        subject: `📄 Votre proposition tarifaire personnalisée | ${SITE_NAME}`,
+        html: email3_proposal(name, service ?? ""),
+      });
+    }, 45 * 60 * 1000);
+
+    // ─── Email 3 : Relance (4h) ───────────────────────────────────────────
+    setTimeout(() => {
+      sendEmail(transporter, {
+        to: email,
+        subject: `🎓 Un accompagnement sur mesure vous attend | ${SITE_NAME}`,
+        html: email4_followup(name, service ?? ""),
+      });
+    }, 4 * 60 * 60 * 1000);
+
   } catch (err) {
     console.error("Email send error:", err);
-    res.status(500).json({ error: "Une erreur est survenue lors de l'envoi. Veuillez réessayer ou nous contacter directement par email." });
+    res.status(500).json({ error: "Une erreur est survenue lors de l'envoi. Veuillez nous contacter directement sur WhatsApp ou par email." });
   }
 });
 

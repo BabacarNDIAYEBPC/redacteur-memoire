@@ -25,8 +25,8 @@ const QA_BASE: QA[] = [
     delay: 1200,
   },
   {
-    keywords: ["tarif", "prix", "coût", "combien", "budget", "euro"],
-    answer: "Nos tarifs varient selon le type de travail, le nombre de pages et le délai. Ils commencent à partir de 15€/page pour un mémoire standard. Demandez un devis gratuit pour un prix exact — nous nous adaptons à tous les budgets.",
+    keywords: ["tarif", "prix", "coût", "combien", "budget", "euro", "page"],
+    answer: "Notre tarif standard est de 30 €/page, tout inclus :\n• Rédaction 100% originale\n• Rapport anti-plagiat (< 5%)\n• Corrections illimitées\n• Accompagnement soutenance\n\nDemandez un devis gratuit pour un tarif personnalisé selon votre projet et votre délai.",
     delay: 1100,
   },
   {
@@ -76,9 +76,9 @@ const QA_BASE: QA[] = [
     delay: 1000,
   },
   {
-    keywords: ["paiement", "virement", "carte", "paypal", "acompte"],
-    answer: "Nous acceptons les virements bancaires, PayPal et les cartes bancaires. Un acompte de 30% est demandé au démarrage, le solde à la livraison finale.",
-    delay: 800,
+    keywords: ["paiement", "virement", "carte", "paypal", "acompte", "rib", "coordonnées bancaires", "banque"],
+    answer: "Modalités de paiement :\n• Acompte de 30% au démarrage\n• Solde à la livraison finale\n• Virement bancaire, PayPal ou carte bancaire\n\nLes coordonnées bancaires (RIB) sont transmises uniquement par WhatsApp sécurisé après validation de votre projet. 📱",
+    delay: 900,
   },
   {
     keywords: ["correction", "relecture", "révision", "améliorer"],

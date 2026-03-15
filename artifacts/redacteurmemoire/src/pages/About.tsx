@@ -43,7 +43,7 @@ export function About() {
                 <div className="absolute inset-0 bg-secondary rounded-3xl translate-x-4 translate-y-4" />
                 <div className="relative z-10 rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-primary to-primary/80" style={{minHeight: "400px"}}>
                   <img
-                    src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+                    src={`${import.meta.env.BASE_URL}images/babacar.png`}
                     alt="Babacar NDIAYE - Rédacteur Mémoire Expert"
                     className="w-full h-full object-cover object-top"
                     style={{minHeight: "400px"}}
