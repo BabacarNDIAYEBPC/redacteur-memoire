@@ -88,6 +88,22 @@ Rédacteur Mémoire est un service professionnel d'aide à la rédaction de trav
 - CGV : https://www.redacteurmemoire.com/cgv
 - Politique de Confidentialité : https://www.redacteurmemoire.com/politique-de-confidentialite
 
+## FAQ
+- FAQ : https://www.redacteurmemoire.com/faq
+
+## Pages géolocalisées
+- Rédaction Mémoire France : https://www.redacteurmemoire.com/redaction-memoire-france
+- Rédaction Mémoire Belgique : https://www.redacteurmemoire.com/redaction-memoire-belgique
+- Rédaction Mémoire Suisse : https://www.redacteurmemoire.com/redaction-memoire-suisse
+- Rédaction Mémoire Canada : https://www.redacteurmemoire.com/redaction-memoire-canada
+- Rédaction Mémoire Luxembourg : https://www.redacteurmemoire.com/redaction-memoire-luxembourg
+- Rédaction Mémoire Côte d'Ivoire : https://www.redacteurmemoire.com/redaction-memoire-cote-ivoire
+- Rédaction Mémoire Sénégal : https://www.redacteurmemoire.com/redaction-memoire-senegal
+- Rédaction Mémoire Guinée : https://www.redacteurmemoire.com/redaction-memoire-guinee
+- Rédaction Mémoire Mali : https://www.redacteurmemoire.com/redaction-memoire-mali
+- Rédaction Mémoire USA : https://www.redacteurmemoire.com/redaction-memoire-usa
+- Rédaction Mémoire Monaco : https://www.redacteurmemoire.com/redaction-memoire-monaco
+
 ## Articles de blog
 - Comment structurer parfaitement son mémoire de Master ? : https://www.redacteurmemoire.com/blog/comment-structurer-memoire-master
 - Les normes APA expliquées simplement : guide complet : https://www.redacteurmemoire.com/blog/normes-apa-guide-complet

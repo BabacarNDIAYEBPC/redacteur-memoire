@@ -35,6 +35,18 @@ import { StructurerMemoire } from "./pages/blog/StructurerMemoire";
 import { NormesAPA } from "./pages/blog/NormesAPA";
 import { ReussirSoutenance } from "./pages/blog/ReussirSoutenance";
 import { EviterPlagiat } from "./pages/blog/EviterPlagiat";
+import { FAQ } from "./pages/FAQ";
+import { RedactionFrance } from "./pages/geo/RedactionFrance";
+import { RedactionBelgique } from "./pages/geo/RedactionBelgique";
+import { RedactionSuisse } from "./pages/geo/RedactionSuisse";
+import { RedactionCanada } from "./pages/geo/RedactionCanada";
+import { RedactionLuxembourg } from "./pages/geo/RedactionLuxembourg";
+import { RedactionCoteIvoire } from "./pages/geo/RedactionCoteIvoire";
+import { RedactionSenegal } from "./pages/geo/RedactionSenegal";
+import { RedactionGuinee } from "./pages/geo/RedactionGuinee";
+import { RedactionMali } from "./pages/geo/RedactionMali";
+import { RedactionUSA } from "./pages/geo/RedactionUSA";
+import { RedactionMonaco } from "./pages/geo/RedactionMonaco";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -80,6 +92,22 @@ function Router() {
       <Route path="/cgv" component={CGV} />
       <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
       <Route path="/admin/devis" component={DevisGenerator} />
+
+      {/* FAQ */}
+      <Route path="/faq" component={FAQ} />
+
+      {/* Pages géolocalisées */}
+      <Route path="/redaction-memoire-france" component={RedactionFrance} />
+      <Route path="/redaction-memoire-belgique" component={RedactionBelgique} />
+      <Route path="/redaction-memoire-suisse" component={RedactionSuisse} />
+      <Route path="/redaction-memoire-canada" component={RedactionCanada} />
+      <Route path="/redaction-memoire-luxembourg" component={RedactionLuxembourg} />
+      <Route path="/redaction-memoire-cote-ivoire" component={RedactionCoteIvoire} />
+      <Route path="/redaction-memoire-senegal" component={RedactionSenegal} />
+      <Route path="/redaction-memoire-guinee" component={RedactionGuinee} />
+      <Route path="/redaction-memoire-mali" component={RedactionMali} />
+      <Route path="/redaction-memoire-usa" component={RedactionUSA} />
+      <Route path="/redaction-memoire-monaco" component={RedactionMonaco} />
 
       <Route component={NotFound} />
     </Switch>

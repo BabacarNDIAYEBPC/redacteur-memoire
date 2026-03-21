@@ -104,7 +104,7 @@ All 25 public pages have complete SEO coverage:
 - **Geo-targeting**: France, Belgique, Suisse, Luxembourg, Canada, USA, Monaco, Andorre, Guadeloupe, Martinique, Guyane française, Côte d'Ivoire, Mali, Guinée
 - **Structured data (JSON-LD)**: ProfessionalService schema in index.html (organization info, services, ratings, areaServed: 14 countries/territories), FAQPage schema on all memoire/service pages via MemoireTemplate, WebSite schema on home page
 - **robots.txt**: Allows all crawlers + explicitly allows AI bots (GPTBot, PerplexityBot, ClaudeBot, ChatGPT-User, Google-Extended, Amazonbot, CCBot, Bytespider)
-- **sitemap.xml**: 29 URLs with lastmod dates, proper priorities
+- **sitemap.xml**: 41 URLs with lastmod dates, proper priorities
 - **llms.txt**: Full site description for AI engine consumption (services, tarifs, contact, all page URLs, zones géographiques desservies)
 - **.well-known/ai-plugin.json**: AI plugin manifest for OpenAI/Perplexity discoverability
 - **SEO function**: `applySEO(title, description, path)` in `src/lib/seo.ts` handles all meta tags + hreflang dynamically; `applyStructuredData(data)` injects JSON-LD
@@ -116,8 +116,11 @@ All 25 public pages have complete SEO coverage:
 - `/blog/eviter-plagiat-memoire` — Anti-plagiat, paraphrase, Compilatio, Turnitin, seuils
 Each article uses `BlogArticleTemplate` with Article JSON-LD schema (headline, author, datePublished, publisher, keywords).
 
-### Pages (29 public)
-Home `/`, Services `/services`, Tarifs `/tarifs`, À Propos `/a-propos`, Blog `/blog`, Contact `/contact`, 10 memoire pages (`/memoire-dscg`, `/memoire-dec`, `/memoire-finance`, `/memoire-marketing`, `/memoire-psychologie`, `/memoire-management`, `/memoire-educateur-specialise`, `/memoire-rh`, `/tfe-infirmier`, `/memoire-communication`), Rapport de Stage `/rapport-de-stage`, Article Scientifique `/article-scientifique`, VAE `/vae`, PowerPoint Soutenance `/powerpoint-soutenance`, Pitch Soutenance `/pitch-soutenance`, Coaching Soutenance `/coaching-soutenance`, Mentions Légales `/mentions-legales`, CGV `/cgv`, Politique de Confidentialité `/politique-de-confidentialite`
+### Pages (41 public)
+Home `/`, Services `/services`, Tarifs `/tarifs`, À Propos `/a-propos`, Blog `/blog`, Contact `/contact`, 10 memoire pages (`/memoire-dscg`, `/memoire-dec`, `/memoire-finance`, `/memoire-marketing`, `/memoire-psychologie`, `/memoire-management`, `/memoire-educateur-specialise`, `/memoire-rh`, `/tfe-infirmier`, `/memoire-communication`), Rapport de Stage `/rapport-de-stage`, Article Scientifique `/article-scientifique`, VAE `/vae`, PowerPoint Soutenance `/powerpoint-soutenance`, Pitch Soutenance `/pitch-soutenance`, Coaching Soutenance `/coaching-soutenance`, FAQ `/faq`, 11 geo pages (`/redaction-memoire-france`, `/redaction-memoire-belgique`, `/redaction-memoire-suisse`, `/redaction-memoire-canada`, `/redaction-memoire-luxembourg`, `/redaction-memoire-cote-ivoire`, `/redaction-memoire-senegal`, `/redaction-memoire-guinee`, `/redaction-memoire-mali`, `/redaction-memoire-usa`, `/redaction-memoire-monaco`), Mentions Légales `/mentions-legales`, CGV `/cgv`, Politique de Confidentialité `/politique-de-confidentialite`
+
+### Geo Pages Template
+`GeoTemplate.tsx` in `src/pages/geo/` — reusable template for country-specific landing pages with: flag emoji hero, country-specific introduction, local university listing, localized FAQ with FAQPage JSON-LD schema, adapted pricing/currency info, and CTA sections. Helper function `locationText()` handles French preposition grammar (en/au/aux/à).
 
 ### Security Headers
 Express middleware in `api-server/src/app.ts` sets: HSTS, X-Frame-Options, X-Content-Type-Options, X-XSS-Protection, Referrer-Policy, Permissions-Policy, and Content-Security-Policy (with environment-aware `frame-ancestors` and `connect-src` — relaxed in dev for Replit preview, strict in production).
