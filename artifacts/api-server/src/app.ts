@@ -2,6 +2,7 @@ import express, { type Express } from "express";
 import cors from "cors";
 import path from "path";
 import router from "./routes";
+import { getRedirectUrl } from "./redirects";
 
 const app: Express = express();
 
@@ -41,6 +42,15 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
+
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api")) return next();
+  const redirectTo = getRedirectUrl(req.path);
+  if (redirectTo) {
+    return res.redirect(301, redirectTo);
+  }
+  next();
+});
 
 if (process.env.NODE_ENV === "production") {
   const frontendDist = path.resolve(process.cwd(), "artifacts/redacteurmemoire/dist/public");
