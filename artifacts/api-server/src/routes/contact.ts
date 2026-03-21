@@ -85,9 +85,9 @@ function email2_welcome(name: string, service: string, devisNum: string, wantsCa
   const callbackBlock = wantsCallback
     ? `<div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 24px 28px; margin-bottom: 24px; text-align: center;">
         <p style="font-size: 32px; margin: 0 0 8px;">📞</p>
-        <p style="margin: 0 0 8px; font-weight: 700; color: #166534; font-size: 16px;">Babacar va vous appeler dans les 24h</p>
+        <p style="margin: 0 0 8px; font-weight: 700; color: #166534; font-size: 16px;">Nous vous contacterons dans les 24h</p>
         <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6;">
-          Notre expert vous contactera personnellement pour répondre à toutes vos questions, 
+          Notre équipe vous contactera personnellement pour répondre à toutes vos questions, 
           affiner votre projet et convenir ensemble des modalités de démarrage.
         </p>
       </div>`
@@ -120,7 +120,7 @@ function email2_welcome(name: string, service: string, devisNum: string, wantsCa
 
     <div style="background: #fafafa; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px;">
       <p style="margin: 0 0 6px; font-weight: 600; color: #0f2862; font-size: 14px;">Vous préférez ne pas attendre ?</p>
-      <p style="margin: 0; color: #374151; font-size: 13px;">Contactez directement Babacar sur WhatsApp pour démarrer immédiatement.</p>
+      <p style="margin: 0; color: #374151; font-size: 13px;">Contactez-nous directement sur WhatsApp pour démarrer immédiatement.</p>
     </div>
 
     <div style="background: #f0fdf4; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
@@ -133,7 +133,7 @@ function email2_welcome(name: string, service: string, devisNum: string, wantsCa
 
     <div style="text-align: center; padding-top: 8px;">
       <a href="https://wa.me/33661956495" style="display: inline-block; background: #0f2862; color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-bottom: 12px;">Nous contacter sur WhatsApp</a>
-      <p style="color: #9ca3af; font-size: 12px; margin: 0;">ou répondez directement à cet email — Babacar vous répondra personnellement.</p>
+      <p style="color: #9ca3af; font-size: 12px; margin: 0;">ou répondez directement à cet email — nous vous répondrons personnellement.</p>
     </div>
   `);
 }
@@ -191,7 +191,7 @@ function email4_followup(name: string, service: string): string {
 
     <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
       Nous voulions simplement prendre des nouvelles concernant votre projet <strong>${service || "académique"}</strong>. 
-      Babacar est disponible et prêt à démarrer — les places sont limitées et nous voulons nous assurer que vous puissiez bénéficier du meilleur accompagnement dans les délais.
+      Notre équipe est disponible et prête à démarrer — les places sont limitées et nous voulons nous assurer que vous puissiez bénéficier du meilleur accompagnement dans les délais.
     </p>
 
     <div style="background: #fffbeb; border: 1px solid #f59e0b; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px;">
@@ -308,7 +308,7 @@ router.post("/contact", async (req, res) => {
       if (phone) {
         const firstName = name.split(" ")[0];
         const callbackMsg = wantsCallback
-          ? `📞 Babacar va vous appeler dans les 24h pour en discuter.`
+          ? `📞 Nous vous contacterons dans les 24h pour en discuter.`
           : `💬 Des questions ? Répondez ici ou sur WhatsApp — nous répondons rapidement !`;
         sendWhatsAppMessage(
           phone,
