@@ -5,7 +5,6 @@ import { Mail, Phone, MapPin, Send, Clock, CheckCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useSendContactMessage } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 import { applySEO } from "@/lib/seo";
 
@@ -213,31 +212,42 @@ export function Contact() {
     setValue("phone", phoneNumber ? `${selectedCountry.dial} ${phoneNumber}` : "");
   }, [phoneNumber, selectedCountry, setValue]);
 
-  const contactMutation = useSendContactMessage({
-    mutation: {
-      onSuccess: () => {
-        setFormSent(true);
-        reset();
-        setPhoneNumber("");
-      },
-      onError: () => {
-        toast({
-          title: "Erreur d'envoi",
-          description: "Une erreur est survenue. Veuillez réessayer ou nous contacter par WhatsApp.",
-          variant: "destructive",
-        });
-      }
-    }
-  });
+  const [isSending, setIsSending] = useState(false);
 
-  const onSubmit = (data: ContactFormValues) => {
-    const fullData = {
-      ...data,
-      message: wantsCallback
-        ? `[📞 DEMANDE DE RAPPEL TÉLÉPHONIQUE]\n\n${data.message}`
-        : data.message,
-    };
-    contactMutation.mutate({ data: fullData });
+  const onSubmit = async (data: ContactFormValues) => {
+    setIsSending(true);
+    try {
+      const fullData = {
+        name: data.name,
+        email: data.email,
+        phone: data.phone || undefined,
+        subject: data.subject || undefined,
+        message: wantsCallback
+          ? `[📞 DEMANDE DE RAPPEL TÉLÉPHONIQUE]\n\n${data.message}`
+          : data.message,
+        service: data.service || undefined,
+      };
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fullData),
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      setFormSent(true);
+      reset();
+      setPhoneNumber("");
+    } catch (err) {
+      console.error("Contact form error:", err);
+      toast({
+        title: "Erreur d'envoi",
+        description: "Une erreur est survenue. Veuillez réessayer ou nous contacter par WhatsApp.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -498,10 +508,10 @@ export function Contact() {
 
                   <button
                     type="submit"
-                    disabled={isSubmitting || contactMutation.isPending}
+                    disabled={isSubmitting || isSending}
                     className="w-full py-3.5 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting || contactMutation.isPending ? "Envoi en cours..." : (
+                    {isSubmitting || isSending ? "Envoi en cours..." : (
                       <><Send size={16} /> Envoyer ma demande</>
                     )}
                   </button>

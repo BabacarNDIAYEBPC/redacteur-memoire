@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { applySEO, applyStructuredData } from "@/lib/seo";
-import { useSendContactMessage } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 
 const memoireTypes = [
@@ -79,23 +78,34 @@ export function Home() {
   const [quickForm, setQuickForm] = useState({ name: "", email: "", phone: "", pages: "", service: "", message: "" });
   const [quickSent, setQuickSent] = useState(false);
 
-  const contactMutation = useSendContactMessage({
-    mutation: {
-      onSuccess: () => {
-        setQuickSent(true);
-        setQuickForm({ name: "", email: "", phone: "", pages: "", service: "", message: "" });
-        toast({ title: "Message envoyé !", description: "Nous vous répondrons sous 24h." });
-      },
-      onError: () => {
-        toast({ title: "Erreur", description: "Veuillez réessayer ou nous contacter par WhatsApp.", variant: "destructive" });
-      }
-    }
-  });
+  const [isSending, setIsSending] = useState(false);
 
-  const handleQuickSubmit = (e: React.FormEvent) => {
+  const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const pagesInfo = quickForm.pages ? `\n\nNombre de pages souhaité : ${quickForm.pages}` : "";
-    contactMutation.mutate({ data: { firstName: quickForm.name, lastName: "", email: quickForm.email, service: quickForm.service, message: quickForm.message + pagesInfo, phone: quickForm.phone } });
+    setIsSending(true);
+    try {
+      const pagesInfo = quickForm.pages ? `\n\nNombre de pages souhaité : ${quickForm.pages}` : "";
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: quickForm.name,
+          email: quickForm.email,
+          phone: quickForm.phone || undefined,
+          service: quickForm.service || undefined,
+          message: quickForm.message + pagesInfo,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setQuickSent(true);
+      setQuickForm({ name: "", email: "", phone: "", pages: "", service: "", message: "" });
+      toast({ title: "Message envoyé !", description: "Nous vous répondrons sous 24h." });
+    } catch (err) {
+      console.error("Quick form error:", err);
+      toast({ title: "Erreur", description: "Veuillez réessayer ou nous contacter par WhatsApp.", variant: "destructive" });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -578,11 +588,11 @@ export function Home() {
                     </div>
                     <button
                       type="submit"
-                      disabled={contactMutation.isPending}
+                      disabled={isSending}
                       className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 disabled:opacity-60 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                     >
                       <Send className="w-4 h-4" />
-                      {contactMutation.isPending ? "Envoi en cours..." : "Envoyer ma demande"}
+                      {isSending ? "Envoi en cours..." : "Envoyer ma demande"}
                     </button>
                     <p className="text-xs text-center text-muted-foreground">
                       En soumettant ce formulaire, vous acceptez notre politique de confidentialité.
