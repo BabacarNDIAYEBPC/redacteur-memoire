@@ -321,9 +321,17 @@ export async function initWhatsApp() {
     sock.ev.on("messages.upsert", async (m: any) => {
       for (const msg of m.messages) {
         if (m.type === "notify") {
-          await handleIncomingMessage(msg);
+          try {
+            await handleIncomingMessage(msg);
+          } catch (msgErr) {
+            console.error("[WA] Error handling message:", (msgErr as Error).message);
+          }
         }
       }
+    });
+
+    sock.ws?.on("error", (err: Error) => {
+      console.error("[WA] WebSocket error (non-fatal):", err.message);
     });
 
   } catch (err) {

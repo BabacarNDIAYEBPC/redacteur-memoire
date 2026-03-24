@@ -2,6 +2,13 @@ import app from "./app";
 import { initWhatsApp } from "./services/whatsapp.js";
 import { initImapWatcher } from "./services/imap-watcher.js";
 
+process.on("uncaughtException", (err) => {
+  console.error("[FATAL] Uncaught exception (kept alive):", err.message);
+});
+process.on("unhandledRejection", (reason) => {
+  console.error("[FATAL] Unhandled rejection (kept alive):", reason);
+});
+
 const rawPort = process.env["PORT"];
 
 if (!rawPort) {
