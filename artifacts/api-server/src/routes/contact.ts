@@ -274,94 +274,84 @@ router.post("/contact", async (req, res) => {
     console.error("PDF generation error:", pdfErr);
   }
 
-  try {
-    // ─── Email 0 : Notification immédiate à Babacar (avec PDF joint) ─────
-    const attachments: nodemailer.Attachment[] = [];
-    if (pdfBuffer) {
-      attachments.push({
-        filename: `Devis-${devisNum}-${name.replace(/\s+/g, "_")}.pdf`,
-        content: pdfBuffer,
-        contentType: "application/pdf",
-      });
-    }
-
-    const callbackNote = wantsCallback ? " [📞 RAPPEL DEMANDÉ]" : "";
-    await sendEmail(transporter, {
-      to: RECIPIENT_EMAIL,
-      replyTo: email,
-      from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
-      subject: `📬 [Devis ${devisNum}]${callbackNote} ${service || "Demande"} — ${name}`,
-      html: email1_notification({ name, email, phone, service, message: cleanMessage, waLink }),
-      attachments,
+  const attachments: nodemailer.Attachment[] = [];
+  if (pdfBuffer) {
+    attachments.push({
+      filename: `Devis-${devisNum}-${name.replace(/\s+/g, "_")}.pdf`,
+      content: pdfBuffer,
+      contentType: "application/pdf",
     });
-
-    res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
-
-    // ─── Email + WA 1 : Devis PDF (10 min) ───────────────────────────────
-    setTimeout(() => {
-      sendEmail(transporter, {
-        to: email,
-        subject: `📋 Votre devis n° ${devisNum} — ${SITE_NAME}`,
-        html: email2_welcome(name, service ?? "", devisNum, wantsCallback),
-        attachments,
-      });
-      if (phone) {
-        const firstName = name.split(" ")[0];
-        const callbackMsg = wantsCallback
-          ? `📞 Nous vous contacterons dans les 24h pour en discuter.`
-          : `💬 Des questions ? Répondez ici ou sur WhatsApp — nous répondons rapidement !`;
-        sendWhatsAppMessage(
-          phone,
-          `👋 Bonjour ${firstName} !\n\n` +
-          `Votre devis n° *${devisNum}* pour *${service || "votre projet académique"}* vient de vous être envoyé par email.\n\n` +
-          `${callbackMsg}\n\n` +
-          `🌐 ${SITE_URL}`
-        );
-      }
-    }, 10 * 60 * 1000);
-
-    // ─── Email + WA 2 : Relance J+1 (24h) ───────────────────────────────
-    setTimeout(() => {
-      sendEmail(transporter, {
-        to: email,
-        subject: `📄 Votre proposition tarifaire personnalisée | ${SITE_NAME}`,
-        html: email3_proposal(name, service ?? ""),
-      });
-      if (phone) {
-        const firstName = name.split(" ")[0];
-        sendWhatsAppMessage(
-          phone,
-          `🎓 Bonjour ${firstName},\n\n` +
-          `Avez-vous eu le temps de consulter votre devis ?\n\n` +
-          `📋 *Rappel tarifs :*\n• 30€ / page rédigée\n• Acompte 30% au démarrage\n• Anti-plagiat inclus\n\n` +
-          `Pour démarrer votre projet, répondez ici ou visitez :\n${SITE_URL}/contact`
-        );
-      }
-    }, 24 * 60 * 60 * 1000);
-
-    // ─── Email + WA 3 : Relance J+2 (48h) ───────────────────────────────
-    setTimeout(() => {
-      sendEmail(transporter, {
-        to: email,
-        subject: `🎓 Un accompagnement sur mesure vous attend | ${SITE_NAME}`,
-        html: email4_followup(name, service ?? ""),
-      });
-      if (phone) {
-        const firstName = name.split(" ")[0];
-        sendWhatsAppMessage(
-          phone,
-          `⏰ Bonjour ${firstName},\n\n` +
-          `Votre place est encore disponible ! Les délais académiques approchent et nos rédacteurs experts sont prêts pour votre *${service || "projet"}*.\n\n` +
-          `➡️ Un simple message ici suffit pour démarrer.\n\n` +
-          `Si vous ne souhaitez plus être contacté, répondez *STOP*.`
-        );
-      }
-    }, 48 * 60 * 60 * 1000);
-
-  } catch (err) {
-    console.error("Email send error:", err);
-    res.status(500).json({ error: "Une erreur est survenue lors de l'envoi. Veuillez nous contacter directement sur WhatsApp ou par email." });
   }
+
+  res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
+
+  const callbackNote = wantsCallback ? " [📞 RAPPEL DEMANDÉ]" : "";
+  sendEmail(transporter, {
+    to: RECIPIENT_EMAIL,
+    replyTo: email,
+    from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
+    subject: `📬 [Devis ${devisNum}]${callbackNote} ${service || "Demande"} — ${name}`,
+    html: email1_notification({ name, email, phone, service, message: cleanMessage, waLink }),
+    attachments,
+  }).catch((err) => console.error("[SMTP] Notification email error:", err));
+
+  setTimeout(() => {
+    sendEmail(transporter, {
+      to: email,
+      subject: `📋 Votre devis n° ${devisNum} — ${SITE_NAME}`,
+      html: email2_welcome(name, service ?? "", devisNum, wantsCallback),
+      attachments,
+    }).catch((err) => console.error("[SMTP] Welcome email error:", err));
+    if (phone) {
+      const firstName = name.split(" ")[0];
+      const callbackMsg = wantsCallback
+        ? `📞 Nous vous contacterons dans les 24h pour en discuter.`
+        : `💬 Des questions ? Répondez ici ou sur WhatsApp — nous répondons rapidement !`;
+      sendWhatsAppMessage(
+        phone,
+        `👋 Bonjour ${firstName} !\n\n` +
+        `Votre devis n° *${devisNum}* pour *${service || "votre projet académique"}* vient de vous être envoyé par email.\n\n` +
+        `${callbackMsg}\n\n` +
+        `🌐 ${SITE_URL}`
+      );
+    }
+  }, 10 * 60 * 1000);
+
+  setTimeout(() => {
+    sendEmail(transporter, {
+      to: email,
+      subject: `📄 Votre proposition tarifaire personnalisée | ${SITE_NAME}`,
+      html: email3_proposal(name, service ?? ""),
+    }).catch((err) => console.error("[SMTP] Proposal email error:", err));
+    if (phone) {
+      const firstName = name.split(" ")[0];
+      sendWhatsAppMessage(
+        phone,
+        `🎓 Bonjour ${firstName},\n\n` +
+        `Avez-vous eu le temps de consulter votre devis ?\n\n` +
+        `📋 *Rappel tarifs :*\n• 30€ / page rédigée\n• Acompte 30% au démarrage\n• Anti-plagiat inclus\n\n` +
+        `Pour démarrer votre projet, répondez ici ou visitez :\n${SITE_URL}/contact`
+      );
+    }
+  }, 24 * 60 * 60 * 1000);
+
+  setTimeout(() => {
+    sendEmail(transporter, {
+      to: email,
+      subject: `🎓 Un accompagnement sur mesure vous attend | ${SITE_NAME}`,
+      html: email4_followup(name, service ?? ""),
+    }).catch((err) => console.error("[SMTP] Follow-up email error:", err));
+    if (phone) {
+      const firstName = name.split(" ")[0];
+      sendWhatsAppMessage(
+        phone,
+        `⏰ Bonjour ${firstName},\n\n` +
+        `Votre place est encore disponible ! Les délais académiques approchent et nos rédacteurs experts sont prêts pour votre *${service || "projet"}*.\n\n` +
+        `➡️ Un simple message ici suffit pour démarrer.\n\n` +
+        `Si vous ne souhaitez plus être contacté, répondez *STOP*.`
+      );
+    }
+  }, 48 * 60 * 60 * 1000);
 });
 
 // ─── Route: Générer un devis ou facture PDF à la demande ──────────────────────
