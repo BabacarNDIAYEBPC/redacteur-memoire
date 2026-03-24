@@ -250,10 +250,12 @@ router.post("/contact", async (req, res) => {
   const cleanMessage = wantsCallback ? message.replace(/^\[📞 DEMANDE DE RAPPEL TÉLÉPHONIQUE\]\n\n/, "") : message;
   const phoneClean = phone ? cleanPhone(phone) : "";
   const waLink = phoneClean ? `https://wa.me/${phoneClean}?text=${WA_TEMPLATE}` : null;
-  const transporter = createTransporter();
 
-  // ─── Génération automatique du devis PDF ────────────────────────────────
   const devisNum = buildDevisNumber();
+
+  res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
+
+  const transporter = createTransporter();
   const today = new Date();
   const devisData: DevisData = {
     type: "devis",
@@ -282,8 +284,6 @@ router.post("/contact", async (req, res) => {
       contentType: "application/pdf",
     });
   }
-
-  res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
 
   const callbackNote = wantsCallback ? " [📞 RAPPEL DEMANDÉ]" : "";
   sendEmail(transporter, {
