@@ -22,8 +22,8 @@ app.use((_req, res, next) => {
     "img-src 'self' data: https: blob:",
     "frame-src 'self' https://www.youtube.com https://www.google.com",
     isDev
-      ? "connect-src 'self' https://www.redacteurmemoire.com https://*.replit.dev https://*.replit.app wss://*.replit.dev"
-      : "connect-src 'self' https://www.redacteurmemoire.com",
+      ? "connect-src 'self' https://www.redacteurmemoire.com https://redacteurmemoire.com https://*.replit.dev https://*.replit.app wss://*.replit.dev"
+      : "connect-src 'self' https://www.redacteurmemoire.com https://redacteurmemoire.com",
     "media-src 'self' https:",
     "object-src 'none'",
     "base-uri 'self'",
