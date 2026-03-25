@@ -11,12 +11,12 @@ let isConnected = false;
 let isConnecting = false;
 let waAvailable = false;
 
-const lastBabacarReply: Map<string, number> = new Map();
+const lastManualReply: Map<string, number> = new Map();
 const lastAutoReply: Map<string, number> = new Map();
 const lastClientMessage: Map<string, number> = new Map();
 const messageCount: Map<string, number> = new Map();
 
-const BABACAR_ACTIVE_WINDOW = 30 * 60 * 1000;
+const MANUAL_REPLY_WINDOW = 30 * 60 * 1000;
 const AUTO_REPLY_COOLDOWN = 10 * 60 * 1000;
 const MIN_REPLY_DELAY = 90 * 1000;
 const MAX_REPLY_DELAY = 200 * 1000;
@@ -51,8 +51,8 @@ function getTypingDuration(text: string): number {
 function shouldAutoReply(jid: string): boolean {
   const now = Date.now();
 
-  const lastBab = lastBabacarReply.get(jid);
-  if (lastBab && now - lastBab < BABACAR_ACTIVE_WINDOW) {
+  const lastManual = lastManualReply.get(jid);
+  if (lastManual && now - lastManual < MANUAL_REPLY_WINDOW) {
     return false;
   }
 
@@ -68,8 +68,8 @@ function trackAutoReply(jid: string) {
   lastAutoReply.set(jid, Date.now());
 }
 
-function trackBabacarReply(jid: string) {
-  lastBabacarReply.set(jid, Date.now());
+function trackManualReply(jid: string) {
+  lastManualReply.set(jid, Date.now());
 }
 
 function trackClientMessage(jid: string) {
@@ -111,7 +111,7 @@ async function handleIncomingMessage(msg: any) {
   if (!from) return;
 
   if (msg.key.fromMe) {
-    trackBabacarReply(from);
+    trackManualReply(from);
     return;
   }
 
@@ -139,77 +139,67 @@ async function handleIncomingMessage(msg: any) {
 
   const stage = getConversationStage(from);
 
-  if (
-    text.includes("rib") ||
-    text.includes("virement") ||
-    text.includes("coordonnee") ||
-    text.includes("coordonnée") ||
-    text.includes("banque") ||
-    text.includes("iban")
-  ) {
-    await sendWithTyping(
-      from,
-      `Voici nos coordonnees bancaires :\n\n${getRIB()}\n\nCes informations sont confidentielles, bien entendu.`
-    );
-    trackAutoReply(from);
-  } else if (
-    text.includes("devis") ||
-    text.includes("prix") ||
-    text.includes("tarif") ||
-    text.includes("combien") ||
-    text.includes("coût") ||
-    text.includes("cout")
-  ) {
-    const response = stage === "new"
-      ? `Bien sur. Nos tarifs :\n\n` +
-        `- 30 euros par page\n` +
-        `- Un acompte de 30% pour lancer la redaction\n` +
-        `- Les corrections sont illimitees\n` +
-        `- Le rapport anti-plagiat Unicheck est inclus\n\n` +
-        `Si vous nous donnez le sujet, le nombre de pages et le delai souhaite, on vous fait un devis precis.`
-      : `Pour rappel nos tarifs sont de 30 euros par page, acompte 30% au demarrage.\n\n` +
-        `Dites-nous les details de votre projet et on vous prepare ca rapidement.`;
-    await sendWithTyping(from, response);
-    trackAutoReply(from);
-  } else if (
-    text.includes("bonjour") ||
-    text.includes("bonsoir") ||
-    text.includes("salut") ||
-    text.includes("hello") ||
-    text.includes("bsr") ||
-    text.includes("bjr") ||
-    text === "hi"
-  ) {
-    const hour = new Date().getHours();
-    const greeting = hour < 18 ? "Bonjour" : "Bonsoir";
-    const response = stage === "new"
-      ? `${greeting}, merci de nous contacter.\n\n` +
-        `Nous sommes specialises dans la redaction de memoires, theses et travaux academiques. On accompagne les etudiants de A a Z avec un taux de plagiat garanti inferieur a 5%.\n\n` +
-        `Quel est votre projet ? On vous repond rapidement avec une proposition adaptee.`
-      : `${greeting}, content de vous retrouver.\n\nComment pouvons-nous vous aider ?`;
-    await sendWithTyping(from, response);
-    trackAutoReply(from);
-  } else if (
-    text.includes("appel") ||
-    text.includes("rappel") ||
-    text.includes("téléphone") ||
-    text.includes("telephone")
-  ) {
-    await sendWithTyping(
-      from,
-      `C'est note, on vous rappelle dans les meilleurs delais.\n\nSi c'est urgent vous pouvez aussi nous joindre directement au +33 6 61 95 64 95.`
-    );
-    trackAutoReply(from);
+  const ribKeywords = ["rib", "virement", "coordonnee", "coordonnée", "banque", "iban"];
+  const pricingKeywords = ["devis", "prix", "tarif", "combien", "coût", "cout"];
+  const greetingKeywords = ["bonjour", "bonsoir", "salut", "hello", "bsr", "bjr"];
+  const callKeywords = ["appel", "rappel", "téléphone", "telephone"];
+  const thankKeywords = ["merci", "ok super", "parfait", "d'accord", "entendu", "top", "genial", "nickel"];
+  const urgentKeywords = ["urgent", "rapidement", "vite", "pressé", "deadline", "demain", "cette semaine"];
+  const plagiatKeywords = ["plagiat", "turnitin", "unicheck", "anti-plagiat", "similitude"];
+  const correctionKeywords = ["correction", "relecture", "corriger", "faute", "orthographe"];
+  const acompteKeywords = ["acompte", "payer", "paiement", "regler", "reglement", "comment payer"];
+
+  const hour = new Date().getHours();
+  const greeting = hour < 18 ? "Bonjour" : "Bonsoir";
+  let response = "";
+
+  if (ribKeywords.some(k => text.includes(k))) {
+    response = stage === "new"
+      ? `Bien sur, voici nos coordonnees bancaires :\n\n${getRIB()}\n\nN'hesitez pas si vous avez des questions.`
+      : `Voila pour les coordonnees :\n\n${getRIB()}`;
+  } else if (acompteKeywords.some(k => text.includes(k))) {
+    response = `L'acompte est de 30% du montant total, par virement bancaire. Une fois l'acompte recu on demarre la redaction.\n\nVous souhaitez les coordonnees pour le virement ?`;
+  } else if (plagiatKeywords.some(k => text.includes(k))) {
+    response = stage === "new"
+      ? `On garantit un taux de plagiat inferieur a 5%. Chaque travail est verifie avec le logiciel Unicheck et on vous fournit le rapport.\n\nSi votre universite utilise Turnitin ou un autre outil, dites-le nous on s'adapte.`
+      : `Le rapport anti-plagiat est inclus, on vous l'envoie avec le travail final. Taux garanti en dessous de 5%.`;
+  } else if (correctionKeywords.some(k => text.includes(k))) {
+    response = `Oui on fait aussi la correction et relecture. Les corrections sont illimitees jusqu'a validation de votre part.\n\nVous avez deja un document a corriger ou c'est pour une redaction complete ?`;
+  } else if (urgentKeywords.some(k => text.includes(k))) {
+    response = `On peut gerer les delais courts, ca depend du volume. Envoyez-moi les details (sujet, nombre de pages, date limite) et je vous dis tout de suite si c'est faisable.`;
+  } else if (pricingKeywords.some(k => text.includes(k))) {
+    response = stage === "new"
+      ? `C'est 30 euros la page, avec un acompte de 30% pour demarrer. Les corrections sont illimitees et le rapport anti-plagiat est inclus.\n\nDonnez-moi votre sujet, le nombre de pages et votre delai, je vous fais un devis.`
+      : `Pour rappel c'est 30 euros la page, acompte 30% au demarrage.\n\nEnvoyez-moi les details et je vous prepare le devis.`;
+    } else if (greetingKeywords.some(k => text.includes(k)) || text === "hi") {
+    response = stage === "new"
+      ? `${greeting} ! Merci de nous contacter. On accompagne les etudiants pour la redaction de memoires, theses, TFE, VAE... avec un taux de plagiat garanti sous les 5%.\n\nQuel est votre projet ?`
+      : `${greeting} ! Comment je peux vous aider ?`;
+  } else if (callKeywords.some(k => text.includes(k))) {
+    response = `Pas de souci, je vous rappelle des que possible. Si c'est urgent vous pouvez aussi m'appeler directement au +33 6 61 95 64 95.`;
   } else {
-    const response = stage === "new"
-      ? `Merci pour votre message. On revient vers vous rapidement.\n\n` +
-        `En attendant si vous avez besoin d'un devis, envoyez-nous le sujet de votre travail, le nombre de pages et votre delai.`
+    const variants = stage === "new"
+      ? [
+          `Merci pour votre message ! Vous pouvez m'envoyer votre sujet, le nombre de pages et votre delai, je vous fais un devis rapidement.`,
+          `Bien recu. Pour vous faire une proposition, j'aurais besoin de connaitre votre sujet, le nombre de pages souhaite et votre echeance.`,
+          `Merci de nous contacter. Dites-moi en plus sur votre projet (sujet, pages, delai) et je reviens vers vous avec un devis.`,
+        ]
       : stage === "returning"
-      ? `Bien recu, on s'en occupe.\n\nBabacar NDIAYE, qui gere votre dossier, vous repond des que possible.`
-      : `Bien recu, Babacar revient vers vous tres vite.`;
-    await sendWithTyping(from, response);
-    trackAutoReply(from);
+      ? [
+          `Bien recu, je regarde ca et je reviens vers vous.`,
+          `Ok je prends note, je vous reponds rapidement.`,
+          `C'est note, je m'en occupe.`,
+        ]
+      : [
+          `Bien recu, je reviens vers vous tres vite.`,
+          `Ok, je regarde et je vous tiens au courant.`,
+          `C'est note !`,
+        ];
+    response = variants[Math.floor(Math.random() * variants.length)];
   }
+
+  await sendWithTyping(from, response);
+  trackAutoReply(from);
 }
 
 async function sendText(jid: string, text: string): Promise<boolean> {

@@ -320,7 +320,7 @@ export function Contact() {
                           📞 Rappel téléphonique confirmé
                         </p>
                         <p className="text-amber-700 text-xs mt-1">
-                          Babacar vous appellera personnellement dans les 24h au numéro que vous avez fourni.
+                          Nous vous rappellerons personnellement dans les 24h au numéro que vous avez fourni.
                           Assurez-vous d'être disponible.
                         </p>
                       </div>
@@ -501,7 +501,7 @@ export function Contact() {
                     <div>
                       <p className="text-sm font-semibold text-foreground">📞 Je souhaite être rappelé(e)</p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        Babacar vous appellera personnellement dans les 24h pour répondre à toutes vos questions.
+                        Nous vous contacterons personnellement dans les 24h pour répondre à toutes vos questions.
                       </p>
                     </div>
                   </div>
