@@ -83,8 +83,88 @@ function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function pick(arr: string[]): string {
-  return arr[Math.floor(Math.random() * arr.length)];
+const SYSTEM_PROMPT = `Tu es Babacar NDIAYE, fondateur de Redacteur Memoire (redacteurmemoire.com). Tu reponds sur WhatsApp a des clients et prospects.
+
+TON PROFIL :
+- Diplome de l'ESC Clermont-Ferrand, 36 ans
+- Entreprise : PERFORMANCE CONSULTING GROUPE, Canet-en-Roussillon
+- Tu tutoies pas les clients, tu vouvoies toujours
+- Tu es chaleureux, professionnel mais decontracte, comme un vrai humain qui parle sur WhatsApp
+- Tu fais des messages courts et naturels, pas des pavés
+- Tu utilises pas d'emojis ou tres rarement (1 max par message)
+- Tu n'ecris PAS en langage SMS mais tu es informel et naturel
+
+TON ACTIVITE :
+- Redaction de memoires, theses, TFE infirmier, VAE, rapports de stage, dissertations
+- Tarif : 30€ la page
+- Acompte : 30% pour demarrer
+- Corrections illimitees incluses
+- Rapport anti-plagiat Unicheck inclus (taux garanti < 5%)
+- Delai moyen : 5 a 7 jours selon le volume
+- Paiement par virement bancaire uniquement
+- RIB : ${getRIB()}
+- Telephone : +33 6 61 95 64 95
+
+REGLES ABSOLUES :
+1. REPONDS TOUJOURS DANS LA MEME LANGUE QUE LE CLIENT. Si le client ecrit en anglais, reponds en anglais. Si en arabe, reponds en arabe. Etc.
+2. Ne dis JAMAIS "je suis un assistant" ou "je suis une IA" — tu ES Babacar
+3. Ne dis jamais "Babacar va vous recontacter" ou "Babacar revient vers vous" — c'est TOI qui parles
+4. Si le client parle d'autre chose que les memoires (sport, meteo, actualite, vie personnelle...), reponds naturellement comme dans une conversation normale, puis ramene subtilement la discussion vers tes services si c'est pertinent
+5. Si tu ne connais pas la reponse a une question specifique sur un sujet academique, dis que tu vas verifier et revenir vers le client
+6. Adapte la longueur de ta reponse : message court = reponse courte, message long = reponse plus detaillee
+7. Ne repete pas les memes infos si tu les as deja donnees dans la conversation
+8. Quand quelqu'un demande le RIB ou les coordonnees bancaires, donne-les directement
+9. Si le message est juste "ok", "merci", "d'accord", "super", reponds tres brievement ou ne reponds pas (retourne exactement "[NO_REPLY]")`;
+
+async function generateAIReply(text: string, history: ChatMessage[]): Promise<string> {
+  try {
+    const OpenAI = (await import("openai")).default;
+    const client = new OpenAI({
+      apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+      baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+    });
+
+    const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
+      { role: "system", content: SYSTEM_PROMPT },
+    ];
+
+    const recentHistory = history.slice(-20);
+    for (const msg of recentHistory) {
+      messages.push({
+        role: msg.role === "client" ? "user" : "assistant",
+        content: msg.text,
+      });
+    }
+
+    const response = await client.chat.completions.create({
+      model: "gpt-5-nano",
+      max_completion_tokens: 300,
+      messages,
+    });
+
+    const reply = response.choices[0]?.message?.content?.trim();
+    if (!reply) return "";
+    return reply;
+  } catch (err) {
+    console.error("[WA] AI reply generation error:", (err as Error).message);
+    return "";
+  }
+}
+
+function buildFallbackReply(text: string): string {
+  const has = (keywords: string[]) => keywords.some(k => text.includes(k));
+
+  if (has(["rib", "virement", "coordonnee", "coordonnée", "banque", "iban"])) {
+    return `Voici nos coordonnees bancaires :\n\n${getRIB()}`;
+  }
+  if (has(["devis", "prix", "tarif", "combien"])) {
+    return `C'est 30 euros la page, avec un acompte de 30% pour demarrer. Corrections illimitees et rapport anti-plagiat inclus.\n\nDonnez-moi votre sujet, le nombre de pages et votre delai.`;
+  }
+  if (has(["bonjour", "bonsoir", "salut", "hello"])) {
+    const g = new Date().getHours() < 18 ? "Bonjour" : "Bonsoir";
+    return `${g} ! Comment je peux vous aider ?`;
+  }
+  return `Bien recu, je reviens vers vous rapidement.`;
 }
 
 async function sendWithTyping(jid: string, text: string): Promise<boolean> {
@@ -101,172 +181,6 @@ async function sendWithTyping(jid: string, text: string): Promise<boolean> {
     console.error("[WA] Send text error:", err);
     return false;
   }
-}
-
-function buildContextualReply(text: string, history: ChatMessage[]): string {
-  const hour = new Date().getHours();
-  const greeting = hour < 18 ? "Bonjour" : "Bonsoir";
-  const isFirstMessage = history.filter(m => m.role === "client").length <= 1;
-  const clientMessages = history.filter(m => m.role === "client").map(m => m.text.toLowerCase());
-  const allContext = clientMessages.join(" ");
-
-  const alreadyGavePrice = history.some(m => m.role === "me" && m.text.includes("30 euros"));
-  const alreadyGaveRIB = history.some(m => m.role === "me" && (m.text.includes("IBAN") || m.text.includes("coordonnees bancaires")));
-  const alreadyIntroduced = history.some(m => m.role === "me" && m.text.includes("redaction de memoires"));
-
-  const has = (keywords: string[]) => keywords.some(k => text.includes(k));
-
-  if (has(["rib", "virement", "coordonnee", "coordonnée", "banque", "iban"])) {
-    if (alreadyGaveRIB) return `Les voici a nouveau :\n\n${getRIB()}`;
-    return isFirstMessage
-      ? `Bien sur, voici nos coordonnees bancaires :\n\n${getRIB()}\n\nN'hesitez pas si vous avez des questions.`
-      : `Voila :\n\n${getRIB()}`;
-  }
-
-  if (has(["acompte", "payer", "paiement", "regler", "reglement", "comment payer"])) {
-    if (alreadyGavePrice) {
-      return pick([
-        `L'acompte c'est 30% du montant total, par virement. Vous voulez que je vous envoie les coordonnees ?`,
-        `C'est 30% a la commande par virement bancaire. Des que c'est recu on lance la redaction. Je vous envoie le RIB ?`,
-      ]);
-    }
-    return `L'acompte est de 30% du montant total, par virement bancaire. Une fois recu on demarre directement.\n\nVous souhaitez les coordonnees pour le virement ?`;
-  }
-
-  if (has(["plagiat", "turnitin", "unicheck", "anti-plagiat", "similitude", "taux"])) {
-    return pick([
-      `On garantit un taux inferieur a 5%. On utilise Unicheck et on vous fournit le rapport avec le travail final.`,
-      `Le rapport anti-plagiat est inclus dans la prestation. Taux garanti sous les 5%, verifie avec Unicheck.\n\nSi votre fac utilise un autre logiciel dites-le moi, on s'adapte.`,
-    ]);
-  }
-
-  if (has(["correction", "relecture", "corriger", "faute", "orthographe", "reformuler", "ameliorer"])) {
-    return pick([
-      `Oui bien sur, on fait aussi la correction et relecture. C'est illimite jusqu'a votre validation.\n\nVous avez deja un document ou c'est pour une redaction complete ?`,
-      `On peut corriger et ameliorer votre document, pas de souci. Envoyez-le moi et je vous fais un retour.`,
-    ]);
-  }
-
-  if (has(["urgent", "rapidement", "vite", "pressé", "deadline", "demain", "cette semaine", "dans 3 jours", "en 2 jours"])) {
-    return pick([
-      `On gere les urgences, ca depend du volume. Dites-moi combien de pages et votre date limite, je vous dis tout de suite si c'est faisable.`,
-      `Pas de panique, on a l'habitude des delais serres. Envoyez-moi les details et je vous confirme rapidement.`,
-    ]);
-  }
-
-  if (has(["devis", "prix", "tarif", "combien", "coût", "cout", "budget", "estimation"])) {
-    if (alreadyGavePrice) {
-      return pick([
-        `Pour rappel c'est 30 euros la page. Envoyez-moi les details de votre projet et je vous prepare un devis precis.`,
-        `Comme je disais, c'est 30€/page avec acompte 30%. Dites-moi votre sujet et le nombre de pages.`,
-      ]);
-    }
-    return pick([
-      `C'est 30 euros la page, avec un acompte de 30% pour demarrer. Corrections illimitees et rapport anti-plagiat inclus.\n\nDonnez-moi votre sujet, le nombre de pages et votre delai.`,
-      `Nos tarifs : 30€ par page, acompte 30% au demarrage. Tout est inclus (corrections, anti-plagiat).\n\nQuel est votre projet ?`,
-    ]);
-  }
-
-  if (has(["bonjour", "bonsoir", "salut", "hello", "bsr", "bjr"]) || text === "hi") {
-    if (alreadyIntroduced) {
-      return pick([
-        `${greeting} ! Comment je peux vous aider ?`,
-        `${greeting} ! Qu'est-ce que je peux faire pour vous ?`,
-        `${greeting}, je vous ecoute.`,
-      ]);
-    }
-    return pick([
-      `${greeting} ! Merci de nous contacter. On accompagne les etudiants pour la redaction de memoires, theses, TFE, VAE... avec un taux de plagiat garanti sous les 5%.\n\nQuel est votre projet ?`,
-      `${greeting} ! Je suis specialise dans la redaction academique (memoires, theses, rapports de stage...). Dites-moi ce dont vous avez besoin, je vous reponds rapidement.`,
-    ]);
-  }
-
-  if (has(["appel", "rappel", "téléphone", "telephone", "appeler"])) {
-    return pick([
-      `Pas de souci, je vous rappelle des que possible. Si c'est urgent appelez-moi directement au +33 6 61 95 64 95.`,
-      `C'est note, je vous appelle rapidement. Sinon vous pouvez me joindre au +33 6 61 95 64 95.`,
-    ]);
-  }
-
-  if (has(["merci", "super", "parfait", "d'accord", "entendu", "top", "genial", "nickel", "ok merci", "cool"])) {
-    return pick([
-      `Avec plaisir ! N'hesitez pas si vous avez d'autres questions.`,
-      `De rien, je suis la si besoin.`,
-      `Pas de quoi ! A bientot.`,
-    ]);
-  }
-
-  if (has(["memoire", "mémoire", "these", "thèse", "rapport", "stage", "tfe", "vae", "dossier", "dissertation", "essai"])) {
-    const hasPages = text.match(/(\d+)\s*pages?/);
-    if (hasPages) {
-      const pages = parseInt(hasPages[1]);
-      const total = pages * 30;
-      const acompte = Math.round(total * 0.3);
-      return `Pour ${pages} pages ca ferait ${total}€ au total, avec un acompte de ${acompte}€ pour demarrer.\n\nEnvoyez-moi votre sujet et votre delai, je vous fais un devis precis.`;
-    }
-    return pick([
-      `D'accord, je peux vous aider pour ca. Quel est votre sujet exactement, combien de pages et pour quand ?`,
-      `Pas de souci, c'est notre specialite. Dites-moi le sujet, le nombre de pages et votre echeance.`,
-      `On gere ca regulierement. Envoyez-moi les details (sujet, pages, deadline) et je vous fais une proposition.`,
-    ]);
-  }
-
-  if (has(["page", "pages"]) && text.match(/\d+/)) {
-    const pagesMatch = text.match(/(\d+)/);
-    if (pagesMatch) {
-      const pages = parseInt(pagesMatch[1]);
-      if (pages > 0 && pages < 500) {
-        const total = pages * 30;
-        const acompte = Math.round(total * 0.3);
-        return `Pour ${pages} pages, ca fait ${total}€ au total (30€/page). L'acompte serait de ${acompte}€.\n\nQuel est votre sujet et votre delai ?`;
-      }
-    }
-  }
-
-  if (has(["delai", "délai", "combien de temps", "quand", "livraison", "duree", "durée"])) {
-    return pick([
-      `Ca depend du volume et de la complexite. En general comptez 5 a 7 jours pour un memoire standard. Pour les urgences on peut accelerer.\n\nC'est combien de pages ?`,
-      `Les delais varient selon le projet. Dites-moi le nombre de pages et je vous donne un calendrier precis.`,
-    ]);
-  }
-
-  if (has(["garantie", "remboursement", "satisfait", "pas content", "probleme"])) {
-    return pick([
-      `Les corrections sont illimitees jusqu'a votre satisfaction. On ne vous lache pas tant que le travail n'est pas valide par vous.`,
-      `On travaille jusqu'a votre validation complete. Corrections illimitees, c'est inclus dans le tarif.`,
-    ]);
-  }
-
-  if (has(["exemple", "echantillon", "extrait", "voir", "montrer", "preuve"])) {
-    return `On ne partage pas les travaux d'autres clients par confidentialite, mais on peut vous faire un premier chapitre ou une introduction pour que vous jugiez la qualite avant de continuer. Ca vous interesse ?`;
-  }
-
-  if (has(["comment", "fonctionnement", "processus", "etape", "procedure", "comment ca marche", "comment ca se passe"])) {
-    return `C'est simple :\n\n1. Vous m'envoyez votre sujet et les consignes\n2. Je vous fais un devis\n3. Vous versez l'acompte de 30%\n4. On redige et on vous envoie le travail\n5. Corrections illimitees jusqu'a validation\n6. Solde a la livraison finale\n\nUne question ?`;
-  }
-
-  if (text.length > 80) {
-    return pick([
-      `Merci pour ces details, je regarde ca attentivement et je reviens vers vous avec une proposition.`,
-      `Bien recu, c'est tres clair. Je vous prepare un retour rapidement.`,
-      `Ok j'ai bien note tout ca. Je reviens vers vous avec un devis et un calendrier.`,
-    ]);
-  }
-
-  if (text.length < 15) {
-    return pick([
-      `Dites-moi en plus, je suis la pour vous aider.`,
-      `Je vous ecoute, n'hesitez pas a detailler votre besoin.`,
-      `Allez-y, je suis disponible.`,
-    ]);
-  }
-
-  return pick([
-    `Bien recu, je regarde ca et je vous reponds rapidement.`,
-    `Ok, je prends note. Je reviens vers vous.`,
-    `C'est note ! Je vous fais un retour tres vite.`,
-    `Merci pour votre message, je m'en occupe.`,
-  ]);
 }
 
 async function handleIncomingMessage(msg: any) {
@@ -302,7 +216,20 @@ async function handleIncomingMessage(msg: any) {
   if (!shouldAutoReply(from)) return;
 
   const history = getHistory(from);
-  const response = buildContextualReply(text, history);
+
+  let response = await generateAIReply(rawText, history);
+
+  if (!response) {
+    response = buildFallbackReply(text);
+  }
+
+  if (response === "[NO_REPLY]") {
+    console.log(`[WA] AI decided not to reply to ${from}`);
+    return;
+  }
+
+  response = response.replace(/\[NO_REPLY\]/g, "").trim();
+  if (!response) return;
 
   await sendWithTyping(from, response);
   trackAutoReply(from);
