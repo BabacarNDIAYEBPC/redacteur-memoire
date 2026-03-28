@@ -290,10 +290,10 @@ export function Contact() {
                   alt="Collaboration et confiance - Rédacteur Mémoire"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                  <h3 className="text-2xl font-display font-bold mb-2 drop-shadow-lg">Une relation de confiance</h3>
-                  <p className="text-white/90 text-sm drop-shadow-md">Nous travaillons en totale transparence avec chaque étudiant pour garantir votre réussite.</p>
+                  <h3 className="text-2xl font-display font-bold mb-2" style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>Une relation de confiance</h3>
+                  <p className="text-white text-sm" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>Nous travaillons en totale transparence avec chaque étudiant pour garantir votre réussite.</p>
                 </div>
               </div>
             </motion.div>
