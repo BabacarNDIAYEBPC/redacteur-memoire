@@ -232,9 +232,9 @@ export function Navbar() {
             href="tel:+33661956495"
             className="md:hidden flex items-center gap-1.5 text-primary font-semibold text-sm bg-white/90 px-3 py-2 rounded-lg shadow-sm"
           >
-            <span className="inline-flex w-[18px] h-[12px] rounded-[2px] overflow-hidden flex-shrink-0">
+            <span className="inline-flex w-[18px] h-[12px] rounded-[2px] overflow-hidden flex-shrink-0 border border-gray-300">
               <span className="w-1/3 h-full bg-[#002395]"></span>
-              <span className="w-1/3 h-full bg-white border-y border-gray-200"></span>
+              <span className="w-1/3 h-full bg-white"></span>
               <span className="w-1/3 h-full bg-[#ED2939]"></span>
             </span>
             <Phone size={15} className="text-secondary flex-shrink-0" />
