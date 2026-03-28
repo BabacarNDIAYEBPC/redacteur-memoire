@@ -613,7 +613,7 @@ export function Home() {
                     <button
                       type="submit"
                       disabled={isSending}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 disabled:opacity-60 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-[#1a6fb5] text-white font-bold rounded-xl hover:bg-[#155d99] disabled:opacity-60 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                     >
                       <Send className="w-4 h-4" />
                       {isSending ? "Envoi en cours..." : "Envoyer ma demande"}

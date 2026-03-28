@@ -504,7 +504,7 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting || isSending}
-                    className="w-full py-3.5 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full py-3.5 rounded-xl bg-[#1a6fb5] text-white font-bold text-sm hover:bg-[#155d99] hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSubmitting || isSending ? "Envoi en cours..." : (
                       <><Send size={16} /> Envoyer ma demande</>
