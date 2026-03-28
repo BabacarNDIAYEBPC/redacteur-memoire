@@ -489,19 +489,40 @@ export function Home() {
       {/* Section Formulaire de Contact */}
       <section id="devis" className="py-24 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left info */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-stretch">
+            {/* Left: Image */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="space-y-8"
+              className="lg:col-span-1 hidden lg:block"
+            >
+              <div className="h-full rounded-3xl overflow-hidden shadow-xl relative min-h-[450px]">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/handshake.png`}
+                  alt="Collaboration et confiance - Rédacteur Mémoire"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+                  <h3 className="text-lg font-display font-bold mb-1" style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>Une relation de confiance</h3>
+                  <p className="text-white text-xs" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>Transparence et réussite garanties.</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Middle: Info */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="lg:col-span-2 flex flex-col justify-center space-y-6"
             >
               <div>
                 <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-4">
                   Demandez votre devis <span className="text-secondary italic">gratuit</span>
                 </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-base text-muted-foreground leading-relaxed">
                   Décrivez votre projet en quelques mots — notre équipe vous répond sous 24h avec une offre personnalisée et sans engagement.
                 </p>
               </div>
@@ -536,6 +557,7 @@ export function Home() {
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              className="lg:col-span-2"
             >
               <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100 shadow-sm">
                 {quickSent ? (
