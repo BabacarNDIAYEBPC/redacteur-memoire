@@ -35,7 +35,7 @@ const features = [
   },
   {
     icon: <Clock className="w-8 h-8 text-secondary" />,
-    title: "Respect Délais & Consignes",
+    title: "Respect Délais et Consignes",
     description: "Nous livrons votre travail à temps, même pour des demandes urgentes. Votre sérénité est notre priorité."
   },
   {
@@ -240,7 +240,7 @@ export function Home() {
                 <div className="w-16 h-16 rounded-xl bg-primary/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-bold text-primary mb-3 font-display">{feature.title}</h3>
+                <h3 className="text-lg font-bold text-primary mb-3 font-display whitespace-nowrap">{feature.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
