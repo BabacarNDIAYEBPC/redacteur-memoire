@@ -40,8 +40,8 @@ const features = [
   },
   {
     icon: <GraduationCap className="w-8 h-8 text-secondary" />,
-    title: "Qualité Académique",
-    description: "Rédacteurs diplômés (Master et Doctorat) maîtrisant les normes universitaires françaises, belges, suisses et canadiennes."
+    title: "Réponse en 1h",
+    description: "Notre équipe est disponible et réactive. Recevez une réponse personnalisée en moins d'une heure, 7j/7."
   }
 ];
 
