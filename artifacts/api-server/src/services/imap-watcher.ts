@@ -86,7 +86,7 @@ function buildAutoReply(name: string, intent: string, subject: string): { subjec
           nous vous envoyons une <strong>proposition personnalisee dans les meilleurs delais</strong>.
         </p>
         <div style="background: #eff6ff; border-radius: 12px; padding: 18px 22px; margin-bottom: 24px;">
-          <p style="margin: 0 0 8px; font-weight: 700; color: #0f2862; font-size: 14px;">Pour information, nos tarifs :</p>
+          <p style="margin: 0 0 8px; font-weight: 700; color: #0277BD; font-size: 14px;">Pour information, nos tarifs :</p>
           <ul style="margin: 0; padding-left: 18px; color: #374151; font-size: 14px; line-height: 2;">
             <li><strong>30 euros / page</strong> -- redaction 100% originale</li>
             <li>Acompte 30% au demarrage</li>
@@ -132,9 +132,9 @@ function buildAutoReply(name: string, intent: string, subject: string): { subjec
           et personnalisee</strong> dans les meilleurs delais.
         </p>
         <div style="background: #eff6ff; border-radius: 12px; padding: 18px 22px; margin-bottom: 24px;">
-          <p style="margin: 0 0 8px; font-weight: 700; color: #0f2862; font-size: 14px;">En attendant, vous pouvez :</p>
+          <p style="margin: 0 0 8px; font-weight: 700; color: #0277BD; font-size: 14px;">En attendant, vous pouvez :</p>
           <ul style="margin: 0; padding-left: 18px; color: #374151; font-size: 14px; line-height: 2;">
-            <li>Consulter nos services : <a href="${SITE_URL}" style="color: #0f2862;">${SITE_URL}</a></li>
+            <li>Consulter nos services : <a href="${SITE_URL}" style="color: #0277BD;">${SITE_URL}</a></li>
             <li>Preparer les details de votre projet (sujet, nombre de pages, delai)</li>
             <li>Nous ecrire sur WhatsApp pour un echange plus rapide</li>
           </ul>
@@ -155,12 +155,12 @@ function buildAutoReply(name: string, intent: string, subject: string): { subjec
 
   const html = `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #f8f9fa;">
-      <div style="background: linear-gradient(135deg, #0f2862 0%, #1a3d8a 100%); padding: 28px 36px; border-radius: 16px 16px 0 0; text-align: center;">
-        <p style="color: #c8a951; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 6px;">Service academique d'excellence</p>
+      <div style="background: linear-gradient(135deg, #0277BD 0%, #29D5F8 100%); padding: 28px 36px; border-radius: 16px 16px 0 0; text-align: center;">
+        <p style="color: #ffffff; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 6px;">Service academique d'excellence</p>
         <h1 style="color: #fff; margin: 0; font-size: 20px; font-weight: 700;">Redacteur Memoire</h1>
       </div>
       <div style="background: #fff; padding: 32px 36px; border-left: 1px solid #e8ecf0; border-right: 1px solid #e8ecf0;">
-        <h2 style="color: #0f2862; font-size: 18px; margin: 0 0 20px;">${greeting} ${firstName},</h2>
+        <h2 style="color: #0277BD; font-size: 18px; margin: 0 0 20px;">${greeting} ${firstName},</h2>
         ${mainContent}
         <div style="text-align: center; margin: 28px 0 20px;">
           <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 13px 30px; border-radius: 10px; font-weight: 700; font-size: 14px;">Nous contacter sur WhatsApp</a>
@@ -168,12 +168,12 @@ function buildAutoReply(name: string, intent: string, subject: string): { subjec
         <div style="background: #fafafa; border-radius: 10px; padding: 16px 20px; text-align: center;">
           <p style="margin: 0; color: #6b7280; font-size: 13px;">
             Babacar NDIAYE -- ESC Clermont -- Redaction academique<br>
-            <a href="tel:+33661956495" style="color: #0f2862;">+33 6 61 95 64 95</a> | 
-            <a href="mailto:redaction@redacteurmemoire.com" style="color: #0f2862;">redaction@redacteurmemoire.com</a>
+            <a href="tel:+33661956495" style="color: #0277BD;">+33 6 61 95 64 95</a> | 
+            <a href="mailto:redaction@redacteurmemoire.com" style="color: #0277BD;">redaction@redacteurmemoire.com</a>
           </p>
         </div>
       </div>
-      <div style="background: #0f2862; padding: 16px 36px; border-radius: 0 0 16px 16px; text-align: center;">
+      <div style="background: #0277BD; padding: 16px 36px; border-radius: 0 0 16px 16px; text-align: center;">
         <p style="color: rgba(255,255,255,0.5); font-size: 11px; margin: 0;">${new Date().getFullYear()} ${SITE_NAME} -- redacteurmemoire.com</p>
       </div>
     </div>`;

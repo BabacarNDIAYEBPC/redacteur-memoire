@@ -6,7 +6,7 @@ interface StampGeneratorProps {
 }
 
 const STAMP_COLORS = [
-  { label: "Bleu marine", outer: "#0f2862", inner: "#1a3d8a", text: "#0f2862" },
+  { label: "Bleu marine", outer: "#0277BD", inner: "#29D5F8", text: "#0277BD" },
   { label: "Rouge officiel", outer: "#b91c1c", inner: "#dc2626", text: "#b91c1c" },
   { label: "Violet", outer: "#6b21a8", inner: "#7e22ce", text: "#6b21a8" },
   { label: "Vert", outer: "#166534", inner: "#15803d", text: "#166534" },
@@ -182,7 +182,7 @@ export function StampGenerator({ onGenerated }: StampGeneratorProps) {
               onClick={() => setCenterText(t)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
                 centerText === t
-                  ? "bg-[#0f2862] text-white border-[#0f2862]"
+                  ? "bg-[#0277BD] text-white border-[#0277BD]"
                   : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"
               }`}
             >
@@ -196,7 +196,7 @@ export function StampGenerator({ onGenerated }: StampGeneratorProps) {
       <label className="flex items-center gap-2 cursor-pointer select-none">
         <div
           onClick={() => setShowDate((v) => !v)}
-          className={`w-9 h-5 rounded-full transition-all relative ${showDate ? "bg-[#0f2862]" : "bg-gray-200"}`}
+          className={`w-9 h-5 rounded-full transition-all relative ${showDate ? "bg-[#0277BD]" : "bg-gray-200"}`}
         >
           <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all ${showDate ? "left-4" : "left-0.5"}`} />
         </div>
@@ -210,7 +210,7 @@ export function StampGenerator({ onGenerated }: StampGeneratorProps) {
         className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold transition-all ${
           generated
             ? "bg-green-600 text-white"
-            : "bg-[#0f2862] text-white hover:bg-[#1a3d8a]"
+            : "bg-[#0277BD] text-white hover:bg-[#29D5F8]"
         }`}
       >
         {generated ? (

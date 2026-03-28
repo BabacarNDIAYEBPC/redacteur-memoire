@@ -119,19 +119,19 @@ export default function DevisGenerator() {
   }
 
   const inputCls =
-    "w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#0f2862]/30 focus:border-[#0f2862] transition bg-white";
-  const labelCls = "block text-xs font-semibold text-[#0f2862] mb-1 uppercase tracking-wide";
+    "w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#0277BD]/30 focus:border-[#0277BD] transition bg-white";
+  const labelCls = "block text-xs font-semibold text-[#0277BD] mb-1 uppercase tracking-wide";
 
   return (
     <div className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
-        <div className="bg-gradient-to-br from-[#0f2862] to-[#1a3d8a] rounded-2xl p-8 mb-8 text-white flex items-center gap-5">
-          <div className="bg-[#c8a951] rounded-xl p-3">
+        <div className="bg-gradient-to-br from-[#0277BD] to-[#29D5F8] rounded-2xl p-8 mb-8 text-white flex items-center gap-5">
+          <div className="bg-[#29D5F8] rounded-xl p-3">
             <FileText size={28} className="text-white" />
           </div>
           <div>
-            <p className="text-[#c8a951] text-xs font-semibold uppercase tracking-widest mb-1">
+            <p className="text-[#29D5F8] text-xs font-semibold uppercase tracking-widest mb-1">
               Performance Consulting Groupe
             </p>
             <h1 className="text-2xl font-bold">Générateur de Devis & Factures</h1>
@@ -154,7 +154,7 @@ export default function DevisGenerator() {
                     onClick={() => setType(t)}
                     className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all capitalize ${
                       type === t
-                        ? "bg-[#0f2862] text-white shadow"
+                        ? "bg-[#0277BD] text-white shadow"
                         : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                     }`}
                   >
@@ -166,8 +166,8 @@ export default function DevisGenerator() {
 
             {/* Client Info */}
             <div className="bg-white rounded-xl border border-gray-200 p-5">
-              <p className="text-sm font-bold text-[#0f2862] mb-4 flex items-center gap-2">
-                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">1</span>
+              <p className="text-sm font-bold text-[#0277BD] mb-4 flex items-center gap-2">
+                <span className="bg-[#0277BD] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">1</span>
                 Informations client
               </p>
               <div className="grid grid-cols-2 gap-3">
@@ -192,8 +192,8 @@ export default function DevisGenerator() {
 
             {/* Service */}
             <div className="bg-white rounded-xl border border-gray-200 p-5">
-              <p className="text-sm font-bold text-[#0f2862] mb-4 flex items-center gap-2">
-                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span>
+              <p className="text-sm font-bold text-[#0277BD] mb-4 flex items-center gap-2">
+                <span className="bg-[#0277BD] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span>
                 Prestation
               </p>
               <div className="space-y-3">
@@ -216,8 +216,8 @@ export default function DevisGenerator() {
 
             {/* Pricing */}
             <div className="bg-white rounded-xl border border-gray-200 p-5">
-              <p className="text-sm font-bold text-[#0f2862] mb-4 flex items-center gap-2">
-                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span>
+              <p className="text-sm font-bold text-[#0277BD] mb-4 flex items-center gap-2">
+                <span className="bg-[#0277BD] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span>
                 Tarification
               </p>
               <div className="grid grid-cols-3 gap-3">
@@ -242,8 +242,8 @@ export default function DevisGenerator() {
 
             {/* Signature client */}
             <div className="bg-white rounded-xl border border-gray-200 p-5">
-              <p className="text-sm font-bold text-[#0f2862] mb-1 flex items-center gap-2">
-                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">4</span>
+              <p className="text-sm font-bold text-[#0277BD] mb-1 flex items-center gap-2">
+                <span className="bg-[#0277BD] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">4</span>
                 Signature électronique du client
               </p>
               <p className="text-xs text-gray-400 mb-3">Le client dessine sa signature directement sur le document</p>
@@ -261,8 +261,8 @@ export default function DevisGenerator() {
 
             {/* Admin — signature prestataire */}
             <div className="bg-[#eff6ff] rounded-xl border border-blue-100 p-5">
-              <p className="text-sm font-bold text-[#0f2862] mb-1 flex items-center gap-2">
-                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">5</span>
+              <p className="text-sm font-bold text-[#0277BD] mb-1 flex items-center gap-2">
+                <span className="bg-[#0277BD] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">5</span>
                 Signature du prestataire
               </p>
               <p className="text-xs text-gray-500 mb-3">Tracez votre signature — elle sera intégrée dans le PDF</p>
@@ -280,8 +280,8 @@ export default function DevisGenerator() {
 
             {/* Admin — tampon généré */}
             <div className="bg-[#eff6ff] rounded-xl border border-blue-100 p-5">
-              <p className="text-sm font-bold text-[#0f2862] mb-1 flex items-center gap-2">
-                <span className="bg-[#0f2862] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">6</span>
+              <p className="text-sm font-bold text-[#0277BD] mb-1 flex items-center gap-2">
+                <span className="bg-[#0277BD] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">6</span>
                 Tampon officiel
               </p>
               <p className="text-xs text-gray-500 mb-4">Générez votre cachet officiel — personnalisez la couleur et le texte</p>
@@ -309,7 +309,7 @@ export default function DevisGenerator() {
           <div className="space-y-4">
             {/* Summary */}
             <div className="bg-white rounded-xl border border-gray-200 p-5 sticky top-4">
-              <p className="text-sm font-bold text-[#0f2862] mb-4">Récapitulatif</p>
+              <p className="text-sm font-bold text-[#0277BD] mb-4">Récapitulatif</p>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between text-gray-600">
                   <span>{form.pages} pages × {form.unitPrice} €</span>
@@ -319,7 +319,7 @@ export default function DevisGenerator() {
                   <span>TVA</span>
                   <span>Non applicable</span>
                 </div>
-                <div className="border-t pt-2 flex justify-between font-bold text-[#0f2862]">
+                <div className="border-t pt-2 flex justify-between font-bold text-[#0277BD]">
                   <span>Total TTC</span>
                   <span>{totalHT.toFixed(2)} €</span>
                 </div>
@@ -336,7 +336,7 @@ export default function DevisGenerator() {
               </div>
 
               <div className="mt-5 space-y-3">
-                <div className="bg-[#eff6ff] rounded-lg p-3 text-xs text-[#0f2862]">
+                <div className="bg-[#eff6ff] rounded-lg p-3 text-xs text-[#0277BD]">
                   <p className="font-semibold mb-1">📋 Document inclus :</p>
                   <ul className="space-y-0.5 text-gray-600">
                     <li>• Entête PERFORMANCE CONSULTING GROUPE</li>
@@ -353,7 +353,7 @@ export default function DevisGenerator() {
                   className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm transition-all ${
                     loading || !form.name || !form.email
                       ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                      : "bg-[#0f2862] text-white hover:bg-[#1a3d8a] shadow-md hover:shadow-lg"
+                      : "bg-[#0277BD] text-white hover:bg-[#29D5F8] shadow-md hover:shadow-lg"
                   }`}
                 >
                   {loading ? (
@@ -389,7 +389,7 @@ export default function DevisGenerator() {
               <Smartphone size={20} className="text-white" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#0f2862]">Connexion WhatsApp</h2>
+              <h2 className="text-base font-bold text-[#0277BD]">Connexion WhatsApp</h2>
               <p className="text-xs text-gray-500">Messagerie automatique depuis votre numéro +33 6 61 95 64 95</p>
             </div>
             <div className="ml-auto">

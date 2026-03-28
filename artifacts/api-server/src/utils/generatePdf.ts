@@ -8,8 +8,9 @@ const IMAGES_DIR = path.resolve(
 );
 
 const COLORS = {
-  navy: "#0f2862",
-  gold: "#c8a951",
+  navy: "#0277BD",
+  navyCyan: "#29D5F8",
+  gold: "#29D5F8",
   lightGray: "#f5f6f8",
   darkGray: "#374151",
   midGray: "#6b7280",
@@ -33,7 +34,7 @@ function drawStamp(doc: PDFKit.PDFDocument, x: number, y: number, r = 42) {
   doc
     .circle(x, y, r - 12)
     .lineWidth(0.5)
-    .strokeColor(COLORS.gold)
+    .strokeColor(COLORS.navyCyan)
     .stroke();
 
   const innerR = r - 8;
@@ -162,7 +163,9 @@ export function generatePdf(data: DevisData): Promise<Buffer> {
     let y = doc.page.margins.top;
 
     // ── HEADER BAND ─────────────────────────────────────────────────────────
-    doc.rect(0, 0, pageW, 110).fillColor(COLORS.navy).fill();
+    const headerGrad = doc.linearGradient(0, 0, pageW, 110);
+    headerGrad.stop(0, COLORS.navy).stop(1, COLORS.navyCyan);
+    doc.rect(0, 0, pageW, 110).fill(headerGrad);
 
     // Logo
     const logoPath = path.join(IMAGES_DIR, "logo.png");
@@ -174,7 +177,7 @@ export function generatePdf(data: DevisData): Promise<Buffer> {
     doc
       .font("Helvetica-Bold")
       .fontSize(11)
-      .fillColor(COLORS.gold)
+      .fillColor(COLORS.white)
       .text("PERFORMANCE CONSULTING GROUPE", pageW / 2 - 10, 18, {
         align: "right",
         width: pageW / 2 - margin,
@@ -202,10 +205,10 @@ export function generatePdf(data: DevisData): Promise<Buffer> {
       lineY += 11;
     }
 
-    // Gold accent line
+    // Accent line
     doc
       .rect(0, 108, pageW, 3)
-      .fillColor(COLORS.gold)
+      .fillColor(COLORS.navyCyan)
       .fill();
 
     y = 124;
@@ -302,7 +305,7 @@ export function generatePdf(data: DevisData): Promise<Buffer> {
         doc.rect(margin, r, 530, rowH).fillColor(COLORS.lightGray).fill();
       }
       if (bold) {
-        doc.rect(margin, r, 530, rowH).fillColor(COLORS.gold).fill();
+        doc.rect(margin, r, 530, rowH).fillColor("#D4F1FB").fill();
       }
       doc.rect(margin, r, 530, rowH).strokeColor(COLORS.border).lineWidth(0.5).stroke();
       doc
@@ -334,7 +337,7 @@ export function generatePdf(data: DevisData): Promise<Buffer> {
     ];
 
     doc.rect(margin, y, 530, conditions.length * 14 + 12).fillColor(COLORS.lightGray).fill();
-    doc.rect(margin, y, 3, conditions.length * 14 + 12).fillColor(COLORS.gold).fill();
+    doc.rect(margin, y, 3, conditions.length * 14 + 12).fillColor(COLORS.navy).fill();
     doc.rect(margin, y, 530, conditions.length * 14 + 12).strokeColor(COLORS.border).lineWidth(0.5).stroke();
 
     let cy = y + 8;
@@ -353,8 +356,10 @@ export function generatePdf(data: DevisData): Promise<Buffer> {
     }
 
     // ── FOOTER ───────────────────────────────────────────────────────────────
-    doc.rect(0, doc.page.height - 36, pageW, 36).fillColor(COLORS.navy).fill();
-    doc.rect(0, doc.page.height - 39, pageW, 3).fillColor(COLORS.gold).fill();
+    const footerGrad = doc.linearGradient(0, doc.page.height - 36, pageW, doc.page.height);
+    footerGrad.stop(0, COLORS.navy).stop(1, COLORS.navyCyan);
+    doc.rect(0, doc.page.height - 36, pageW, 36).fill(footerGrad);
+    doc.rect(0, doc.page.height - 39, pageW, 3).fillColor(COLORS.navyCyan).fill();
     doc
       .font("Helvetica")
       .fontSize(7)

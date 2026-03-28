@@ -26,7 +26,7 @@ export function SignaturePad({
     if (!ctx) return;
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = "#0f2862";
+    ctx.strokeStyle = "#0277BD";
     ctx.lineWidth = 2.2;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -150,7 +150,7 @@ export function SignaturePad({
           className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-semibold transition-all disabled:opacity-40 ${
             confirmed
               ? "bg-green-100 text-green-700 border border-green-300"
-              : "bg-[#0f2862] text-white hover:bg-[#1a3d8a]"
+              : "bg-[#0277BD] text-white hover:bg-[#025E96]"
           }`}
         >
           <Check size={12} /> {confirmed ? "Signature confirmée ✓" : "Valider la signature"}
