@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { applySEO, applyStructuredData } from "@/lib/seo";
@@ -20,6 +20,16 @@ const memoireTypes = [
   { title: "Rapport de Stage", path: "/rapport-de-stage" },
   { title: "Article Scientifique", path: "/article-scientifique" },
   { title: "Dossier VAE", path: "/vae" },
+];
+
+const rotatingWords = [
+  "mémoire",
+  "thèse",
+  "VAE",
+  "rapport de stage",
+  "TFE infirmier",
+  "mémoire DSCG",
+  "article scientifique",
 ];
 
 const features = [
@@ -77,8 +87,15 @@ export function Home() {
   const { toast } = useToast();
   const [quickForm, setQuickForm] = useState({ name: "", email: "", phone: "", pages: "", service: "", message: "" });
   const [quickSent, setQuickSent] = useState(false);
-
   const [isSending, setIsSending] = useState(false);
+
+  const [wordIndex, setWordIndex] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % rotatingWords.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,7 +148,23 @@ export function Home() {
           </div>
 
           <h1 className="text-2xl font-display font-bold text-primary leading-tight">
-            Rédaction de mémoire <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
+            Rédaction de{" "}
+            <span className="inline-block relative">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={wordIndex}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="inline-block text-[#0277BD]"
+                >
+                  {rotatingWords[wordIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <br />
+            <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
           </h1>
 
           <p className="text-xs text-gray-700 leading-snug">
@@ -177,7 +210,22 @@ export function Home() {
                   Service d'excellence académique
                 </div>
                 <h1 className="text-4xl md:text-5xl font-display font-bold text-primary leading-tight">
-                  Rédaction de mémoire<br />
+                  Rédaction de{" "}
+                  <span className="inline-block relative">
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={wordIndex}
+                        initial={{ y: 30, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: -30, opacity: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="inline-block text-[#0277BD]"
+                      >
+                        {rotatingWords[wordIndex]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                  <br />
                   <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
                 </h1>
                 <p className="text-xl text-[#1a6fb5] font-semibold italic">
