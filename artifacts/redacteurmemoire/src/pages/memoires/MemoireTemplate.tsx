@@ -120,7 +120,7 @@ export function MemoireTemplate({ title, metaDescription, h1, type, introduction
               <div className="w-20 h-20 mx-auto rounded-full bg-secondary/20 flex items-center justify-center text-secondary mb-6">
                 <Clock size={32} />
               </div>
-              <h3 className="text-xl font-bold mb-4">Respect des Délais</h3>
+              <h3 className="text-xl font-bold mb-4">Respect Délais & Consignes</h3>
               <p className="text-white/70">Nous nous engageons à livrer votre document dans les temps impartis, même pour des demandes urgentes.</p>
             </div>
             <div className="text-center">

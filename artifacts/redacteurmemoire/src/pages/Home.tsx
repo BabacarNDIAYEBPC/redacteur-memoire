@@ -35,7 +35,7 @@ const features = [
   },
   {
     icon: <Clock className="w-8 h-8 text-secondary" />,
-    title: "Respect des Délais",
+    title: "Respect Délais & Consignes",
     description: "Nous livrons votre travail à temps, même pour des demandes urgentes. Votre sérénité est notre priorité."
   },
   {
