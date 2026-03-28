@@ -167,7 +167,7 @@ export function About() {
               { icon: <Award className="w-8 h-8 text-secondary" />, title: "Expertise Confirmée", desc: "Diplômé d'une Grande École, je maîtrise les normes universitaires françaises." },
               { icon: <Target className="w-8 h-8 text-secondary" />, title: "Méthodologie Rigoureuse", desc: "Respect des consignes et normes bibliographiques (APA, Vancouver, Chicago)." },
               { icon: <Users className="w-8 h-8 text-secondary" />, title: "Accompagnement Humain", desc: "Je vous accompagne jusqu'à la soutenance, pas seulement la rédaction." },
-              { icon: <CheckCircle className="w-8 h-8 text-secondary" />, title: "Zéro Plagiat Garanti", desc: "Chaque document est original et vérifié avec des outils anti-plagiat professionnels." },
+              { icon: <CheckCircle className="w-8 h-8 text-secondary" />, title: "0% de Plagiat", desc: "Chaque document est original et vérifié avec des outils anti-plagiat professionnels." },
             ].map((val, i) => (
               <motion.div
                 key={i}

@@ -180,7 +180,7 @@ export function GeoTemplate({ slug, country, countryCode, flag, metaTitle, metaD
               <div className="w-20 h-20 mx-auto rounded-full bg-secondary/20 flex items-center justify-center text-secondary mb-6">
                 <GraduationCap size={32} />
               </div>
-              <h3 className="text-xl font-bold mb-4">Zéro Plagiat Garanti</h3>
+              <h3 className="text-xl font-bold mb-4">0% de Plagiat</h3>
               <p className="text-white/70">Chaque document est original et vérifié par des logiciels anti-plagiat professionnels{currency ? `. Tarif : 30€/page (${currency})` : ". Tarif : 30€/page"}.</p>
             </div>
           </div>

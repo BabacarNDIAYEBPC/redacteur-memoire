@@ -39,7 +39,7 @@ export function Footer() {
             <div className="flex gap-4">
               <div className="flex items-center gap-2 text-white/80 text-xs font-medium">
                 <ShieldCheck size={16} className="text-secondary" />
-                100% Confidentiel
+                Service 100% Garanti
               </div>
             </div>
             <div className="flex gap-3 mt-2">

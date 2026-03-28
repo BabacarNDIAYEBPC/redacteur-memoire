@@ -25,12 +25,12 @@ const memoireTypes = [
 const features = [
   {
     icon: <Shield className="w-8 h-8 text-secondary" />,
-    title: "100% Confidentiel",
+    title: "Service 100% Garanti",
     description: "Vos données et votre identité sont strictement protégées. Cession totale des droits d'auteur."
   },
   {
     icon: <CheckCircle className="w-8 h-8 text-secondary" />,
-    title: "Zéro Plagiat Garanti",
+    title: "0% de Plagiat",
     description: "Chaque document est original, rédigé sur mesure et vérifié avec des logiciels anti-plagiat professionnels."
   },
   {
