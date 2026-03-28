@@ -22,7 +22,7 @@ export function TopBar() {
         </div>
         <a
           href="/contact"
-          className="bg-secondary text-primary text-xs font-bold px-4 py-1.5 rounded-full hover:bg-white transition-colors"
+          className="bg-[#1a6fb5] text-white text-xs font-bold px-4 py-1.5 rounded-full hover:bg-[#155d99] transition-colors"
         >
           Demander un devis gratuit
         </a>

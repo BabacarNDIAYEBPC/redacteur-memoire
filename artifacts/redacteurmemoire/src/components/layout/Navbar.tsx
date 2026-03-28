@@ -220,7 +220,7 @@ export function Navbar() {
               onClick={(e) => { e.preventDefault(); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }}
               className={cn(
                 "px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer",
-                "bg-primary text-white hover:bg-primary/90"
+                "bg-[#1a6fb5] text-white hover:bg-[#155d99]"
               )}
             >
               Devis Gratuit
@@ -322,7 +322,7 @@ export function Navbar() {
               <a
                 href="#devis"
                 onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }}
-                className="mt-4 text-center px-5 py-3 rounded-xl bg-primary text-white font-medium shadow-md cursor-pointer"
+                className="mt-4 text-center px-5 py-3 rounded-xl bg-[#1a6fb5] text-white font-medium shadow-md cursor-pointer"
               >
                 Demander un devis
               </a>
