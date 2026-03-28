@@ -653,6 +653,29 @@ export function Home() {
         </div>
       </section>
 
+      {/* Trust Image Section */}
+      <section className="py-16 bg-background">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="rounded-3xl overflow-hidden shadow-2xl relative"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}images/handshake.png`}
+              alt="Collaboration et confiance - Rédacteur Mémoire"
+              className="w-full h-[350px] md:h-[420px] object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12 text-white">
+              <h3 className="text-2xl md:text-3xl font-display font-bold mb-2" style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>Une relation de confiance</h3>
+              <p className="text-white text-sm md:text-base max-w-xl" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>Nous travaillons en totale transparence avec chaque étudiant pour garantir votre réussite.</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary z-0" />
