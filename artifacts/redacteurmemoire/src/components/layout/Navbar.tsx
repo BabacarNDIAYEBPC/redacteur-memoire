@@ -64,8 +64,8 @@ export function Navbar() {
   return (
     <header className="fixed top-0 w-full z-50">
       {/* Top Contact Bar */}
-      {!isScrolled && !mobileMenuOpen && (
-        <div className="bg-primary/95 text-white py-2.5 px-4 hidden md:block border-b border-white/10">
+      {!mobileMenuOpen && (
+        <div className={cn("text-white py-2.5 px-4 hidden md:block border-b border-white/10 transition-all duration-300", isScrolled ? "bg-primary py-1.5" : "bg-primary/95")}>
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-8">
               <a href="tel:+33661956495" className="flex items-center gap-2 hover:text-secondary transition-colors">
@@ -228,6 +228,7 @@ export function Navbar() {
             href="tel:+33661956495"
             className="md:hidden flex items-center gap-1.5 text-primary font-semibold text-sm bg-white/90 px-3 py-2 rounded-lg shadow-sm"
           >
+            <span className="text-base">🇫🇷</span>
             <Phone size={15} className="text-secondary flex-shrink-0" />
             <span className="whitespace-nowrap">+33 6 61 95 64 95</span>
           </a>
