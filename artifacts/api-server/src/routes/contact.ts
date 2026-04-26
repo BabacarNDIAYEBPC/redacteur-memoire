@@ -2,21 +2,11 @@ import { Router, type IRouter } from "express";
 import { SendContactMessageBody } from "@workspace/api-zod";
 import nodemailer from "nodemailer";
 import { generatePdf, buildDevisNumber, formatDate, addDays, type DevisData } from "../utils/generatePdf.js";
-import { sendWhatsAppMessage } from "../services/whatsapp.js";
 
 const router: IRouter = Router();
 
 const RECIPIENT_EMAIL = "redaction@redacteurmemoire.com";
 const SITE_NAME = "Rédacteur Mémoire";
-const SITE_URL = "https://redacteurmemoire.com";
-
-const WA_TEMPLATE = encodeURIComponent(`Bonjour,
-
-Merci d'avoir choisi notre accompagnement pour vos projets de mémoire, thèse, VAE ou TFE infirmier. Notre équipe est là pour vous guider.
-
-Pour une aide personnalisée, pourriez-vous préciser votre sujet, le nombre de pages et le délai souhaité ? Forts d'une expérience avec plus de 500 étudiants, nous sommes déterminés à assurer votre réussite.
-
-Hâte de participer à votre succès académique.`);
 
 function createTransporter() {
   if (process.env.SMTP_HOST) {
@@ -37,10 +27,6 @@ function createTransporter() {
   });
 }
 
-function cleanPhone(phone: string): string {
-  return phone.replace(/[\s\-().+]/g, "");
-}
-
 function emailBase(content: string): string {
   return `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #f8f9fa;">
@@ -58,7 +44,10 @@ function emailBase(content: string): string {
     </div>`;
 }
 
-function email1_notification(data: { name: string; email: string; phone?: string; service?: string; message: string; waLink: string | null }): string {
+function email1_notification(data: { name: string; email: string; phone?: string; countryCode?: string; service?: string; message: string }): string {
+  const phoneDisplay = data.phone
+    ? (data.countryCode ? `<strong style="color: #0277BD; background: #fef3c7; padding: 2px 8px; border-radius: 6px; font-size: 14px;">${data.countryCode}</strong> ${data.phone.replace(data.countryCode || "", "").trim()}` : data.phone)
+    : "";
   return emailBase(`
     <div style="background: #fffbeb; border-left: 4px solid #0277BD; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
       <p style="margin: 0; font-size: 15px; font-weight: 600; color: #0277BD;">📬 Nouvelle demande reçue</p>
@@ -67,152 +56,41 @@ function email1_notification(data: { name: string; email: string; phone?: string
     <table style="border-collapse: collapse; width: 100%; margin-bottom: 24px;">
       <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; width: 140px; color: #0277BD; font-size: 13px;">Nom</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.name}</td></tr>
       <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0277BD; font-size: 13px;">Email</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;"><a href="mailto:${data.email}" style="color: #0277BD;">${data.email}</a></td></tr>
-      ${data.phone ? `<tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0277BD; font-size: 13px;">Téléphone</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;"><a href="tel:${data.phone}" style="color: #0277BD;">${data.phone}</a></td></tr>` : ""}
+      ${data.phone ? `<tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0277BD; font-size: 13px;">Téléphone${data.countryCode ? ' (avec indicatif)' : ''}</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;"><a href="tel:${data.phone}" style="color: #0277BD; text-decoration: none;">${phoneDisplay}</a></td></tr>` : ""}
       ${data.service ? `<tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0277BD; font-size: 13px;">Prestation</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.service}</td></tr>` : ""}
       <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; vertical-align: top; color: #0277BD; font-size: 13px;">Message</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.message.replace(/\n/g, "<br>")}</td></tr>
     </table>
-    ${data.waLink ? `
-    <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 20px 24px; text-align: center;">
-      <p style="margin: 0 0 14px; color: #15803d; font-size: 14px; font-weight: 600;">📱 Répondre immédiatement par WhatsApp</p>
-      <a href="${data.waLink}" target="_blank" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 15px;">💬 Ouvrir WhatsApp → ${data.phone}</a>
-      <p style="margin: 10px 0 0; color: #6b7280; font-size: 11px;">Message de bienvenue pré-rempli, prêt à envoyer en 1 clic</p>
-    </div>` : ""}
   `);
 }
 
-function email2_welcome(name: string, service: string, devisNum: string, wantsCallback: boolean): string {
+function email2_confirmation(name: string, service: string, wantsCallback: boolean): string {
   const firstName = name.split(" ")[0];
-  const callbackBlock = wantsCallback
-    ? `<div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 24px 28px; margin-bottom: 24px; text-align: center;">
-        <p style="font-size: 32px; margin: 0 0 8px;">📞</p>
-        <p style="margin: 0 0 8px; font-weight: 700; color: #166534; font-size: 16px;">Nous vous contacterons dans les 24h</p>
-        <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6;">
-          Notre équipe vous contactera personnellement pour répondre à toutes vos questions, 
-          affiner votre projet et convenir ensemble des modalités de démarrage.
-        </p>
-      </div>`
-    : `<div style="background: #eff6ff; border-radius: 14px; padding: 20px 24px; margin-bottom: 24px; text-align: center;">
-        <p style="margin: 0 0 10px; color: #374151; font-size: 14px; line-height: 1.6;">
-          Une question sur votre devis ? Nous sommes disponibles immédiatement sur WhatsApp ou par email.
-        </p>
-        <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px;">💬 Nous rejoindre sur WhatsApp</a>
-      </div>`;
+  const callbackLine = wantsCallback
+    ? `Notre équipe vous <strong>contactera personnellement par téléphone dans les 24h</strong> pour discuter de votre projet et répondre à toutes vos questions.`
+    : `Notre équipe va <strong>étudier votre demande et vous contactera dans les meilleurs délais</strong> pour discuter de votre projet et vous proposer un accompagnement personnalisé.`;
   return emailBase(`
-    <h2 style="color: #0277BD; font-size: 22px; margin: 0 0 8px;">Bonjour ${firstName}, votre devis est prêt ✅</h2>
-    <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px; font-style: italic;">Devis n° ${devisNum} — ${service || "Projet académique"}</p>
+    <h2 style="color: #0277BD; font-size: 22px; margin: 0 0 8px;">Bonjour ${firstName},</h2>
+    <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px; font-style: italic;">Demande bien reçue ✅</p>
 
     <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
-      Merci pour votre confiance. <strong>Votre devis personnalisé est joint à cet email</strong> (PDF). 
-      Vous y trouverez le détail complet de notre accompagnement pour votre <strong>${service || "projet académique"}</strong>.
+      Merci pour votre confiance ! Nous avons bien reçu votre demande concernant votre <strong>${service || "projet académique"}</strong>.
     </p>
 
-    ${callbackBlock}
-
-    <div style="background: #eff6ff; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px;">
-      <p style="margin: 0 0 10px; font-weight: 700; color: #0277BD; font-size: 14px;">Ce que contient votre devis :</p>
-      <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2.2;">
-        <li>Le tarif détaillé pour <strong>${service || "votre projet"}</strong></li>
-        <li>Les modalités de paiement (acompte 30%)</li>
-        <li>Les délais de livraison garantis</li>
-        <li>Les conditions de confidentialité et droits d'auteur</li>
-      </ul>
+    <div style="background: #eff6ff; border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;">
+      <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.7;">
+        ${callbackLine}
+      </p>
     </div>
 
-    <div style="background: #fafafa; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px;">
-      <p style="margin: 0 0 6px; font-weight: 600; color: #0277BD; font-size: 14px;">Vous préférez ne pas attendre ?</p>
-      <p style="margin: 0; color: #374151; font-size: 13px;">Contactez-nous directement sur WhatsApp pour démarrer immédiatement.</p>
-    </div>
-
-    <div style="background: #f0fdf4; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
-      <span style="font-size: 22px;">💬</span>
-      <div>
-        <p style="margin: 0 0 6px; font-weight: 600; color: #166534; font-size: 14px;">Vous préférez WhatsApp ?</p>
-        <p style="margin: 0; color: #374151; font-size: 13px;">Envoyez-nous ces éléments directement sur <a href="https://wa.me/33661956495" style="color: #16a34a; font-weight: 600;">+33 6 61 95 64 95</a> — nous vous répondons rapidement !</p>
-      </div>
+    <div style="background: #f0fdf4; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px;">
+      <p style="margin: 0 0 8px; font-weight: 600; color: #166534; font-size: 14px;">💬 Vous préférez WhatsApp ?</p>
+      <p style="margin: 0; color: #374151; font-size: 13px;">N'hésitez pas à nous écrire directement sur <a href="https://wa.me/33661956495" style="color: #16a34a; font-weight: 600;">+33 6 61 95 64 95</a> pour un échange plus rapide.</p>
     </div>
 
     <div style="text-align: center; padding-top: 8px;">
       <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-bottom: 12px;">Nous contacter sur WhatsApp</a>
-      <p style="color: #9ca3af; font-size: 12px; margin: 0;">ou répondez directement à cet email — nous vous répondrons personnellement.</p>
+      <p style="color: #9ca3af; font-size: 12px; margin: 0;">À très vite,<br>L'équipe Rédacteur Mémoire</p>
     </div>
-  `);
-}
-
-function email3_proposal(name: string, service: string): string {
-  const firstName = name.split(" ")[0];
-  return emailBase(`
-    <h2 style="color: #0277BD; font-size: 20px; margin: 0 0 6px;">Votre proposition tarifaire, ${firstName} 📄</h2>
-    <p style="color: #6b7280; font-size: 13px; margin: 0 0 28px;">Transparence totale sur nos tarifs et conditions</p>
-
-    <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 24px;">
-      Nous avons analysé votre demande pour <strong>${service || "votre projet"}</strong>. Voici notre grille tarifaire claire et sans surprise.
-    </p>
-
-    <div style="border: 2px solid #0277BD; border-radius: 14px; overflow: hidden; margin-bottom: 28px;">
-      <div style="background: linear-gradient(135deg, #0277BD 0%, #29D5F8 100%); padding: 16px 24px;">
-        <p style="color: rgba(255,255,255,0.85); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px;">Tarification</p>
-        <p style="color: #fff; font-size: 20px; font-weight: 700; margin: 0;">30 € <span style="font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.7)">/ page rédigée</span></p>
-      </div>
-      <div style="padding: 20px 24px; background: #fff;">
-        <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2;">
-          <li>Rédaction 100% originale, sans plagiat garanti (&lt; 5%)</li>
-          <li>Rapport anti-plagiat Unicheck inclus</li>
-          <li>Livraisons partielles pour validation étape par étape</li>
-          <li>Corrections illimitées jusqu'à votre satisfaction</li>
-          <li>Confidentialité absolue — cession totale des droits d'auteur</li>
-          <li>Accompagnement jusqu'à la soutenance</li>
-        </ul>
-      </div>
-    </div>
-
-    <div style="background: #fafafa; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; border: 1px solid #e8ecf0;">
-      <p style="margin: 0 0 10px; font-weight: 700; color: #0277BD; font-size: 14px;">💳 Modalités de paiement</p>
-      <ul style="margin: 0; padding-left: 18px; color: #374151; font-size: 13px; line-height: 2;">
-        <li><strong>Acompte de 30%</strong> au démarrage pour sécuriser votre place</li>
-        <li>Solde à la livraison finale</li>
-        <li>Virement bancaire / PayPal / Carte bancaire acceptés</li>
-        <li>Les coordonnées bancaires sont transmises par WhatsApp sécurisé</li>
-      </ul>
-    </div>
-
-    <div style="text-align: center;">
-      <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-bottom: 10px;">💬 Valider mon projet sur WhatsApp</a>
-      <br>
-      <a href="mailto:redaction@redacteurmemoire.com" style="color: #0277BD; font-size: 13px;">ou répondre à cet email</a>
-    </div>
-  `);
-}
-
-function email4_followup(name: string, service: string): string {
-  const firstName = name.split(" ")[0];
-  return emailBase(`
-    <h2 style="color: #0277BD; font-size: 20px; margin: 0 0 6px;">Avez-vous eu le temps d'y réfléchir, ${firstName} ? 🎓</h2>
-    <p style="color: #6b7280; font-size: 13px; margin: 0 0 28px;">Votre réussite académique est notre priorité</p>
-
-    <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
-      Nous voulions simplement prendre des nouvelles concernant votre projet <strong>${service || "académique"}</strong>. 
-      Notre équipe est disponible et prête à démarrer — les places sont limitées et nous voulons nous assurer que vous puissiez bénéficier du meilleur accompagnement dans les délais.
-    </p>
-
-    <div style="background: #fffbeb; border: 1px solid #f59e0b; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px;">
-      <p style="margin: 0 0 12px; font-weight: 700; color: #b45309; font-size: 14px;">⏰ Pourquoi démarrer maintenant ?</p>
-      <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 2.1;">
-        <li>Les délais académiques n'attendent pas</li>
-        <li>Plus vous démarrez tôt, plus le travail sera soigné</li>
-        <li>Nos rédacteurs experts ont un agenda chargé</li>
-        <li>Nous garantissons votre livraison à temps</li>
-      </ul>
-    </div>
-
-    <div style="background: #f0fdf4; border-radius: 10px; padding: 18px 22px; margin-bottom: 24px; text-align: center;">
-      <p style="margin: 0 0 8px; color: #166534; font-weight: 600; font-size: 14px;">Vous avez des questions ou souhaitez négocier ?</p>
-      <p style="margin: 0 0 14px; color: #374151; font-size: 13px;">N'hésitez pas — nous sommes flexibles et à l'écoute de votre situation.</p>
-      <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px;">💬 Discutons sur WhatsApp</a>
-    </div>
-
-    <p style="color: #9ca3af; font-size: 12px; text-align: center; margin: 0;">
-      Si votre projet est annulé ou si vous ne souhaitez plus être contacté, répondez à cet email. Nous respectons votre choix.
-    </p>
   `);
 }
 
@@ -222,7 +100,7 @@ async function sendEmail(transporter: nodemailer.Transporter, options: {
   html: string;
   replyTo?: string;
   from?: string;
-  attachments?: nodemailer.Attachment[];
+  attachments?: Array<{ filename: string; content: Buffer; contentType?: string }>;
 }) {
   try {
     await transporter.sendMail({
@@ -245,113 +123,35 @@ router.post("/contact", async (req, res) => {
     return;
   }
 
-  const { name, email, phone, subject, message, service } = parsed.data;
+  const { name, email, phone, message, service } = parsed.data;
   const wantsCallback = message.startsWith("[📞 DEMANDE DE RAPPEL");
   const cleanMessage = wantsCallback ? message.replace(/^\[📞 DEMANDE DE RAPPEL TÉLÉPHONIQUE\]\n\n/, "") : message;
-  const phoneClean = phone ? cleanPhone(phone) : "";
-  const waLink = phoneClean ? `https://wa.me/${phoneClean}?text=${WA_TEMPLATE}` : null;
 
-  const devisNum = buildDevisNumber();
+  // Extract country code from phone (must start with +XX or +XXX)
+  let countryCode: string | undefined;
+  if (phone) {
+    const match = phone.match(/^(\+\d{1,4})/);
+    if (match) countryCode = match[1];
+  }
 
-  res.json({ success: true, message: "Votre demande a bien été envoyée. Vous recevrez une confirmation par email dans quelques instants." });
+  res.json({ success: true, message: "Votre demande a bien été envoyée. Notre équipe vous contactera dans les meilleurs délais." });
 
   const transporter = createTransporter();
-  const today = new Date();
-  const devisData: DevisData = {
-    type: "devis",
-    number: devisNum,
-    date: formatDate(today),
-    validUntil: formatDate(addDays(today, 30)),
-    client: { name, email, phone },
-    service: service || "Rédaction de mémoire / Travaux académiques",
-    description: cleanMessage.slice(0, 200) + (cleanMessage.length > 200 ? "…" : ""),
-    pages: 50,
-    unitPrice: 30,
-  };
-
-  let pdfBuffer: Buffer | null = null;
-  try {
-    pdfBuffer = await generatePdf(devisData);
-  } catch (pdfErr) {
-    console.error("PDF generation error:", pdfErr);
-  }
-
-  const attachments: nodemailer.Attachment[] = [];
-  if (pdfBuffer) {
-    attachments.push({
-      filename: `Devis-${devisNum}-${name.replace(/\s+/g, "_")}.pdf`,
-      content: pdfBuffer,
-      contentType: "application/pdf",
-    });
-  }
 
   const callbackNote = wantsCallback ? " [📞 RAPPEL DEMANDÉ]" : "";
   sendEmail(transporter, {
     to: RECIPIENT_EMAIL,
     replyTo: email,
     from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
-    subject: `📬 [Devis ${devisNum}]${callbackNote} ${service || "Demande"} — ${name}`,
-    html: email1_notification({ name, email, phone, service, message: cleanMessage, waLink }),
-    attachments,
+    subject: `📬 [Nouvelle demande]${callbackNote} ${service || "Contact"} — ${name}`,
+    html: email1_notification({ name, email, phone, countryCode, service, message: cleanMessage }),
   }).catch((err) => console.error("[SMTP] Notification email error:", err));
 
-  setTimeout(() => {
-    sendEmail(transporter, {
-      to: email,
-      subject: `📋 Votre devis n° ${devisNum} — ${SITE_NAME}`,
-      html: email2_welcome(name, service ?? "", devisNum, wantsCallback),
-      attachments,
-    }).catch((err) => console.error("[SMTP] Welcome email error:", err));
-    if (phone) {
-      const firstName = name.split(" ")[0];
-      const callbackMsg = wantsCallback
-        ? `📞 Nous vous contacterons dans les 24h pour en discuter.`
-        : `💬 Des questions ? Répondez ici ou sur WhatsApp — nous répondons rapidement !`;
-      sendWhatsAppMessage(
-        phone,
-        `👋 Bonjour ${firstName} !\n\n` +
-        `Votre devis n° *${devisNum}* pour *${service || "votre projet académique"}* vient de vous être envoyé par email.\n\n` +
-        `${callbackMsg}\n\n` +
-        `🌐 ${SITE_URL}`
-      );
-    }
-  }, 10 * 60 * 1000);
-
-  setTimeout(() => {
-    sendEmail(transporter, {
-      to: email,
-      subject: `📄 Votre proposition tarifaire personnalisée | ${SITE_NAME}`,
-      html: email3_proposal(name, service ?? ""),
-    }).catch((err) => console.error("[SMTP] Proposal email error:", err));
-    if (phone) {
-      const firstName = name.split(" ")[0];
-      sendWhatsAppMessage(
-        phone,
-        `🎓 Bonjour ${firstName},\n\n` +
-        `Avez-vous eu le temps de consulter votre devis ?\n\n` +
-        `📋 *Rappel tarifs :*\n• 30€ / page rédigée\n• Acompte 30% au démarrage\n• Anti-plagiat inclus\n\n` +
-        `Pour démarrer votre projet, répondez ici ou visitez :\n${SITE_URL}/contact`
-      );
-    }
-  }, 24 * 60 * 60 * 1000);
-
-  setTimeout(() => {
-    sendEmail(transporter, {
-      to: email,
-      subject: `🎓 Un accompagnement sur mesure vous attend | ${SITE_NAME}`,
-      html: email4_followup(name, service ?? ""),
-    }).catch((err) => console.error("[SMTP] Follow-up email error:", err));
-    if (phone) {
-      const firstName = name.split(" ")[0];
-      sendWhatsAppMessage(
-        phone,
-        `⏰ Bonjour ${firstName},\n\n` +
-        `Votre place est encore disponible ! Les délais académiques approchent et nos rédacteurs experts sont prêts pour votre *${service || "projet"}*.\n\n` +
-        `➡️ Un simple message ici suffit pour démarrer.\n\n` +
-        `Si vous ne souhaitez plus être contacté, répondez *STOP*.`
-      );
-    }
-  }, 48 * 60 * 60 * 1000);
+  sendEmail(transporter, {
+    to: email,
+    subject: `✅ Demande bien reçue — ${SITE_NAME}`,
+    html: email2_confirmation(name, service ?? "", wantsCallback),
+  }).catch((err) => console.error("[SMTP] Confirmation email error:", err));
 });
 
 // ─── Route: Générer un devis ou facture PDF à la demande ──────────────────────

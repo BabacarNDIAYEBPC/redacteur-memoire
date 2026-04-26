@@ -21,12 +21,19 @@ export const HealthCheckResponse = zod.object({
  */
 export const sendContactMessageBodyNameMin = 2;
 
+export const sendContactMessageBodyPhoneMin = 6;
+
 export const sendContactMessageBodyMessageMin = 10;
 
 export const SendContactMessageBody = zod.object({
   name: zod.string().min(sendContactMessageBodyNameMin),
   email: zod.string().email(),
-  phone: zod.string().optional(),
+  phone: zod
+    .string()
+    .min(sendContactMessageBodyPhoneMin)
+    .describe(
+      'Numéro de téléphone avec indicatif international (ex. \"+33 06 12 34 56 78\")',
+    ),
   subject: zod.string().optional(),
   message: zod.string().min(sendContactMessageBodyMessageMin),
   service: zod.string().optional(),

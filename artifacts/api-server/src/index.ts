@@ -1,6 +1,5 @@
 import app from "./app";
 import { initWhatsApp } from "./services/whatsapp.js";
-import { initImapWatcher } from "./services/imap-watcher.js";
 
 process.on("uncaughtException", (err) => {
   console.error("[FATAL] Uncaught exception (kept alive):", err.message);
@@ -26,5 +25,4 @@ if (Number.isNaN(port) || port <= 0) {
 app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
   initWhatsApp().catch((err) => console.error("[WA] Init error:", err));
-  initImapWatcher().catch((err) => console.error("[IMAP] Init error:", err));
 });

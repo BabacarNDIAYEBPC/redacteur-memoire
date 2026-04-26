@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { applySEO, applyStructuredData } from "@/lib/seo";
 import { useToast } from "@/hooks/use-toast";
+import { COUNTRIES } from "@/lib/countries";
 
 const memoireTypes = [
   { title: "Mémoire DSCG", path: "/memoire-dscg" },
@@ -89,6 +90,23 @@ export function Home() {
   const [quickSent, setQuickSent] = useState(false);
   const [isSending, setIsSending] = useState(false);
 
+  // Country code selector state
+  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES[0]);
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
+  const countryDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (countryDropdownRef.current && !countryDropdownRef.current.contains(e.target as Node)) {
+        setShowCountryDropdown(false);
+        setCountrySearch("");
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const [wordIndex, setWordIndex] = useState(0);
   useEffect(() => {
     const interval = setInterval(() => {
@@ -99,16 +117,21 @@ export function Home() {
 
   const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!quickForm.phone.trim()) {
+      toast({ title: "Téléphone requis", description: "Veuillez renseigner votre numéro de téléphone (l'indicatif est déjà sélectionné).", variant: "destructive" });
+      return;
+    }
     setIsSending(true);
     try {
       const pagesInfo = quickForm.pages ? `\n\nNombre de pages souhaité : ${quickForm.pages}` : "";
+      const fullPhone = `${selectedCountry.dial} ${quickForm.phone.trim()}`;
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: quickForm.name,
           email: quickForm.email,
-          phone: quickForm.phone || undefined,
+          phone: fullPhone,
           service: quickForm.service || undefined,
           message: quickForm.message + pagesInfo,
         }),
@@ -554,15 +577,65 @@ export function Home() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">Téléphone *</label>
-                        <input
-                          type="tel"
-                          required
-                          value={quickForm.phone}
-                          onChange={e => setQuickForm(f => ({ ...f, phone: e.target.value }))}
-                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
-                          placeholder="06 12 34 56 78"
-                        />
+                        <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">
+                          Téléphone <span className="text-red-500">*</span>{" "}
+                          <span className="text-[10px] text-gray-500 normal-case font-normal">(indicatif obligatoire)</span>
+                        </label>
+                        <div ref={countryDropdownRef} className="relative">
+                          <div className="flex rounded-xl border border-gray-200 bg-white focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all overflow-hidden">
+                            <button
+                              type="button"
+                              onClick={() => setShowCountryDropdown(!showCountryDropdown)}
+                              className="flex items-center gap-1.5 px-2.5 py-2.5 bg-gray-100 border-r border-gray-200 hover:bg-gray-200 transition-colors flex-shrink-0 text-sm font-medium"
+                              aria-label="Sélectionner l'indicatif téléphonique"
+                            >
+                              <span className="text-base">{selectedCountry.flag}</span>
+                              <span className="text-gray-600">{selectedCountry.dial}</span>
+                              <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                              </svg>
+                            </button>
+                            <input
+                              type="tel"
+                              required
+                              value={quickForm.phone}
+                              onChange={e => setQuickForm(f => ({ ...f, phone: e.target.value }))}
+                              className="flex-1 px-3 py-2.5 bg-transparent text-sm focus:outline-none min-w-0"
+                              placeholder="06 12 34 56 78"
+                            />
+                          </div>
+                          {showCountryDropdown && (
+                            <div className="absolute top-full left-0 z-50 mt-1 w-72 sm:w-80 bg-white border border-gray-200 rounded-xl shadow-xl">
+                              <div className="p-2 border-b border-gray-100">
+                                <input
+                                  type="text"
+                                  value={countrySearch}
+                                  onChange={e => setCountrySearch(e.target.value)}
+                                  placeholder="Rechercher un pays..."
+                                  className="w-full px-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-secondary"
+                                  autoFocus
+                                />
+                              </div>
+                              <div className="max-h-56 overflow-y-auto">
+                                {COUNTRIES.filter(c =>
+                                  c.name.toLowerCase().includes(countrySearch.toLowerCase()) ||
+                                  c.dial.includes(countrySearch)
+                                ).map(c => (
+                                  <button
+                                    key={c.code}
+                                    type="button"
+                                    onClick={() => { setSelectedCountry(c); setShowCountryDropdown(false); setCountrySearch(""); }}
+                                    className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 text-left text-sm"
+                                  >
+                                    <span className="text-lg">{c.flag}</span>
+                                    <span className="flex-1 font-medium text-gray-700">{c.name}</span>
+                                    <span className="text-gray-400 text-xs font-mono">{c.dial}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </div>
                       <div>
                         <label className="text-xs font-semibold text-foreground uppercase tracking-wide block mb-1">Nombre de pages *</label>

@@ -76,6 +76,8 @@ components:
           format: email
         phone:
           type: string
+          minLength: 6
+          description: Numéro de téléphone avec indicatif international (ex. "+33 06 12 34 56 78")
         subject:
           type: string
         message:
@@ -86,6 +88,7 @@ components:
       required:
         - name
         - email
+        - phone
         - message
     ContactResponse:
       type: object

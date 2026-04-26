@@ -10,7 +10,11 @@ export interface ContactMessage {
   /** @minLength 2 */
   name: string;
   email: string;
-  phone?: string;
+  /**
+   * Numéro de téléphone avec indicatif international (ex. "+33 06 12 34 56 78")
+   * @minLength 6
+   */
+  phone: string;
   subject?: string;
   /** @minLength 10 */
   message: string;
