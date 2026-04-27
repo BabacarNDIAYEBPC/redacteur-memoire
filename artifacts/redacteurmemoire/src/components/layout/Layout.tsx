@@ -3,7 +3,6 @@ import { useLocation } from "wouter";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "../ui/WhatsAppButton";
-import { Chatbot } from "../ui/Chatbot";
 
 export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
@@ -20,7 +19,6 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
-      <Chatbot />
       <WhatsAppButton />
     </div>
   );
