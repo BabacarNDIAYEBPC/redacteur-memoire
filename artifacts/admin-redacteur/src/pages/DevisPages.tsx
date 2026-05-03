@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   useListDevis,
@@ -87,11 +87,40 @@ export function DevisNewPage() {
   const [validityDays, setValidityDays] = useState(30);
   const [notes, setNotes] = useState("");
   const [lines, setLines] = useState<DocLine[]>([{ description: "Rédaction mémoire de Master 2", quantity: 50, unitPrice: 30 }]);
+  const [fromMessageId, setFromMessageId] = useState<number | null>(null);
+
+  // Prefill from a contact message: /devis/nouveau?from=<id>
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromId = params.get("from");
+    if (!fromId || !/^\d+$/.test(fromId)) return;
+    const id = Number(fromId);
+    fetch(`/api/admin/messages/${id}`, { credentials: "include" })
+      .then((r) => r.ok ? r.json() : null)
+      .then((m) => {
+        if (!m) return;
+        setFromMessageId(id);
+        setClientName(m.name || "");
+        setClientEmail(m.email || "");
+        setClientPhone(m.phone || "");
+        if (m.service) setSubject(m.service);
+        if (m.message) setNotes(`Demande initiale du client :\n\n${m.message}`);
+      })
+      .catch(() => {});
+  }, []);
 
   const create = useCreateDevis({
     mutation: {
       onSuccess: async (devis) => {
         await qc.invalidateQueries({ queryKey: getListDevisQueryKey() });
+        if (fromMessageId) {
+          fetch(`/api/admin/messages/${fromMessageId}`, {
+            method: "PATCH",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "converted", devisId: devis.id }),
+          }).catch(() => {});
+        }
         navigate(`/devis/${devis.id}`);
       },
     },

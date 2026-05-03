@@ -11,6 +11,7 @@ import { DashboardPage } from "@/pages/Dashboard";
 import { DevisListPage, DevisNewPage, DevisDetailPage } from "@/pages/DevisPages";
 import { FacturesListPage, FactureNewPage, FactureDetailPage } from "@/pages/FacturePages";
 import { ContractsListPage, ContractNewPage, ContractDetailPage } from "@/pages/ContractPages";
+import { MessagesListPage, MessageDetailPage } from "@/pages/MessagesPage";
 import { Loader2 } from "lucide-react";
 
 const queryClient = new QueryClient({
@@ -50,6 +51,8 @@ function Routes() {
     <Switch>
       <Route path="/login"><LoginPage /></Route>
       <Route path="/"><DashboardPage /></Route>
+      <Route path="/messages"><MessagesListPage /></Route>
+      <Route path="/messages/:id">{(params) => <MessageDetailPage id={Number(params.id)} />}</Route>
       <Route path="/devis"><DevisListPage /></Route>
       <Route path="/devis/nouveau"><DevisNewPage /></Route>
       <Route path="/devis/:id">{(params) => <DevisDetailPage id={Number(params.id)} />}</Route>

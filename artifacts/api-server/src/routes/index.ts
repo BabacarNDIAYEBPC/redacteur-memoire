@@ -7,6 +7,7 @@ import adminClientsRouter from "./adminClients";
 import adminDevisRouter from "./adminDevis";
 import adminFacturesRouter from "./adminFactures";
 import adminContractsRouter from "./adminContracts";
+import adminMessagesRouter from "./adminMessages";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(adminClientsRouter);
 router.use(adminDevisRouter);
 router.use(adminFacturesRouter);
 router.use(adminContractsRouter);
+router.use(adminMessagesRouter);
 
 export default router;

@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { SendContactMessageBody } from "@workspace/api-zod";
 import nodemailer from "nodemailer";
 import { generatePdf, buildDevisNumber, formatDate, addDays, type DevisData } from "../utils/generatePdf.js";
+import { db, contactMessages } from "@workspace/db";
 
 const router: IRouter = Router();
 
@@ -135,6 +136,17 @@ router.post("/contact", async (req, res) => {
   }
 
   res.json({ success: true, message: "Votre demande a bien été envoyée. Notre équipe vous contactera dans les meilleurs délais." });
+
+  // Persist message for admin dashboard (best-effort, never blocks the response)
+  db.insert(contactMessages).values({
+    name,
+    email,
+    phone: phone || null,
+    service: service || null,
+    message: cleanMessage,
+    wantsCallback: wantsCallback ? "true" : "false",
+    status: "new",
+  }).catch((err) => console.error("[DB] contactMessages insert error:", err));
 
   const transporter = createTransporter();
 

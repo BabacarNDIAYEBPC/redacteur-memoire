@@ -68,7 +68,10 @@ export interface DocData {
 }
 
 function moneyFr(n: number): string {
-  return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  // Format with French locale then replace narrow no-break space (U+202F / U+00A0)
+  // with a regular space — Helvetica in PDFKit doesn't render U+202F correctly.
+  return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    .replace(/[\u202F\u00A0]/g, " ") + " €";
 }
 
 function drawHeader(doc: PDFKit.PDFDocument, pageW: number, margin: number) {

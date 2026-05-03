@@ -2,11 +2,12 @@ import { Link, useLocation } from "wouter";
 import { useAdminLogout, getAdminMeQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, FileText, Receipt, FileSignature, LogOut, Sparkles } from "lucide-react";
+import { LayoutDashboard, FileText, Receipt, FileSignature, LogOut, Sparkles, Inbox } from "lucide-react";
 import type { ReactNode } from "react";
 
 const navItems = [
   { href: "/", label: "Tableau de bord", icon: LayoutDashboard },
+  { href: "/messages", label: "Demandes", icon: Inbox },
   { href: "/devis", label: "Devis", icon: FileText },
   { href: "/factures", label: "Factures", icon: Receipt },
   { href: "/contrats", label: "Contrats IA", icon: FileSignature },
