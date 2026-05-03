@@ -104,47 +104,6 @@ function drawFooter(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
       margin, y + 18, { width: pageW - margin * 2, align: "center", lineBreak: false });
 }
 
-function drawSignatureBlock(doc: PDFKit.PDFDocument, pageW: number, margin: number, opts: { type: "devis" | "facture"; date: string }) {
-  if (opts.type === "facture") return;
-  const colW = (pageW - margin * 2 - 24) / 2;
-  let y = doc.y + 24;
-  if (y > doc.page.height - 200) {
-    doc.addPage();
-    drawHeader(doc, pageW, margin);
-    y = 120;
-  }
-  doc.font("Helvetica-Bold").fontSize(9).fillColor(C.navy)
-    .text("SIGNATURES", margin, y, { lineBreak: false });
-  doc.moveTo(margin, y + 14).lineTo(margin + 60, y + 14).strokeColor(C.accent).lineWidth(0.8).stroke();
-  y += 28;
-
-  // Left — prestataire
-  doc.font("Helvetica-Bold").fontSize(8.5).fillColor(C.ink)
-    .text("Le prestataire", margin, y, { lineBreak: false, width: colW });
-  doc.font("Helvetica").fontSize(8).fillColor(C.muted)
-    .text(COMPANY.brand, margin, y + 12, { lineBreak: false, width: colW })
-    .text(COMPANY.legal, margin, y + 24, { lineBreak: false, width: colW })
-    .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 36, { lineBreak: false, width: colW });
-  doc.moveTo(margin, y + 76).lineTo(margin + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
-  doc.font("Helvetica").fontSize(7).fillColor(C.faint)
-    .text("Signature", margin, y + 80, { lineBreak: false, width: colW });
-
-  // Right — client
-  const rx = margin + colW + 24;
-  doc.font("Helvetica-Bold").fontSize(8.5).fillColor(C.ink)
-    .text("Le client", rx, y, { lineBreak: false, width: colW });
-  doc.font("Helvetica").fontSize(8).fillColor(C.muted)
-    .text("Mention manuscrite obligatoire :", rx, y + 12, { lineBreak: false, width: colW })
-    .font("Helvetica-Oblique").text("« Bon pour accord et acceptation du devis »", rx, y + 24, { lineBreak: false, width: colW });
-  doc.font("Helvetica").fontSize(8).fillColor(C.muted)
-    .text("Date et lieu :", rx, y + 48, { lineBreak: false, width: colW });
-  doc.moveTo(rx, y + 76).lineTo(rx + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
-  doc.font("Helvetica").fontSize(7).fillColor(C.faint)
-    .text("Signature précédée de la mention", rx, y + 80, { lineBreak: false, width: colW });
-
-  doc.y = y + 100;
-}
-
 export function generateDocPdf(data: DocData): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
@@ -307,9 +266,6 @@ export function generateDocPdf(data: DocData): Promise<Buffer> {
       doc.y = y;
     }
 
-    // ── SIGNATURES (devis) ───────────────────────────────────────────────────
-    drawSignatureBlock(doc, pageW, margin, { type: data.type, date: data.date });
-
     // ── FOOTER on all pages ──────────────────────────────────────────────────
     const range = doc.bufferedPageRange();
     for (let i = 0; i < range.count; i++) {
@@ -406,9 +362,16 @@ export function generateContractPdf(opts: {
       .text(COMPANY.brand, margin, y + 12, { lineBreak: false, width: colW })
       .text(COMPANY.legal, margin, y + 24, { lineBreak: false, width: colW })
       .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 36, { lineBreak: false, width: colW });
-    doc.moveTo(margin, y + 76).lineTo(margin + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
+    // Optional scanned signature for the prestataire
+    const sigPath = path.join(IMAGES_DIR, "signature.png");
+    if (fs.existsSync(sigPath)) {
+      try {
+        doc.image(sigPath, margin, y + 50, { fit: [120, 40] });
+      } catch { /* ignore */ }
+    }
+    doc.moveTo(margin, y + 92).lineTo(margin + colW - 8, y + 92).strokeColor(C.rule).lineWidth(0.6).stroke();
     doc.font("Helvetica").fontSize(7).fillColor(C.faint)
-      .text("Signature", margin, y + 80, { lineBreak: false, width: colW });
+      .text("Signature", margin, y + 96, { lineBreak: false, width: colW });
 
     // client
     const rx = margin + colW + 24;
@@ -418,9 +381,9 @@ export function generateContractPdf(opts: {
       .text(`${opts.clientName}`, rx, y + 12, { lineBreak: false, width: colW })
       .text("Mention manuscrite : « Lu et approuvé »", rx, y + 24, { lineBreak: false, width: colW })
       .text("Date et lieu :", rx, y + 48, { lineBreak: false, width: colW });
-    doc.moveTo(rx, y + 76).lineTo(rx + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
+    doc.moveTo(rx, y + 92).lineTo(rx + colW - 8, y + 92).strokeColor(C.rule).lineWidth(0.6).stroke();
     doc.font("Helvetica").fontSize(7).fillColor(C.faint)
-      .text("Signature précédée de la mention", rx, y + 80, { lineBreak: false, width: colW });
+      .text("Signature précédée de la mention", rx, y + 96, { lineBreak: false, width: colW });
 
     // Footer + page numbers
     const range = doc.bufferedPageRange();
