@@ -97,15 +97,16 @@ function drawHeader(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
   const rightX = pageW / 2;
   const rightW = pageW - margin - rightX;
   doc.font("Helvetica-Bold").fontSize(10).fillColor(C.navy)
-    .text(COMPANY.brand.toUpperCase(), rightX, 38, { align: "right", width: rightW, lineBreak: false, characterSpacing: 1.2 });
+    .text(COMPANY.brand.toUpperCase(), rightX, 32, { align: "right", width: rightW, lineBreak: false, characterSpacing: 1.2 });
   doc.font("Helvetica").fontSize(8.5).fillColor(C.muted)
-    .text(COMPANY.legal, rightX, 52, { align: "right", width: rightW, lineBreak: false });
+    .text(COMPANY.legal, rightX, 46, { align: "right", width: rightW, lineBreak: false });
   doc.fontSize(7.5).fillColor(C.faint)
-    .text(`${COMPANY.address}`, rightX, 64, { align: "right", width: rightW, lineBreak: false })
-    .text(`${COMPANY.phone}  ·  ${COMPANY.email}`, rightX, 74, { align: "right", width: rightW, lineBreak: false });
+    .text(`SIRET ${COMPANY.siret}  ·  TVA ${COMPANY.tva}`, rightX, 58, { align: "right", width: rightW, lineBreak: false })
+    .text(`${COMPANY.address}`, rightX, 68, { align: "right", width: rightW, lineBreak: false })
+    .text(`${COMPANY.phone}  ·  ${COMPANY.email}`, rightX, 78, { align: "right", width: rightW, lineBreak: false });
 
-  doc.moveTo(margin, 92).lineTo(pageW - margin, 92).strokeColor(C.navy).lineWidth(1.2).stroke();
-  doc.moveTo(margin, 95).lineTo(margin + 40, 95).strokeColor(C.accent).lineWidth(1.2).stroke();
+  doc.moveTo(margin, 96).lineTo(pageW - margin, 96).strokeColor(C.navy).lineWidth(1.2).stroke();
+  doc.moveTo(margin, 99).lineTo(margin + 40, 99).strokeColor(C.accent).lineWidth(1.2).stroke();
 }
 
 function drawFooter(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
