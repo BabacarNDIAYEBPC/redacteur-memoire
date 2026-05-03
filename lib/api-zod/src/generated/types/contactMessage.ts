@@ -11,7 +11,7 @@ export interface ContactMessage {
   name: string;
   email: string;
   /**
-   * Numéro de téléphone avec indicatif international (ex. "+33 06 12 34 56 78")
+   * Numéro avec indicatif international (ex. "+33 06 12 34 56 78")
    * @minLength 6
    */
   phone: string;

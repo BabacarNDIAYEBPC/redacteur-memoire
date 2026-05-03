@@ -6,7 +6,24 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./adminAuthResponse";
+export * from "./adminLoginBody";
+export * from "./client";
+export * from "./clientInput";
 export * from "./contactMessage";
 export * from "./contactResponse";
+export * from "./contract";
+export * from "./contractGenerateBody";
+export * from "./contractTemplate";
+export * from "./contractUpdateBody";
+export * from "./devis";
+export * from "./devisInput";
+export * from "./devisLine";
+export * from "./devisStatus";
+export * from "./emailSendBody";
 export * from "./errorResponse";
+export * from "./facture";
+export * from "./factureInput";
+export * from "./factureStatus";
 export * from "./healthStatus";
+export * from "./successResponse";

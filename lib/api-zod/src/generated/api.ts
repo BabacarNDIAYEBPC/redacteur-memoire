@@ -7,18 +7,10 @@
  */
 import * as zod from "zod";
 
-/**
- * Returns server health status
- * @summary Health check
- */
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
 
-/**
- * Sends a contact message to the site owner
- * @summary Send contact form message
- */
 export const sendContactMessageBodyNameMin = 2;
 
 export const sendContactMessageBodyPhoneMin = 6;
@@ -32,7 +24,7 @@ export const SendContactMessageBody = zod.object({
     .string()
     .min(sendContactMessageBodyPhoneMin)
     .describe(
-      'Numéro de téléphone avec indicatif international (ex. \"+33 06 12 34 56 78\")',
+      'Numéro avec indicatif international (ex. \"+33 06 12 34 56 78\")',
     ),
   subject: zod.string().optional(),
   message: zod.string().min(sendContactMessageBodyMessageMin),
@@ -42,4 +34,435 @@ export const SendContactMessageBody = zod.object({
 export const SendContactMessageResponse = zod.object({
   success: zod.boolean(),
   message: zod.string(),
+});
+
+export const AdminLoginBody = zod.object({
+  password: zod.string().min(1),
+});
+
+export const AdminLoginResponse = zod.object({
+  authenticated: zod.boolean(),
+});
+
+export const AdminLogoutResponse = zod.object({
+  authenticated: zod.boolean(),
+});
+
+export const AdminMeResponse = zod.object({
+  authenticated: zod.boolean(),
+});
+
+export const listClientsResponseOneNameMin = 2;
+
+export const ListClientsResponseItem = zod
+  .object({
+    name: zod.string().min(listClientsResponseOneNameMin),
+    email: zod.string().optional(),
+    phone: zod.string().optional(),
+    address: zod.string().optional(),
+    company: zod.string().optional(),
+    notes: zod.string().optional(),
+  })
+  .and(
+    zod.object({
+      id: zod.number(),
+      createdAt: zod.string(),
+    }),
+  );
+export const ListClientsResponse = zod.array(ListClientsResponseItem);
+
+export const createClientBodyNameMin = 2;
+
+export const CreateClientBody = zod.object({
+  name: zod.string().min(createClientBodyNameMin),
+  email: zod.string().optional(),
+  phone: zod.string().optional(),
+  address: zod.string().optional(),
+  company: zod.string().optional(),
+  notes: zod.string().optional(),
+});
+
+export const createClientResponseOneNameMin = 2;
+
+export const CreateClientResponse = zod
+  .object({
+    name: zod.string().min(createClientResponseOneNameMin),
+    email: zod.string().optional(),
+    phone: zod.string().optional(),
+    address: zod.string().optional(),
+    company: zod.string().optional(),
+    notes: zod.string().optional(),
+  })
+  .and(
+    zod.object({
+      id: zod.number(),
+      createdAt: zod.string(),
+    }),
+  );
+
+export const listDevisResponseLinesItemQuantityMin = 0.01;
+
+export const listDevisResponseLinesItemUnitPriceMin = 0;
+
+export const ListDevisResponseItem = zod.object({
+  id: zod.number(),
+  number: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod.array(
+    zod.object({
+      description: zod.string().min(1),
+      quantity: zod.number().min(listDevisResponseLinesItemQuantityMin),
+      unitPrice: zod.number().min(listDevisResponseLinesItemUnitPriceMin),
+    }),
+  ),
+  totalHt: zod.number(),
+  totalTtc: zod.number(),
+  depositPercent: zod.number(),
+  depositAmount: zod.number(),
+  validityDays: zod.number().optional(),
+  notes: zod.string().optional(),
+  status: zod.enum(["draft", "sent", "accepted", "refused"]),
+  createdAt: zod.string(),
+});
+export const ListDevisResponse = zod.array(ListDevisResponseItem);
+
+export const createDevisBodyLinesItemQuantityMin = 0.01;
+
+export const createDevisBodyLinesItemUnitPriceMin = 0;
+
+export const createDevisBodyDepositPercentDefault = 30;
+export const createDevisBodyDepositPercentMin = 0;
+export const createDevisBodyDepositPercentMax = 100;
+
+export const createDevisBodyValidityDaysDefault = 30;
+
+export const CreateDevisBody = zod.object({
+  clientName: zod.string().min(1),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod
+    .array(
+      zod.object({
+        description: zod.string().min(1),
+        quantity: zod.number().min(createDevisBodyLinesItemQuantityMin),
+        unitPrice: zod.number().min(createDevisBodyLinesItemUnitPriceMin),
+      }),
+    )
+    .min(1),
+  depositPercent: zod
+    .number()
+    .min(createDevisBodyDepositPercentMin)
+    .max(createDevisBodyDepositPercentMax)
+    .default(createDevisBodyDepositPercentDefault),
+  validityDays: zod.number().min(1).default(createDevisBodyValidityDaysDefault),
+  notes: zod.string().optional(),
+});
+
+export const createDevisResponseLinesItemQuantityMin = 0.01;
+
+export const createDevisResponseLinesItemUnitPriceMin = 0;
+
+export const CreateDevisResponse = zod.object({
+  id: zod.number(),
+  number: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod.array(
+    zod.object({
+      description: zod.string().min(1),
+      quantity: zod.number().min(createDevisResponseLinesItemQuantityMin),
+      unitPrice: zod.number().min(createDevisResponseLinesItemUnitPriceMin),
+    }),
+  ),
+  totalHt: zod.number(),
+  totalTtc: zod.number(),
+  depositPercent: zod.number(),
+  depositAmount: zod.number(),
+  validityDays: zod.number().optional(),
+  notes: zod.string().optional(),
+  status: zod.enum(["draft", "sent", "accepted", "refused"]),
+  createdAt: zod.string(),
+});
+
+export const GetDevisParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const getDevisResponseLinesItemQuantityMin = 0.01;
+
+export const getDevisResponseLinesItemUnitPriceMin = 0;
+
+export const GetDevisResponse = zod.object({
+  id: zod.number(),
+  number: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod.array(
+    zod.object({
+      description: zod.string().min(1),
+      quantity: zod.number().min(getDevisResponseLinesItemQuantityMin),
+      unitPrice: zod.number().min(getDevisResponseLinesItemUnitPriceMin),
+    }),
+  ),
+  totalHt: zod.number(),
+  totalTtc: zod.number(),
+  depositPercent: zod.number(),
+  depositAmount: zod.number(),
+  validityDays: zod.number().optional(),
+  notes: zod.string().optional(),
+  status: zod.enum(["draft", "sent", "accepted", "refused"]),
+  createdAt: zod.string(),
+});
+
+export const EmailDevisParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const EmailDevisBody = zod.object({
+  to: zod.string().optional().describe("Override recipient email"),
+  message: zod.string().optional().describe("Custom personal message"),
+});
+
+export const EmailDevisResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string().optional(),
+});
+
+export const listFacturesResponseLinesItemQuantityMin = 0.01;
+
+export const listFacturesResponseLinesItemUnitPriceMin = 0;
+
+export const ListFacturesResponseItem = zod.object({
+  id: zod.number(),
+  number: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod.array(
+    zod.object({
+      description: zod.string().min(1),
+      quantity: zod.number().min(listFacturesResponseLinesItemQuantityMin),
+      unitPrice: zod.number().min(listFacturesResponseLinesItemUnitPriceMin),
+    }),
+  ),
+  totalHt: zod.number(),
+  totalTtc: zod.number(),
+  paymentMethod: zod.string().optional(),
+  dueDays: zod.number().optional(),
+  notes: zod.string().optional(),
+  devisId: zod.number().optional(),
+  status: zod.enum(["draft", "sent", "paid", "overdue"]),
+  createdAt: zod.string(),
+});
+export const ListFacturesResponse = zod.array(ListFacturesResponseItem);
+
+export const createFactureBodyLinesItemQuantityMin = 0.01;
+
+export const createFactureBodyLinesItemUnitPriceMin = 0;
+
+export const createFactureBodyDueDaysDefault = 30;
+export const createFactureBodyDueDaysMin = 0;
+
+export const CreateFactureBody = zod.object({
+  clientName: zod.string().min(1),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod
+    .array(
+      zod.object({
+        description: zod.string().min(1),
+        quantity: zod.number().min(createFactureBodyLinesItemQuantityMin),
+        unitPrice: zod.number().min(createFactureBodyLinesItemUnitPriceMin),
+      }),
+    )
+    .min(1),
+  paymentMethod: zod.string().optional(),
+  dueDays: zod
+    .number()
+    .min(createFactureBodyDueDaysMin)
+    .default(createFactureBodyDueDaysDefault),
+  notes: zod.string().optional(),
+  devisId: zod
+    .number()
+    .optional()
+    .describe("Optional reference to source devis"),
+});
+
+export const createFactureResponseLinesItemQuantityMin = 0.01;
+
+export const createFactureResponseLinesItemUnitPriceMin = 0;
+
+export const CreateFactureResponse = zod.object({
+  id: zod.number(),
+  number: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod.array(
+    zod.object({
+      description: zod.string().min(1),
+      quantity: zod.number().min(createFactureResponseLinesItemQuantityMin),
+      unitPrice: zod.number().min(createFactureResponseLinesItemUnitPriceMin),
+    }),
+  ),
+  totalHt: zod.number(),
+  totalTtc: zod.number(),
+  paymentMethod: zod.string().optional(),
+  dueDays: zod.number().optional(),
+  notes: zod.string().optional(),
+  devisId: zod.number().optional(),
+  status: zod.enum(["draft", "sent", "paid", "overdue"]),
+  createdAt: zod.string(),
+});
+
+export const GetFactureParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const getFactureResponseLinesItemQuantityMin = 0.01;
+
+export const getFactureResponseLinesItemUnitPriceMin = 0;
+
+export const GetFactureResponse = zod.object({
+  id: zod.number(),
+  number: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientPhone: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  subject: zod.string().optional(),
+  lines: zod.array(
+    zod.object({
+      description: zod.string().min(1),
+      quantity: zod.number().min(getFactureResponseLinesItemQuantityMin),
+      unitPrice: zod.number().min(getFactureResponseLinesItemUnitPriceMin),
+    }),
+  ),
+  totalHt: zod.number(),
+  totalTtc: zod.number(),
+  paymentMethod: zod.string().optional(),
+  dueDays: zod.number().optional(),
+  notes: zod.string().optional(),
+  devisId: zod.number().optional(),
+  status: zod.enum(["draft", "sent", "paid", "overdue"]),
+  createdAt: zod.string(),
+});
+
+export const EmailFactureParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const EmailFactureBody = zod.object({
+  to: zod.string().optional().describe("Override recipient email"),
+  message: zod.string().optional().describe("Custom personal message"),
+});
+
+export const EmailFactureResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string().optional(),
+});
+
+export const ListContractTemplatesResponseItem = zod.object({
+  id: zod.string(),
+  title: zod.string(),
+  description: zod.string(),
+  systemPrompt: zod.string(),
+});
+export const ListContractTemplatesResponse = zod.array(
+  ListContractTemplatesResponseItem,
+);
+
+export const ListContractsResponseItem = zod.object({
+  id: zod.number(),
+  templateId: zod.string(),
+  title: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  content: zod.string(),
+  prompt: zod.string().optional(),
+  createdAt: zod.string(),
+});
+export const ListContractsResponse = zod.array(ListContractsResponseItem);
+
+export const GenerateContractBody = zod.object({
+  templateId: zod.string(),
+  clientName: zod.string().min(1),
+  clientEmail: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  title: zod.string().optional(),
+  prompt: zod
+    .string()
+    .min(1)
+    .describe("Détails que vous voulez voir apparaître dans le contrat"),
+});
+
+export const GenerateContractResponse = zod.object({
+  id: zod.number(),
+  templateId: zod.string(),
+  title: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  content: zod.string(),
+  prompt: zod.string().optional(),
+  createdAt: zod.string(),
+});
+
+export const GetContractParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetContractResponse = zod.object({
+  id: zod.number(),
+  templateId: zod.string(),
+  title: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  content: zod.string(),
+  prompt: zod.string().optional(),
+  createdAt: zod.string(),
+});
+
+export const UpdateContractParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateContractBody = zod.object({
+  title: zod.string().optional(),
+  content: zod.string().optional(),
+  clientName: zod.string().optional(),
+  clientEmail: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+});
+
+export const UpdateContractResponse = zod.object({
+  id: zod.number(),
+  templateId: zod.string(),
+  title: zod.string(),
+  clientName: zod.string(),
+  clientEmail: zod.string().optional(),
+  clientAddress: zod.string().optional(),
+  content: zod.string(),
+  prompt: zod.string().optional(),
+  createdAt: zod.string(),
 });

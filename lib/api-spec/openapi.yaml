@@ -8,102 +8,360 @@ servers:
     description: Base API path
 tags:
   - name: health
-    description: Health operations
   - name: contact
-    description: Contact form operations
+  - name: admin-auth
+  - name: admin-clients
+  - name: admin-devis
+  - name: admin-factures
+  - name: admin-contracts
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
-      summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
           content:
             application/json:
-              schema:
-                $ref: "#/components/schemas/HealthStatus"
+              schema: { $ref: "#/components/schemas/HealthStatus" }
   /contact:
     post:
       operationId: sendContactMessage
       tags: [contact]
-      summary: Send contact form message
-      description: Sends a contact message to the site owner
       requestBody:
         required: true
         content:
           application/json:
-            schema:
-              $ref: "#/components/schemas/ContactMessage"
+            schema: { $ref: "#/components/schemas/ContactMessage" }
       responses:
-        "200":
-          description: Message sent successfully
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ContactResponse"
-        "400":
-          description: Invalid input
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "500":
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ContactResponse" } } } }
+        "400": { description: Bad, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+        "500": { description: Err, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin-auth]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AdminLoginBody" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/AdminAuthResponse" } } } }
+        "401": { description: Unauthorized, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+  /admin/logout:
+    post:
+      operationId: adminLogout
+      tags: [admin-auth]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/AdminAuthResponse" } } } }
+  /admin/me:
+    get:
+      operationId: adminMe
+      tags: [admin-auth]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/AdminAuthResponse" } } } }
+
+  /admin/clients:
+    get:
+      operationId: listClients
+      tags: [admin-clients]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Client" } } } } }
+    post:
+      operationId: createClient
+      tags: [admin-clients]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ClientInput" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Client" } } } }
+
+  /admin/devis:
+    get:
+      operationId: listDevis
+      tags: [admin-devis]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Devis" } } } } }
+    post:
+      operationId: createDevis
+      tags: [admin-devis]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/DevisInput" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Devis" } } } }
+  /admin/devis/{id}:
+    get:
+      operationId: getDevis
+      tags: [admin-devis]
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Devis" } } } }
+  /admin/devis/{id}/email:
+    post:
+      operationId: emailDevis
+      tags: [admin-devis]
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: false
+        content: { application/json: { schema: { $ref: "#/components/schemas/EmailSendBody" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/SuccessResponse" } } } }
+
+  /admin/factures:
+    get:
+      operationId: listFactures
+      tags: [admin-factures]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Facture" } } } } }
+    post:
+      operationId: createFacture
+      tags: [admin-factures]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/FactureInput" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Facture" } } } }
+  /admin/factures/{id}:
+    get:
+      operationId: getFacture
+      tags: [admin-factures]
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Facture" } } } }
+  /admin/factures/{id}/email:
+    post:
+      operationId: emailFacture
+      tags: [admin-factures]
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: false
+        content: { application/json: { schema: { $ref: "#/components/schemas/EmailSendBody" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/SuccessResponse" } } } }
+
+  /admin/contract-templates:
+    get:
+      operationId: listContractTemplates
+      tags: [admin-contracts]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ContractTemplate" } } } } }
+  /admin/contracts:
+    get:
+      operationId: listContracts
+      tags: [admin-contracts]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Contract" } } } } }
+    post:
+      operationId: generateContract
+      tags: [admin-contracts]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ContractGenerateBody" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Contract" } } } }
+  /admin/contracts/{id}:
+    get:
+      operationId: getContract
+      tags: [admin-contracts]
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Contract" } } } }
+    patch:
+      operationId: updateContract
+      tags: [admin-contracts]
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ContractUpdateBody" } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Contract" } } } }
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
-        status:
-          type: string
-      required:
-        - status
+        status: { type: string }
+
     ContactMessage:
       type: object
+      required: [name, email, phone, message]
       properties:
-        name:
-          type: string
-          minLength: 2
-        email:
-          type: string
-          format: email
-        phone:
-          type: string
-          minLength: 6
-          description: Numéro de téléphone avec indicatif international (ex. "+33 06 12 34 56 78")
-        subject:
-          type: string
-        message:
-          type: string
-          minLength: 10
-        service:
-          type: string
-      required:
-        - name
-        - email
-        - phone
-        - message
+        name: { type: string, minLength: 2 }
+        email: { type: string, format: email }
+        phone: { type: string, minLength: 6, description: 'Numéro avec indicatif international (ex. "+33 06 12 34 56 78")' }
+        subject: { type: string }
+        message: { type: string, minLength: 10 }
+        service: { type: string }
     ContactResponse:
       type: object
+      required: [success, message]
       properties:
-        success:
-          type: boolean
-        message:
-          type: string
-      required:
-        - success
-        - message
+        success: { type: boolean }
+        message: { type: string }
+
+    SuccessResponse:
+      type: object
+      required: [success]
+      properties:
+        success: { type: boolean }
+        message: { type: string }
     ErrorResponse:
       type: object
+      required: [error]
       properties:
-        error:
-          type: string
-      required:
-        - error
+        error: { type: string }
+
+    AdminLoginBody:
+      type: object
+      required: [password]
+      properties:
+        password: { type: string, minLength: 1 }
+    AdminAuthResponse:
+      type: object
+      required: [authenticated]
+      properties:
+        authenticated: { type: boolean }
+
+    ClientInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 2 }
+        email: { type: string }
+        phone: { type: string }
+        address: { type: string }
+        company: { type: string }
+        notes: { type: string }
+    Client:
+      allOf:
+        - $ref: "#/components/schemas/ClientInput"
+        - type: object
+          required: [id, createdAt]
+          properties:
+            id: { type: integer }
+            createdAt: { type: string }
+
+    DevisLine:
+      type: object
+      required: [description, quantity, unitPrice]
+      properties:
+        description: { type: string, minLength: 1 }
+        quantity: { type: number, minimum: 0.01 }
+        unitPrice: { type: number, minimum: 0 }
+    DevisInput:
+      type: object
+      required: [clientName, lines]
+      properties:
+        clientName: { type: string, minLength: 1 }
+        clientEmail: { type: string }
+        clientPhone: { type: string }
+        clientAddress: { type: string }
+        subject: { type: string }
+        lines: { type: array, items: { $ref: "#/components/schemas/DevisLine" }, minItems: 1 }
+        depositPercent: { type: number, minimum: 0, maximum: 100, default: 30 }
+        validityDays: { type: integer, minimum: 1, default: 30 }
+        notes: { type: string }
+    Devis:
+      type: object
+      required: [id, number, clientName, lines, totalHt, totalTtc, depositPercent, depositAmount, status, createdAt]
+      properties:
+        id: { type: integer }
+        number: { type: string }
+        clientName: { type: string }
+        clientEmail: { type: string }
+        clientPhone: { type: string }
+        clientAddress: { type: string }
+        subject: { type: string }
+        lines: { type: array, items: { $ref: "#/components/schemas/DevisLine" } }
+        totalHt: { type: number }
+        totalTtc: { type: number }
+        depositPercent: { type: number }
+        depositAmount: { type: number }
+        validityDays: { type: integer }
+        notes: { type: string }
+        status: { type: string, enum: [draft, sent, accepted, refused] }
+        createdAt: { type: string }
+
+    FactureInput:
+      type: object
+      required: [clientName, lines]
+      properties:
+        clientName: { type: string, minLength: 1 }
+        clientEmail: { type: string }
+        clientPhone: { type: string }
+        clientAddress: { type: string }
+        subject: { type: string }
+        lines: { type: array, items: { $ref: "#/components/schemas/DevisLine" }, minItems: 1 }
+        paymentMethod: { type: string }
+        dueDays: { type: integer, minimum: 0, default: 30 }
+        notes: { type: string }
+        devisId: { type: integer, description: 'Optional reference to source devis' }
+    Facture:
+      type: object
+      required: [id, number, clientName, lines, totalHt, totalTtc, status, createdAt]
+      properties:
+        id: { type: integer }
+        number: { type: string }
+        clientName: { type: string }
+        clientEmail: { type: string }
+        clientPhone: { type: string }
+        clientAddress: { type: string }
+        subject: { type: string }
+        lines: { type: array, items: { $ref: "#/components/schemas/DevisLine" } }
+        totalHt: { type: number }
+        totalTtc: { type: number }
+        paymentMethod: { type: string }
+        dueDays: { type: integer }
+        notes: { type: string }
+        devisId: { type: integer }
+        status: { type: string, enum: [draft, sent, paid, overdue] }
+        createdAt: { type: string }
+
+    ContractTemplate:
+      type: object
+      required: [id, title, description, systemPrompt]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        description: { type: string }
+        systemPrompt: { type: string }
+    ContractGenerateBody:
+      type: object
+      required: [templateId, clientName, prompt]
+      properties:
+        templateId: { type: string }
+        clientName: { type: string, minLength: 1 }
+        clientEmail: { type: string }
+        clientAddress: { type: string }
+        title: { type: string }
+        prompt: { type: string, minLength: 1, description: 'Détails que vous voulez voir apparaître dans le contrat' }
+    ContractUpdateBody:
+      type: object
+      properties:
+        title: { type: string }
+        content: { type: string }
+        clientName: { type: string }
+        clientEmail: { type: string }
+        clientAddress: { type: string }
+    Contract:
+      type: object
+      required: [id, templateId, title, clientName, content, createdAt]
+      properties:
+        id: { type: integer }
+        templateId: { type: string }
+        title: { type: string }
+        clientName: { type: string }
+        clientEmail: { type: string }
+        clientAddress: { type: string }
+        content: { type: string }
+        prompt: { type: string }
+        createdAt: { type: string }
+    EmailSendBody:
+      type: object
+      properties:
+        to: { type: string, description: 'Override recipient email' }
+        message: { type: string, description: 'Custom personal message' }

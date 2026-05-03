@@ -122,5 +122,20 @@ Home `/`, Services `/services`, Tarifs `/tarifs`, À Propos `/a-propos`, Blog `/
 ### Geo Pages Template
 `GeoTemplate.tsx` in `src/pages/geo/` — reusable template for country-specific landing pages with: flag emoji hero, country-specific introduction, local university listing, localized FAQ with FAQPage JSON-LD schema, adapted pricing/currency info, and CTA sections. Helper function `locationText()` handles French preposition grammar (en/au/aux/à).
 
+## Admin App (Babacar)
+
+Separate admin app at `/admin/` for the freelancer (Babacar NDIAYE) to create devis/factures himself and draft contracts with AI. Independent from the public site, password-protected.
+
+- **Frontend**: `artifacts/admin-redacteur` (React + Vite, wouter, shadcn/ui). Pages: Login, Dashboard, Devis (list/new/detail), Factures (list/new/detail), Contrats IA (list/template picker → AI gen → markdown editor).
+- **Backend**: routes mounted at `/api/admin/*` in `artifacts/api-server/src/routes/{adminAuth,adminDevis,adminFactures,adminContracts}.ts`. All routes protected by `requireAdmin` middleware.
+- **Auth**: cookie-based HMAC session (`admin_session`, 30 days, httpOnly, sameSite=lax). Single password (`ADMIN_PASSWORD` env var). Session secret in `ADMIN_SESSION_SECRET`. Login rate-limited per IP (5 attempts / 15 min, then 15 min lockout). Timing-safe password comparison.
+- **DB tables** (in `lib/db/src/schema/admin.ts`): `clients`, `devis`, `factures`, `contracts` — all with JSON `lines`, decimal totals, status enums, unique numbers.
+- **Doc numbering**: `DEV{yymmdd}-{rnd}` / `FAC{yymmdd}-{rnd}` with collision retry (`insertWithUniqueNumber` in `utils/generateDocPdf.ts`).
+- **PDF**: on-demand via PDFKit (`utils/generateDocPdf.ts` — multi-line devis/facture template + markdown contract template, brand colours navy/cyan, logo from `redacteurmemoire/public/images/logo.png`).
+- **Email**: SMTP via `utils/mailer.ts` (shared with public site). PDF attached to outgoing devis/facture emails.
+- **AI contracts**: Anthropic `claude-sonnet-4-6` via `AI_INTEGRATIONS_ANTHROPIC_*` env vars. 3 templates in `utils/contractTemplates.ts`: contrat de prestation, NDA, coaching. Generated markdown stored in DB and editable.
+- **ID parsing**: `parseId()` in `middleware/adminAuth.ts` validates positive integers, returns 400 on bad IDs.
+- **Required env vars**: `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `DATABASE_URL`, `AI_INTEGRATIONS_ANTHROPIC_BASE_URL`, `AI_INTEGRATIONS_ANTHROPIC_API_KEY`, plus existing SMTP_* for emails.
+
 ### Security Headers
 Express middleware in `api-server/src/app.ts` sets: HSTS, X-Frame-Options, X-Content-Type-Options, X-XSS-Protection, Referrer-Policy, Permissions-Policy, and Content-Security-Policy (with environment-aware `frame-ancestors` and `connect-src` — relaxed in dev for Replit preview, strict in production).

@@ -14,7 +14,7 @@ export interface ContactMessage {
   name: string;
   email: string;
   /**
-   * Numéro de téléphone avec indicatif international (ex. "+33 06 12 34 56 78")
+   * Numéro avec indicatif international (ex. "+33 06 12 34 56 78")
    * @minLength 6
    */
   phone: string;
@@ -29,6 +29,184 @@ export interface ContactResponse {
   message: string;
 }
 
+export interface SuccessResponse {
+  success: boolean;
+  message?: string;
+}
+
 export interface ErrorResponse {
   error: string;
+}
+
+export interface AdminLoginBody {
+  /** @minLength 1 */
+  password: string;
+}
+
+export interface AdminAuthResponse {
+  authenticated: boolean;
+}
+
+export interface ClientInput {
+  /** @minLength 2 */
+  name: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  company?: string;
+  notes?: string;
+}
+
+export type Client = ClientInput & {
+  id: number;
+  createdAt: string;
+};
+
+export interface DevisLine {
+  /** @minLength 1 */
+  description: string;
+  /** @minimum 0.01 */
+  quantity: number;
+  /** @minimum 0 */
+  unitPrice: number;
+}
+
+export interface DevisInput {
+  /** @minLength 1 */
+  clientName: string;
+  clientEmail?: string;
+  clientPhone?: string;
+  clientAddress?: string;
+  subject?: string;
+  /** @minItems 1 */
+  lines: DevisLine[];
+  /**
+   * @minimum 0
+   * @maximum 100
+   */
+  depositPercent?: number;
+  /** @minimum 1 */
+  validityDays?: number;
+  notes?: string;
+}
+
+export type DevisStatus = (typeof DevisStatus)[keyof typeof DevisStatus];
+
+export const DevisStatus = {
+  draft: "draft",
+  sent: "sent",
+  accepted: "accepted",
+  refused: "refused",
+} as const;
+
+export interface Devis {
+  id: number;
+  number: string;
+  clientName: string;
+  clientEmail?: string;
+  clientPhone?: string;
+  clientAddress?: string;
+  subject?: string;
+  lines: DevisLine[];
+  totalHt: number;
+  totalTtc: number;
+  depositPercent: number;
+  depositAmount: number;
+  validityDays?: number;
+  notes?: string;
+  status: DevisStatus;
+  createdAt: string;
+}
+
+export interface FactureInput {
+  /** @minLength 1 */
+  clientName: string;
+  clientEmail?: string;
+  clientPhone?: string;
+  clientAddress?: string;
+  subject?: string;
+  /** @minItems 1 */
+  lines: DevisLine[];
+  paymentMethod?: string;
+  /** @minimum 0 */
+  dueDays?: number;
+  notes?: string;
+  /** Optional reference to source devis */
+  devisId?: number;
+}
+
+export type FactureStatus = (typeof FactureStatus)[keyof typeof FactureStatus];
+
+export const FactureStatus = {
+  draft: "draft",
+  sent: "sent",
+  paid: "paid",
+  overdue: "overdue",
+} as const;
+
+export interface Facture {
+  id: number;
+  number: string;
+  clientName: string;
+  clientEmail?: string;
+  clientPhone?: string;
+  clientAddress?: string;
+  subject?: string;
+  lines: DevisLine[];
+  totalHt: number;
+  totalTtc: number;
+  paymentMethod?: string;
+  dueDays?: number;
+  notes?: string;
+  devisId?: number;
+  status: FactureStatus;
+  createdAt: string;
+}
+
+export interface ContractTemplate {
+  id: string;
+  title: string;
+  description: string;
+  systemPrompt: string;
+}
+
+export interface ContractGenerateBody {
+  templateId: string;
+  /** @minLength 1 */
+  clientName: string;
+  clientEmail?: string;
+  clientAddress?: string;
+  title?: string;
+  /**
+   * Détails que vous voulez voir apparaître dans le contrat
+   * @minLength 1
+   */
+  prompt: string;
+}
+
+export interface ContractUpdateBody {
+  title?: string;
+  content?: string;
+  clientName?: string;
+  clientEmail?: string;
+  clientAddress?: string;
+}
+
+export interface Contract {
+  id: number;
+  templateId: string;
+  title: string;
+  clientName: string;
+  clientEmail?: string;
+  clientAddress?: string;
+  content: string;
+  prompt?: string;
+  createdAt: string;
+}
+
+export interface EmailSendBody {
+  /** Override recipient email */
+  to?: string;
+  /** Custom personal message */
+  message?: string;
 }

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/admin/"
+title = "Admin Rédacteur Mémoire"
+version = "1.0.0"
+id = "artifacts/admin-redacteur"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/admin/" ]
+localPort = 22872
+
+[services.development]
+run = "pnpm --filter @workspace/admin-redacteur run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/admin-redacteur", "run", "build" ]
+publicDir = "artifacts/admin-redacteur/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22872"
+BASE_PATH = "/admin/"

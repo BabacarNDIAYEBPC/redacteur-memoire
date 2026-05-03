@@ -32,6 +32,8 @@ SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = "587"
 SMTP_SECURE = "false"
 SMTP_USER = "redaction@redacteurmemoire.com"
+ADMIN_PASSWORD = "babacaree9ad9"
+ADMIN_SESSION_SECRET = "d8e2bdc6e600bd725c7f298f5bffc5f83da4cedf33d45833b84e448b6b1ec479"
 
 [nix]
 channel = "stable-25_05"
