@@ -49,6 +49,19 @@ export const factures = pgTable("factures", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const contactMessages = pgTable("contact_messages", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  service: text("service"),
+  message: text("message").notNull(),
+  wantsCallback: text("wants_callback").notNull().default("false"),
+  status: text("status").notNull().default("new"),
+  devisId: integer("devis_id"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const contracts = pgTable("contracts", {
   id: serial("id").primaryKey(),
   templateId: text("template_id").notNull(),

@@ -23,14 +23,26 @@ export async function insertWithUniqueNumber<T>(
 
 const IMAGES_DIR = path.resolve(process.cwd(), "artifacts/redacteurmemoire/public/images");
 
-const COLORS = {
-  navy: "#0277BD",
-  cyan: "#29D5F8",
-  lightGray: "#f5f6f8",
-  darkGray: "#374151",
-  midGray: "#6b7280",
-  border: "#e2e6ea",
-  white: "#ffffff",
+const COMPANY = {
+  name: "Babacar NDIAYE",
+  brand: "Rédacteur Mémoire",
+  status: "Auto-entrepreneur — TVA non applicable, art. 293 B du CGI",
+  siret: "839 481 234 00019",
+  address: "Résidence IPANEMA, 3 Avenue de Toulouse, 66140 Canet-en-Roussillon",
+  phone: "+33 6 61 95 64 95",
+  email: "redaction@redacteurmemoire.com",
+  web: "www.redacteurmemoire.com",
+};
+
+const C = {
+  navy: "#0F2A3F",
+  accent: "#1E6FA8",
+  ink: "#1F2937",
+  muted: "#6B7280",
+  faint: "#9CA3AF",
+  rule: "#D8DEE5",
+  ruleSoft: "#ECEFF3",
+  bg: "#F8FAFC",
 };
 
 export interface DocLine {
@@ -59,15 +71,87 @@ function moneyFr(n: number): string {
   return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 }
 
+function drawHeader(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
+  const logoPath = path.join(IMAGES_DIR, "logo.png");
+  if (fs.existsSync(logoPath)) {
+    doc.image(logoPath, margin, 36, { height: 38, fit: [110, 38] });
+  }
+  const rightX = pageW / 2;
+  const rightW = pageW - margin - rightX;
+  doc.font("Helvetica-Bold").fontSize(10).fillColor(C.navy)
+    .text(COMPANY.brand.toUpperCase(), rightX, 38, { align: "right", width: rightW, lineBreak: false, characterSpacing: 1.2 });
+  doc.font("Helvetica").fontSize(8.5).fillColor(C.muted)
+    .text(COMPANY.name, rightX, 52, { align: "right", width: rightW, lineBreak: false });
+  doc.fontSize(7.5).fillColor(C.faint)
+    .text(`${COMPANY.address}`, rightX, 64, { align: "right", width: rightW, lineBreak: false })
+    .text(`${COMPANY.phone}  ·  ${COMPANY.email}`, rightX, 74, { align: "right", width: rightW, lineBreak: false });
+
+  doc.moveTo(margin, 92).lineTo(pageW - margin, 92).strokeColor(C.navy).lineWidth(1.2).stroke();
+  doc.moveTo(margin, 95).lineTo(margin + 40, 95).strokeColor(C.accent).lineWidth(1.2).stroke();
+}
+
+function drawFooter(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
+  const y = doc.page.height - 44;
+  doc.moveTo(margin, y).lineTo(pageW - margin, y).strokeColor(C.ruleSoft).lineWidth(0.8).stroke();
+  doc.font("Helvetica").fontSize(7).fillColor(C.faint)
+    .text(`${COMPANY.brand} · ${COMPANY.name} · ${COMPANY.status}`,
+      margin, y + 8, { width: pageW - margin * 2, align: "center", lineBreak: false });
+  doc.fontSize(6.8).fillColor(C.faint)
+    .text(`SIRET ${COMPANY.siret} · ${COMPANY.address} · ${COMPANY.phone} · ${COMPANY.email} · ${COMPANY.web}`,
+      margin, y + 18, { width: pageW - margin * 2, align: "center", lineBreak: false });
+}
+
+function drawSignatureBlock(doc: PDFKit.PDFDocument, pageW: number, margin: number, opts: { type: "devis" | "facture"; date: string }) {
+  if (opts.type === "facture") return;
+  const colW = (pageW - margin * 2 - 24) / 2;
+  let y = doc.y + 24;
+  if (y > doc.page.height - 200) {
+    doc.addPage();
+    drawHeader(doc, pageW, margin);
+    y = 120;
+  }
+  doc.font("Helvetica-Bold").fontSize(9).fillColor(C.navy)
+    .text("SIGNATURES", margin, y, { lineBreak: false });
+  doc.moveTo(margin, y + 14).lineTo(margin + 60, y + 14).strokeColor(C.accent).lineWidth(0.8).stroke();
+  y += 28;
+
+  // Left — prestataire
+  doc.font("Helvetica-Bold").fontSize(8.5).fillColor(C.ink)
+    .text("Le prestataire", margin, y, { lineBreak: false, width: colW });
+  doc.font("Helvetica").fontSize(8).fillColor(C.muted)
+    .text(`${COMPANY.name}`, margin, y + 12, { lineBreak: false, width: colW })
+    .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 24, { lineBreak: false, width: colW });
+  doc.font("Helvetica-Oblique").fontSize(13).fillColor(C.navy)
+    .text(COMPANY.name, margin, y + 44, { lineBreak: false, width: colW });
+  doc.moveTo(margin, y + 76).lineTo(margin + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
+  doc.font("Helvetica").fontSize(7).fillColor(C.faint)
+    .text("Signature", margin, y + 80, { lineBreak: false, width: colW });
+
+  // Right — client
+  const rx = margin + colW + 24;
+  doc.font("Helvetica-Bold").fontSize(8.5).fillColor(C.ink)
+    .text("Le client", rx, y, { lineBreak: false, width: colW });
+  doc.font("Helvetica").fontSize(8).fillColor(C.muted)
+    .text("Mention manuscrite obligatoire :", rx, y + 12, { lineBreak: false, width: colW })
+    .font("Helvetica-Oblique").text("« Bon pour accord et acceptation du devis »", rx, y + 24, { lineBreak: false, width: colW });
+  doc.font("Helvetica").fontSize(8).fillColor(C.muted)
+    .text("Date et lieu :", rx, y + 48, { lineBreak: false, width: colW });
+  doc.moveTo(rx, y + 76).lineTo(rx + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
+  doc.font("Helvetica").fontSize(7).fillColor(C.faint)
+    .text("Signature précédée de la mention", rx, y + 80, { lineBreak: false, width: colW });
+
+  doc.y = y + 100;
+}
+
 export function generateDocPdf(data: DocData): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "A4",
-      margins: { top: 20, bottom: 30, left: 36, right: 36 },
+      margins: { top: 110, bottom: 60, left: 48, right: 48 },
       info: {
         Title: `${data.type === "devis" ? "Devis" : "Facture"} ${data.number} - ${data.client.name}`,
-        Author: "Babacar NDIAYE — Rédacteur Mémoire",
-        Creator: "Rédacteur Mémoire Admin",
+        Author: `${COMPANY.name} — ${COMPANY.brand}`,
+        Creator: `${COMPANY.brand} Admin`,
       },
     });
 
@@ -76,174 +160,160 @@ export function generateDocPdf(data: DocData): Promise<Buffer> {
     doc.on("end", () => resolve(Buffer.concat(chunks)));
     doc.on("error", reject);
 
-    const margin = 36;
+    const margin = 48;
     const pageW = 595;
-    let y = doc.page.margins.top;
+    const innerW = pageW - margin * 2;
 
-    // ── HEADER ───────────────────────────────────────────────────────────────
-    const headerGrad = doc.linearGradient(0, 0, pageW, 110);
-    headerGrad.stop(0, COLORS.navy).stop(1, COLORS.cyan);
-    doc.rect(0, 0, pageW, 110).fill(headerGrad);
+    drawHeader(doc, pageW, margin);
 
-    const logoPath = path.join(IMAGES_DIR, "logo.png");
-    if (fs.existsSync(logoPath)) {
-      doc.image(logoPath, margin, 14, { height: 56, fit: [120, 56] });
-    }
+    let y = 118;
 
-    doc.font("Helvetica-Bold").fontSize(11).fillColor(COLORS.white)
-      .text("RÉDACTEUR MÉMOIRE — Babacar NDIAYE", pageW / 2 - 10, 18, { align: "right", width: pageW / 2 - margin });
-    doc.font("Helvetica").fontSize(7.5).fillColor("rgba(255,255,255,0.85)");
-    const companyLines = [
-      "Résidence IPANEMA 3 Avenue de Toulouse",
-      "66140 Canet-en-Roussillon, France",
-      "Tél : +33 6 61 95 64 95",
-      "redaction@redacteurmemoire.com",
-      "www.redacteurmemoire.com",
-    ];
-    let lineY = 35;
-    for (const line of companyLines) {
-      doc.text(line, pageW / 2 - 10, lineY, { align: "right", width: pageW / 2 - margin, lineBreak: false });
-      lineY += 11;
-    }
-    doc.rect(0, 108, pageW, 3).fillColor(COLORS.cyan).fill();
+    // ── TITLE & META ─────────────────────────────────────────────────────────
+    const docLabel = data.type === "devis" ? "Devis" : "Facture";
+    doc.font("Helvetica-Bold").fontSize(20).fillColor(C.navy)
+      .text(docLabel, margin, y, { lineBreak: false });
+    doc.font("Helvetica").fontSize(9).fillColor(C.muted)
+      .text(`N° ${data.number}`, margin, y + 26, { lineBreak: false });
 
-    y = 124;
+    // right — meta
+    const metaX = margin + innerW * 0.55;
+    const metaW = innerW * 0.45;
+    let metaY = y + 4;
+    const metaItem = (label: string, value: string) => {
+      doc.font("Helvetica").fontSize(7.5).fillColor(C.faint)
+        .text(label.toUpperCase(), metaX, metaY, { width: metaW, align: "right", lineBreak: false, characterSpacing: 0.6 });
+      doc.font("Helvetica").fontSize(9).fillColor(C.ink)
+        .text(value, metaX, metaY + 9, { width: metaW, align: "right", lineBreak: false });
+      metaY += 24;
+    };
+    metaItem("Date d'émission", data.date);
+    if (data.validUntil) metaItem("Valable jusqu'au", data.validUntil);
+    if (data.dueDate) metaItem("Échéance", data.dueDate);
 
-    // ── TITLE BADGE ──────────────────────────────────────────────────────────
-    const docLabel = data.type === "devis" ? `DEVIS N° ${data.number}` : `FACTURE N° ${data.number}`;
-    doc.roundedRect(margin, y, 220, 34, 6).fillColor(COLORS.navy).fill();
-    doc.font("Helvetica-Bold").fontSize(13).fillColor(COLORS.white).text(docLabel, margin + 8, y + 10, { lineBreak: false });
+    y += 56;
 
-    doc.font("Helvetica").fontSize(8).fillColor(COLORS.darkGray)
-      .text(`Date d'émission : ${data.date}`, pageW / 2, y + 4, { lineBreak: false, width: pageW / 2 - margin, align: "right" });
-    if (data.validUntil) {
-      doc.fillColor(COLORS.midGray).text(`Valable jusqu'au : ${data.validUntil}`, pageW / 2, y + 18, { lineBreak: false, width: pageW / 2 - margin, align: "right" });
-    }
-    if (data.dueDate) {
-      doc.fillColor(COLORS.midGray).text(`Échéance de paiement : ${data.dueDate}`, pageW / 2, y + 18, { lineBreak: false, width: pageW / 2 - margin, align: "right" });
-    }
-
-    y += 48;
-
-    // ── CLIENT ────────────────────────────────────────────────────────────────
-    doc.rect(margin, y, 530, 22).fillColor(COLORS.navy).fill();
-    doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.white).text("CLIENT", margin + 10, y + 6, { lineBreak: false });
+    // ── CLIENT ───────────────────────────────────────────────────────────────
+    doc.font("Helvetica-Bold").fontSize(9).fillColor(C.navy)
+      .text("ADRESSÉ À", margin, y, { lineBreak: false, characterSpacing: 0.8 });
+    doc.moveTo(margin, y + 14).lineTo(margin + 60, y + 14).strokeColor(C.accent).lineWidth(0.8).stroke();
     y += 22;
 
-    const clientRows: Array<[string, string, boolean]> = [["Nom", data.client.name, false]];
-    if (data.client.email) clientRows.push(["Email", data.client.email, true]);
-    if (data.client.phone) clientRows.push(["Téléphone", data.client.phone, clientRows.length % 2 === 0]);
-    if (data.client.address) clientRows.push(["Adresse", data.client.address, clientRows.length % 2 === 0]);
-    if (data.subject) clientRows.push(["Objet", data.subject, clientRows.length % 2 === 0]);
-
-    for (const [label, val, shade] of clientRows) {
-      const h = 20;
-      if (shade) doc.rect(margin, y, 530, h).fillColor(COLORS.lightGray).fill();
-      doc.rect(margin, y, 530, h).strokeColor(COLORS.border).lineWidth(0.5).stroke();
-      doc.font("Helvetica-Bold").fontSize(8).fillColor(COLORS.navy).text(label, margin + 8, y + 6, { lineBreak: false, width: 130 });
-      doc.font("Helvetica").fontSize(8).fillColor(COLORS.darkGray).text(val, margin + 142, y + 6, { lineBreak: false, width: 380 });
-      y += h;
+    doc.font("Helvetica-Bold").fontSize(11).fillColor(C.ink)
+      .text(data.client.name, margin, y, { width: innerW, lineBreak: false });
+    y += 16;
+    doc.font("Helvetica").fontSize(9).fillColor(C.muted);
+    if (data.client.address) { doc.text(data.client.address, margin, y, { width: innerW, lineBreak: false }); y += 12; }
+    const contactBits: string[] = [];
+    if (data.client.email) contactBits.push(data.client.email);
+    if (data.client.phone) contactBits.push(data.client.phone);
+    if (contactBits.length) { doc.text(contactBits.join("  ·  "), margin, y, { width: innerW, lineBreak: false }); y += 12; }
+    if (data.subject) {
+      y += 6;
+      doc.font("Helvetica").fontSize(8).fillColor(C.faint).text("OBJET", margin, y, { lineBreak: false, characterSpacing: 0.8 });
+      y += 11;
+      doc.font("Helvetica").fontSize(10).fillColor(C.ink).text(data.subject, margin, y, { width: innerW });
+      y = doc.y;
     }
 
-    y += 14;
-
-    // ── LINES TABLE ───────────────────────────────────────────────────────────
-    doc.rect(margin, y, 530, 22).fillColor(COLORS.navy).fill();
-    doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.white).text("PRESTATIONS", margin + 10, y + 6, { lineBreak: false });
     y += 22;
 
-    // table header
+    // ── LINES TABLE ──────────────────────────────────────────────────────────
     const colDescX = margin;
-    const colQtyX = margin + 320;
-    const colPriceX = margin + 380;
-    const colTotalX = margin + 460;
+    const colQtyX = margin + innerW - 220;
+    const colPriceX = margin + innerW - 150;
+    const colTotalX = margin + innerW - 70;
 
-    doc.rect(margin, y, 530, 18).fillColor("#eef2f6").fill();
-    doc.rect(margin, y, 530, 18).strokeColor(COLORS.border).lineWidth(0.5).stroke();
-    doc.font("Helvetica-Bold").fontSize(8).fillColor(COLORS.navy);
-    doc.text("Description", colDescX + 8, y + 5, { lineBreak: false, width: 300 });
-    doc.text("Qté", colQtyX, y + 5, { lineBreak: false, width: 50, align: "right" });
-    doc.text("PU HT", colPriceX, y + 5, { lineBreak: false, width: 70, align: "right" });
-    doc.text("Total HT", colTotalX, y + 5, { lineBreak: false, width: 60, align: "right" });
-    y += 18;
-
-    let i = 0;
-    for (const line of data.lines) {
-      const lineTotal = line.quantity * line.unitPrice;
-      const descHeight = doc.heightOfString(line.description, { width: 300 });
-      const h = Math.max(20, descHeight + 8);
-
-      if (i % 2 === 1) doc.rect(margin, y, 530, h).fillColor(COLORS.lightGray).fill();
-      doc.rect(margin, y, 530, h).strokeColor(COLORS.border).lineWidth(0.5).stroke();
-
-      doc.font("Helvetica").fontSize(8).fillColor(COLORS.darkGray);
-      doc.text(line.description, colDescX + 8, y + 5, { width: 300 });
-      doc.text(String(line.quantity), colQtyX, y + 5, { lineBreak: false, width: 50, align: "right" });
-      doc.text(moneyFr(line.unitPrice), colPriceX, y + 5, { lineBreak: false, width: 70, align: "right" });
-      doc.font("Helvetica-Bold").text(moneyFr(lineTotal), colTotalX, y + 5, { lineBreak: false, width: 60, align: "right" });
-
-      y += h;
-      i++;
-    }
-
+    // header row
+    doc.font("Helvetica-Bold").fontSize(8).fillColor(C.faint).text("DESCRIPTION", colDescX, y, { lineBreak: false, characterSpacing: 0.6 });
+    doc.text("QTÉ", colQtyX, y, { lineBreak: false, width: 50, align: "right", characterSpacing: 0.6 });
+    doc.text("PU HT", colPriceX, y, { lineBreak: false, width: 60, align: "right", characterSpacing: 0.6 });
+    doc.text("TOTAL HT", colTotalX, y, { lineBreak: false, width: 70, align: "right", characterSpacing: 0.6 });
+    y += 14;
+    doc.moveTo(margin, y).lineTo(margin + innerW, y).strokeColor(C.rule).lineWidth(0.6).stroke();
     y += 8;
 
-    // ── TOTALS ────────────────────────────────────────────────────────────────
-    const totalHt = data.totalHt;
-    const totalsRows: Array<[string, string, boolean]> = [
-      ["Total HT (Auto-entrepreneur — TVA non applicable, art. 293 B du CGI)", moneyFr(totalHt), false],
-      ["TOTAL TTC", moneyFr(totalHt), true],
-    ];
-    if (data.type === "devis" && data.depositAmount && data.depositAmount > 0) {
-      totalsRows.push([`Acompte (${data.depositPercent ?? 30} %) à régler à la commande`, moneyFr(data.depositAmount), false]);
-      totalsRows.push(["Solde à la livraison finale", moneyFr(totalHt - data.depositAmount), false]);
-    }
-
-    for (const [label, val, bold] of totalsRows) {
-      const h = 22;
-      if (bold) doc.rect(margin, y, 530, h).fillColor("#D4F1FB").fill();
-      doc.rect(margin, y, 530, h).strokeColor(COLORS.border).lineWidth(0.5).stroke();
-      doc.font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(bold ? 10 : 8)
-        .fillColor(bold ? COLORS.navy : COLORS.darkGray)
-        .text(label, margin + 8, y + 7, { lineBreak: false, width: 380 });
-      doc.font("Helvetica-Bold").fontSize(bold ? 11 : 9).fillColor(bold ? COLORS.navy : COLORS.darkGray)
-        .text(val, margin + 380, y + 6, { lineBreak: false, width: 140, align: "right" });
-      y += h;
+    for (const line of data.lines) {
+      const lineTotal = line.quantity * line.unitPrice;
+      doc.font("Helvetica").fontSize(9.5).fillColor(C.ink);
+      const descHeight = doc.heightOfString(line.description, { width: colQtyX - colDescX - 12 });
+      doc.text(line.description, colDescX, y, { width: colQtyX - colDescX - 12 });
+      doc.font("Helvetica").fontSize(9.5).fillColor(C.muted);
+      doc.text(String(line.quantity), colQtyX, y, { lineBreak: false, width: 50, align: "right" });
+      doc.text(moneyFr(line.unitPrice), colPriceX, y, { lineBreak: false, width: 60, align: "right" });
+      doc.font("Helvetica-Bold").fillColor(C.ink).text(moneyFr(lineTotal), colTotalX, y, { lineBreak: false, width: 70, align: "right" });
+      y += Math.max(descHeight, 14) + 8;
+      doc.moveTo(margin, y - 2).lineTo(margin + innerW, y - 2).strokeColor(C.ruleSoft).lineWidth(0.4).stroke();
     }
 
     y += 14;
 
-    // ── PAYMENT INFO (facture) ──────────────────────────────────────────────
+    // ── TOTALS (right column) ────────────────────────────────────────────────
+    const totalsX = margin + innerW - 240;
+    const totalsW = 240;
+    const labelW = 150;
+    const valueX = totalsX + labelW;
+    const valueW = totalsW - labelW;
+
+    const drawRow = (label: string, value: string, bold = false, accent = false) => {
+      doc.font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(bold ? 10.5 : 9).fillColor(bold ? C.navy : C.muted)
+        .text(label, totalsX, y, { width: labelW, lineBreak: false });
+      doc.font("Helvetica-Bold").fontSize(bold ? 11.5 : 9.5).fillColor(bold ? C.navy : C.ink)
+        .text(value, valueX, y, { width: valueW, align: "right", lineBreak: false });
+      y += bold ? 22 : 16;
+      if (accent) {
+        doc.moveTo(totalsX, y - 6).lineTo(totalsX + totalsW, y - 6).strokeColor(C.navy).lineWidth(0.8).stroke();
+        y += 4;
+      }
+    };
+
+    drawRow("Total HT", moneyFr(data.totalHt));
+    drawRow("Total TTC", moneyFr(data.totalHt), true, true);
+    if (data.type === "devis" && data.depositAmount && data.depositAmount > 0) {
+      drawRow(`Acompte ${data.depositPercent ?? 30} % à la commande`, moneyFr(data.depositAmount));
+      drawRow("Solde à la livraison finale", moneyFr(data.totalHt - data.depositAmount));
+    }
+    doc.font("Helvetica-Oblique").fontSize(7.5).fillColor(C.faint)
+      .text("TVA non applicable, art. 293 B du CGI.", totalsX, y, { width: totalsW, align: "right", lineBreak: false });
+
+    y += 30;
+
+    // ── PAYMENT (facture only) ───────────────────────────────────────────────
     if (data.type === "facture") {
-      doc.rect(margin, y, 530, 22).fillColor(COLORS.navy).fill();
-      doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.white).text("RÈGLEMENT", margin + 10, y + 6, { lineBreak: false });
+      doc.font("Helvetica-Bold").fontSize(9).fillColor(C.navy)
+        .text("RÈGLEMENT", margin, y, { lineBreak: false, characterSpacing: 0.8 });
+      doc.moveTo(margin, y + 14).lineTo(margin + 60, y + 14).strokeColor(C.accent).lineWidth(0.8).stroke();
       y += 22;
-      doc.rect(margin, y, 530, 38).fillColor(COLORS.lightGray).fill();
-      doc.rect(margin, y, 530, 38).strokeColor(COLORS.border).lineWidth(0.5).stroke();
-      doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.darkGray);
+      doc.font("Helvetica").fontSize(9).fillColor(C.muted);
       const payText = data.paymentMethod
-        ? `Mode de règlement : ${data.paymentMethod}`
-        : "Mode de règlement : Virement bancaire (IBAN transmis sur demande via WhatsApp), PayPal ou carte bancaire.";
-      doc.text(payText, margin + 10, y + 8, { width: 510 });
-      doc.text("Coordonnées bancaires (RIB) communiquées uniquement par WhatsApp sécurisé : +33 6 61 95 64 95.", margin + 10, y + 22, { width: 510 });
-      y += 46;
+        ? `Mode de règlement : ${data.paymentMethod}.`
+        : "Mode de règlement : Virement bancaire (IBAN transmis sur demande), PayPal ou carte bancaire.";
+      doc.text(payText, margin, y, { width: innerW });
+      y = doc.y + 4;
+      doc.text(`Coordonnées bancaires (RIB) communiquées sur demande via WhatsApp sécurisé : ${COMPANY.phone}.`, margin, y, { width: innerW });
+      y = doc.y + 16;
     }
 
-    // ── NOTES ─────────────────────────────────────────────────────────────────
+    // ── NOTES ────────────────────────────────────────────────────────────────
     if (data.notes) {
-      doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.navy).text("Note :", margin, y, { lineBreak: false });
-      doc.font("Helvetica").fontSize(8).fillColor(COLORS.midGray).text(data.notes, margin + 35, y, { width: 495 });
-      y = doc.y + 10;
+      doc.font("Helvetica-Bold").fontSize(9).fillColor(C.navy)
+        .text("NOTE", margin, y, { lineBreak: false, characterSpacing: 0.8 });
+      doc.moveTo(margin, y + 14).lineTo(margin + 30, y + 14).strokeColor(C.accent).lineWidth(0.8).stroke();
+      y += 22;
+      doc.font("Helvetica").fontSize(9).fillColor(C.muted).text(data.notes, margin, y, { width: innerW });
+      doc.y = doc.y + 6;
+    } else {
+      doc.y = y;
     }
 
-    // ── FOOTER ────────────────────────────────────────────────────────────────
-    const footerGrad = doc.linearGradient(0, doc.page.height - 36, pageW, doc.page.height);
-    footerGrad.stop(0, COLORS.navy).stop(1, COLORS.cyan);
-    doc.rect(0, doc.page.height - 36, pageW, 36).fill(footerGrad);
-    doc.rect(0, doc.page.height - 39, pageW, 3).fillColor(COLORS.cyan).fill();
-    doc.font("Helvetica").fontSize(7).fillColor("rgba(255,255,255,0.65)")
-      .text("RÉDACTEUR MÉMOIRE · Babacar NDIAYE · Auto-entrepreneur · redaction@redacteurmemoire.com · +33 6 61 95 64 95",
-        0, doc.page.height - 24, { align: "center", width: pageW, lineBreak: false });
+    // ── SIGNATURES (devis) ───────────────────────────────────────────────────
+    drawSignatureBlock(doc, pageW, margin, { type: data.type, date: data.date });
+
+    // ── FOOTER on all pages ──────────────────────────────────────────────────
+    const range = doc.bufferedPageRange();
+    for (let i = 0; i < range.count; i++) {
+      doc.switchToPage(range.start + i);
+      drawFooter(doc, pageW, margin);
+    }
 
     doc.end();
   });
@@ -259,8 +329,8 @@ export function generateContractPdf(opts: {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "A4",
-      margins: { top: 56, bottom: 56, left: 56, right: 56 },
-      info: { Title: opts.title, Author: "Babacar NDIAYE — Rédacteur Mémoire" },
+      margins: { top: 110, bottom: 60, left: 56, right: 56 },
+      info: { Title: opts.title, Author: `${COMPANY.name} — ${COMPANY.brand}` },
     });
     const chunks: Buffer[] = [];
     doc.on("data", (c: Buffer) => chunks.push(c));
@@ -268,23 +338,21 @@ export function generateContractPdf(opts: {
     doc.on("error", reject);
 
     const pageW = 595;
-    // Top accent
-    doc.rect(0, 0, pageW, 6).fillColor(COLORS.navy).fill();
-    doc.rect(0, 6, pageW, 2).fillColor(COLORS.cyan).fill();
+    const margin = 56;
+    const innerW = pageW - margin * 2;
 
-    // Logo
-    const logoPath = path.join(IMAGES_DIR, "logo.png");
-    if (fs.existsSync(logoPath)) {
-      doc.image(logoPath, 56, 22, { height: 36, fit: [110, 36] });
-    }
-    doc.font("Helvetica-Bold").fontSize(10).fillColor(COLORS.navy)
-      .text("RÉDACTEUR MÉMOIRE — Babacar NDIAYE", 0, 28, { align: "right", width: pageW - 56 });
-    doc.font("Helvetica").fontSize(8).fillColor(COLORS.midGray)
-      .text("redaction@redacteurmemoire.com  ·  +33 6 61 95 64 95", 0, 42, { align: "right", width: pageW - 56 });
+    drawHeader(doc, pageW, margin);
 
-    doc.moveDown(4);
-    doc.x = 56;
-    doc.y = 84;
+    doc.x = margin;
+    doc.y = 124;
+
+    // Title
+    doc.font("Helvetica-Bold").fontSize(16).fillColor(C.navy)
+      .text(opts.title, { align: "center", width: innerW });
+    doc.moveDown(0.3);
+    doc.font("Helvetica").fontSize(9).fillColor(C.muted)
+      .text(`Fait le ${opts.date}`, { align: "center", width: innerW });
+    doc.moveDown(1.2);
 
     // Render markdown-ish content
     const lines = opts.contentMarkdown.split(/\r?\n/);
@@ -292,41 +360,75 @@ export function generateContractPdf(opts: {
       const line = raw.trimEnd();
       if (line.startsWith("## ")) {
         doc.moveDown(0.6);
-        doc.font("Helvetica-Bold").fontSize(15).fillColor(COLORS.navy).text(line.slice(3), { align: "center" });
-        doc.moveDown(0.4);
-        doc.rect(56, doc.y, pageW - 112, 1.2).fillColor(COLORS.cyan).fill();
+        doc.font("Helvetica-Bold").fontSize(13).fillColor(C.navy).text(line.slice(3));
+        doc.moveDown(0.2);
+        doc.moveTo(margin, doc.y).lineTo(margin + 40, doc.y).strokeColor(C.accent).lineWidth(0.8).stroke();
         doc.moveDown(0.6);
       } else if (line.startsWith("### ")) {
         doc.moveDown(0.5);
-        doc.font("Helvetica-Bold").fontSize(11).fillColor(COLORS.navy).text(line.slice(4));
+        doc.font("Helvetica-Bold").fontSize(10.5).fillColor(C.navy).text(line.slice(4));
         doc.moveDown(0.2);
       } else if (line.startsWith("- ") || line.startsWith("* ")) {
-        doc.font("Helvetica").fontSize(10).fillColor(COLORS.darkGray).text("•  " + line.slice(2), { indent: 12 });
+        doc.font("Helvetica").fontSize(10).fillColor(C.ink).text("•  " + line.slice(2), { indent: 12 });
       } else if (line.length === 0) {
         doc.moveDown(0.4);
       } else {
-        // simple bold support **xxx**
         const segments = line.split(/(\*\*[^*]+\*\*)/g);
-        let first = true;
         for (const seg of segments) {
           if (!seg) continue;
           const isBold = seg.startsWith("**") && seg.endsWith("**");
           const text = isBold ? seg.slice(2, -2) : seg;
-          doc.font(isBold ? "Helvetica-Bold" : "Helvetica").fontSize(10).fillColor(COLORS.darkGray);
+          doc.font(isBold ? "Helvetica-Bold" : "Helvetica").fontSize(10).fillColor(C.ink);
           doc.text(text, { continued: !(seg === segments[segments.length - 1]) });
-          first = false;
         }
         if (segments.length === 0) doc.text("");
       }
     }
 
-    // Footer page numbers
+    // Signatures
+    doc.moveDown(2);
+    if (doc.y > doc.page.height - 200) {
+      doc.addPage();
+      drawHeader(doc, pageW, margin);
+      doc.y = 124;
+    }
+    let y = doc.y;
+    doc.font("Helvetica-Bold").fontSize(10).fillColor(C.navy)
+      .text("Fait en deux exemplaires originaux", margin, y, { width: innerW, align: "center", lineBreak: false });
+    y += 24;
+    const colW = (innerW - 24) / 2;
+    // prestataire
+    doc.font("Helvetica-Bold").fontSize(9).fillColor(C.ink)
+      .text("Le prestataire", margin, y, { lineBreak: false, width: colW });
+    doc.font("Helvetica").fontSize(8.5).fillColor(C.muted)
+      .text(`${COMPANY.name}`, margin, y + 12, { lineBreak: false, width: colW })
+      .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 24, { lineBreak: false, width: colW });
+    doc.font("Helvetica-Oblique").fontSize(13).fillColor(C.navy)
+      .text(COMPANY.name, margin, y + 44, { lineBreak: false, width: colW });
+    doc.moveTo(margin, y + 76).lineTo(margin + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
+    doc.font("Helvetica").fontSize(7).fillColor(C.faint)
+      .text("Signature", margin, y + 80, { lineBreak: false, width: colW });
+
+    // client
+    const rx = margin + colW + 24;
+    doc.font("Helvetica-Bold").fontSize(9).fillColor(C.ink)
+      .text("Le client", rx, y, { lineBreak: false, width: colW });
+    doc.font("Helvetica").fontSize(8.5).fillColor(C.muted)
+      .text(`${opts.clientName}`, rx, y + 12, { lineBreak: false, width: colW })
+      .text("Mention manuscrite : « Lu et approuvé »", rx, y + 24, { lineBreak: false, width: colW })
+      .text("Date et lieu :", rx, y + 48, { lineBreak: false, width: colW });
+    doc.moveTo(rx, y + 76).lineTo(rx + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
+    doc.font("Helvetica").fontSize(7).fillColor(C.faint)
+      .text("Signature précédée de la mention", rx, y + 80, { lineBreak: false, width: colW });
+
+    // Footer + page numbers
     const range = doc.bufferedPageRange();
     for (let i = 0; i < range.count; i++) {
       doc.switchToPage(range.start + i);
-      doc.font("Helvetica").fontSize(8).fillColor(COLORS.midGray)
-        .text(`Page ${i + 1} / ${range.count}  ·  ${opts.title}  ·  ${opts.date}`,
-          56, doc.page.height - 36, { align: "center", width: pageW - 112, lineBreak: false });
+      drawFooter(doc, pageW, margin);
+      doc.font("Helvetica").fontSize(7).fillColor(C.faint)
+        .text(`Page ${i + 1} / ${range.count}`,
+          margin, doc.page.height - 30, { align: "right", width: innerW, lineBreak: false });
     }
 
     doc.end();
@@ -334,16 +436,14 @@ export function generateContractPdf(opts: {
 }
 
 export function buildNumber(prefix: "DEV" | "FAC"): string {
-  const now = new Date();
-  const yy = now.getFullYear().toString().slice(-2);
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  const dd = String(now.getDate()).padStart(2, "0");
-  const rnd = String(Math.floor(Math.random() * 900) + 100);
-  return `${prefix}${yy}${mm}${dd}-${rnd}`;
+  const d = new Date();
+  const yymmdd = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const rnd = Math.floor(100 + Math.random() * 900);
+  return `${prefix}${yymmdd}-${rnd}`;
 }
 
-export function fmtDateFr(d = new Date()): string {
-  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+export function fmtDateFr(d: Date = new Date()): string {
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
 }
 
 export function addDays(d: Date, days: number): Date {
