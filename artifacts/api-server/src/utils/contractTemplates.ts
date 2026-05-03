@@ -5,7 +5,9 @@ export interface ContractTemplate {
   systemPrompt: string;
 }
 
-const COMPANY = `Rédacteur Mémoire — Babacar NDIAYE
+const COMPANY = `Rédacteur Mémoire — Performance Consulting Groupe
+SIRET : 839 481 234 00019
+Adresse : Résidence IPANEMA, 3 Avenue de Toulouse, 66140 Canet-en-Roussillon
 Email : redaction@redacteurmemoire.com
 Téléphone / WhatsApp : +33 6 61 95 64 95
 Site : https://redacteurmemoire.com`;

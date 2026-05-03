@@ -21,7 +21,21 @@ export async function insertWithUniqueNumber<T>(
   throw lastErr ?? new Error("Impossible de générer un numéro unique.");
 }
 
-const IMAGES_DIR = path.resolve(process.cwd(), "artifacts/redacteurmemoire/public/images");
+// Resolve images relative to the workspace root, regardless of the cwd
+// from which the api-server is launched (pnpm filter scripts run from
+// the package dir). We walk up until we find the redacteurmemoire artifact.
+function resolveImagesDir(): string {
+  const candidates = [
+    path.resolve(process.cwd(), "artifacts/redacteurmemoire/public/images"),
+    path.resolve(process.cwd(), "../redacteurmemoire/public/images"),
+    path.resolve(process.cwd(), "../../artifacts/redacteurmemoire/public/images"),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return candidates[0]!;
+}
+const IMAGES_DIR = resolveImagesDir();
 
 const COMPANY = {
   brand: "Rédacteur Mémoire",
