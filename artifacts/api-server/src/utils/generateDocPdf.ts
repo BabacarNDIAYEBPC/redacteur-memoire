@@ -40,8 +40,9 @@ const IMAGES_DIR = resolveImagesDir();
 const COMPANY = {
   brand: "Rédacteur Mémoire",
   legal: "Performance Consulting Groupe",
-  status: "Auto-entrepreneur — TVA non applicable, art. 293 B du CGI",
-  siret: "839 481 234 00019",
+  status: "SAS — TVA intracommunautaire FR73913540944",
+  siret: "913 540 944 00018",
+  tva: "FR73913540944",
   address: "Résidence IPANEMA, 3 Avenue de Toulouse, 66140 Canet-en-Roussillon",
   phone: "+33 6 61 95 64 95",
   email: "redaction@redacteurmemoire.com",
@@ -108,14 +109,18 @@ function drawHeader(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
 }
 
 function drawFooter(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
+  // Disable bottom margin guard so text() at near-bottom doesn't auto-add pages.
+  const savedBottom = doc.page.margins.bottom;
+  doc.page.margins.bottom = 0;
   const y = doc.page.height - 44;
   doc.moveTo(margin, y).lineTo(pageW - margin, y).strokeColor(C.ruleSoft).lineWidth(0.8).stroke();
   doc.font("Helvetica").fontSize(7).fillColor(C.faint)
     .text(`${COMPANY.brand} · ${COMPANY.legal} · ${COMPANY.status}`,
       margin, y + 8, { width: pageW - margin * 2, align: "center", lineBreak: false });
   doc.fontSize(6.8).fillColor(C.faint)
-    .text(`SIRET ${COMPANY.siret} · ${COMPANY.address} · ${COMPANY.phone} · ${COMPANY.email} · ${COMPANY.web}`,
+    .text(`SIRET ${COMPANY.siret} · TVA ${COMPANY.tva} · ${COMPANY.address} · ${COMPANY.phone} · ${COMPANY.email}`,
       margin, y + 18, { width: pageW - margin * 2, align: "center", lineBreak: false });
+  doc.page.margins.bottom = savedBottom;
 }
 
 export function generateDocPdf(data: DocData): Promise<Buffer> {
@@ -248,7 +253,7 @@ export function generateDocPdf(data: DocData): Promise<Buffer> {
       drawRow("Solde à la livraison finale", moneyFr(data.totalHt - data.depositAmount));
     }
     doc.font("Helvetica-Oblique").fontSize(7.5).fillColor(C.faint)
-      .text("TVA non applicable, art. 293 B du CGI.", totalsX, y, { width: totalsW, align: "right", lineBreak: false });
+      .text(`TVA intracommunautaire ${COMPANY.tva}`, totalsX, y, { width: totalsW, align: "right", lineBreak: false });
 
     y += 30;
 

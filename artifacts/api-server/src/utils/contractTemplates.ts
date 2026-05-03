@@ -6,7 +6,8 @@ export interface ContractTemplate {
 }
 
 const COMPANY = `Rédacteur Mémoire — Performance Consulting Groupe
-SIRET : 839 481 234 00019
+SIRET : 913 540 944 00018
+TVA intracommunautaire : FR73913540944
 Adresse : Résidence IPANEMA, 3 Avenue de Toulouse, 66140 Canet-en-Roussillon
 Email : redaction@redacteurmemoire.com
 Téléphone / WhatsApp : +33 6 61 95 64 95
