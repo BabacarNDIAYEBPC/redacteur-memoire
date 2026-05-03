@@ -20,15 +20,12 @@ export function createTransporter() {
 export function emailBase(content: string): string {
   return `
     <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff;">
-      <div style="padding: 28px 36px 18px; border-bottom: 1px solid #ECEFF3;">
-        <p style="margin: 0; color: #0F2A3F; font-size: 15px; font-weight: 600; letter-spacing: 0.3px;">${SITE_NAME}</p>
-        <p style="margin: 2px 0 0; color: #9CA3AF; font-size: 11px;">redacteurmemoire.com</p>
-      </div>
-      <div style="padding: 28px 36px; color: #1F2937; font-size: 14px; line-height: 1.65;">
+      <div style="padding: 32px 36px; color: #1F2937; font-size: 14px; line-height: 1.65;">
         ${content}
       </div>
-      <div style="padding: 16px 36px 24px; border-top: 1px solid #ECEFF3; color: #9CA3AF; font-size: 11px; line-height: 1.5;">
+      <div style="padding: 16px 36px 24px; border-top: 1px solid #ECEFF3; color: #9CA3AF; font-size: 11px; line-height: 1.55;">
         © ${new Date().getFullYear()} Rédacteur Mémoire — Performance Consulting Groupe<br>
+        SIRET 913 540 944 00018 · TVA FR73913540944<br>
         ${COMPANY_PHONE} · <a href="mailto:${COMPANY_EMAIL}" style="color: #6B7280; text-decoration: none;">${COMPANY_EMAIL}</a>
       </div>
     </div>`;
