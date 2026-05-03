@@ -24,8 +24,8 @@ export async function insertWithUniqueNumber<T>(
 const IMAGES_DIR = path.resolve(process.cwd(), "artifacts/redacteurmemoire/public/images");
 
 const COMPANY = {
-  name: "Babacar NDIAYE",
   brand: "Rédacteur Mémoire",
+  legal: "Performance Consulting Groupe",
   status: "Auto-entrepreneur — TVA non applicable, art. 293 B du CGI",
   siret: "839 481 234 00019",
   address: "Résidence IPANEMA, 3 Avenue de Toulouse, 66140 Canet-en-Roussillon",
@@ -84,7 +84,7 @@ function drawHeader(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
   doc.font("Helvetica-Bold").fontSize(10).fillColor(C.navy)
     .text(COMPANY.brand.toUpperCase(), rightX, 38, { align: "right", width: rightW, lineBreak: false, characterSpacing: 1.2 });
   doc.font("Helvetica").fontSize(8.5).fillColor(C.muted)
-    .text(COMPANY.name, rightX, 52, { align: "right", width: rightW, lineBreak: false });
+    .text(COMPANY.legal, rightX, 52, { align: "right", width: rightW, lineBreak: false });
   doc.fontSize(7.5).fillColor(C.faint)
     .text(`${COMPANY.address}`, rightX, 64, { align: "right", width: rightW, lineBreak: false })
     .text(`${COMPANY.phone}  ·  ${COMPANY.email}`, rightX, 74, { align: "right", width: rightW, lineBreak: false });
@@ -97,7 +97,7 @@ function drawFooter(doc: PDFKit.PDFDocument, pageW: number, margin: number) {
   const y = doc.page.height - 44;
   doc.moveTo(margin, y).lineTo(pageW - margin, y).strokeColor(C.ruleSoft).lineWidth(0.8).stroke();
   doc.font("Helvetica").fontSize(7).fillColor(C.faint)
-    .text(`${COMPANY.brand} · ${COMPANY.name} · ${COMPANY.status}`,
+    .text(`${COMPANY.brand} · ${COMPANY.legal} · ${COMPANY.status}`,
       margin, y + 8, { width: pageW - margin * 2, align: "center", lineBreak: false });
   doc.fontSize(6.8).fillColor(C.faint)
     .text(`SIRET ${COMPANY.siret} · ${COMPANY.address} · ${COMPANY.phone} · ${COMPANY.email} · ${COMPANY.web}`,
@@ -122,10 +122,9 @@ function drawSignatureBlock(doc: PDFKit.PDFDocument, pageW: number, margin: numb
   doc.font("Helvetica-Bold").fontSize(8.5).fillColor(C.ink)
     .text("Le prestataire", margin, y, { lineBreak: false, width: colW });
   doc.font("Helvetica").fontSize(8).fillColor(C.muted)
-    .text(`${COMPANY.name}`, margin, y + 12, { lineBreak: false, width: colW })
-    .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 24, { lineBreak: false, width: colW });
-  doc.font("Helvetica-Oblique").fontSize(13).fillColor(C.navy)
-    .text(COMPANY.name, margin, y + 44, { lineBreak: false, width: colW });
+    .text(COMPANY.brand, margin, y + 12, { lineBreak: false, width: colW })
+    .text(COMPANY.legal, margin, y + 24, { lineBreak: false, width: colW })
+    .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 36, { lineBreak: false, width: colW });
   doc.moveTo(margin, y + 76).lineTo(margin + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
   doc.font("Helvetica").fontSize(7).fillColor(C.faint)
     .text("Signature", margin, y + 80, { lineBreak: false, width: colW });
@@ -153,7 +152,7 @@ export function generateDocPdf(data: DocData): Promise<Buffer> {
       margins: { top: 110, bottom: 60, left: 48, right: 48 },
       info: {
         Title: `${data.type === "devis" ? "Devis" : "Facture"} ${data.number} - ${data.client.name}`,
-        Author: `${COMPANY.name} — ${COMPANY.brand}`,
+        Author: `${COMPANY.brand} — ${COMPANY.legal}`,
         Creator: `${COMPANY.brand} Admin`,
       },
     });
@@ -333,7 +332,7 @@ export function generateContractPdf(opts: {
     const doc = new PDFDocument({
       size: "A4",
       margins: { top: 110, bottom: 60, left: 56, right: 56 },
-      info: { Title: opts.title, Author: `${COMPANY.name} — ${COMPANY.brand}` },
+      info: { Title: opts.title, Author: `${COMPANY.brand} — ${COMPANY.legal}` },
     });
     const chunks: Buffer[] = [];
     doc.on("data", (c: Buffer) => chunks.push(c));
@@ -404,10 +403,9 @@ export function generateContractPdf(opts: {
     doc.font("Helvetica-Bold").fontSize(9).fillColor(C.ink)
       .text("Le prestataire", margin, y, { lineBreak: false, width: colW });
     doc.font("Helvetica").fontSize(8.5).fillColor(C.muted)
-      .text(`${COMPANY.name}`, margin, y + 12, { lineBreak: false, width: colW })
-      .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 24, { lineBreak: false, width: colW });
-    doc.font("Helvetica-Oblique").fontSize(13).fillColor(C.navy)
-      .text(COMPANY.name, margin, y + 44, { lineBreak: false, width: colW });
+      .text(COMPANY.brand, margin, y + 12, { lineBreak: false, width: colW })
+      .text(COMPANY.legal, margin, y + 24, { lineBreak: false, width: colW })
+      .text(`Fait à Canet-en-Roussillon, le ${opts.date}`, margin, y + 36, { lineBreak: false, width: colW });
     doc.moveTo(margin, y + 76).lineTo(margin + colW - 8, y + 76).strokeColor(C.rule).lineWidth(0.6).stroke();
     doc.font("Helvetica").fontSize(7).fillColor(C.faint)
       .text("Signature", margin, y + 80, { lineBreak: false, width: colW });

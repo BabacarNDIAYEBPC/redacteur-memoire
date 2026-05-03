@@ -19,17 +19,17 @@ export function createTransporter() {
 
 export function emailBase(content: string): string {
   return `
-    <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #f8f9fa;">
-      <div style="background: linear-gradient(135deg, #0277BD 0%, #29D5F8 100%); padding: 32px 40px; border-radius: 16px 16px 0 0; text-align: center;">
-        <p style="color: #ffffff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; opacity: 0.85;">Service académique d'excellence</p>
-        <h1 style="color: #fff; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px;">${SITE_NAME}</h1>
-        <p style="color: rgba(255,255,255,0.7); font-size: 12px; margin: 6px 0 0;">redacteurmemoire.com · Babacar NDIAYE</p>
+    <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff;">
+      <div style="padding: 28px 36px 18px; border-bottom: 1px solid #ECEFF3;">
+        <p style="margin: 0; color: #0F2A3F; font-size: 15px; font-weight: 600; letter-spacing: 0.3px;">${SITE_NAME}</p>
+        <p style="margin: 2px 0 0; color: #9CA3AF; font-size: 11px;">redacteurmemoire.com</p>
       </div>
-      <div style="background: #fff; padding: 36px 40px; border-left: 1px solid #e8ecf0; border-right: 1px solid #e8ecf0;">
+      <div style="padding: 28px 36px; color: #1F2937; font-size: 14px; line-height: 1.65;">
         ${content}
       </div>
-      <div style="background: #0277BD; padding: 20px 40px; border-radius: 0 0 16px 16px; text-align: center;">
-        <p style="color: rgba(255,255,255,0.6); font-size: 11px; margin: 0;">© ${new Date().getFullYear()} ${SITE_NAME} · ${COMPANY_PHONE} · <a href="mailto:${COMPANY_EMAIL}" style="color: #29D5F8; text-decoration: none;">${COMPANY_EMAIL}</a></p>
+      <div style="padding: 16px 36px 24px; border-top: 1px solid #ECEFF3; color: #9CA3AF; font-size: 11px; line-height: 1.5;">
+        © ${new Date().getFullYear()} Rédacteur Mémoire — Performance Consulting Groupe<br>
+        ${COMPANY_PHONE} · <a href="mailto:${COMPANY_EMAIL}" style="color: #6B7280; text-decoration: none;">${COMPANY_EMAIL}</a>
       </div>
     </div>`;
 }

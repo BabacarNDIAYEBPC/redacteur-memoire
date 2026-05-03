@@ -156,16 +156,17 @@ router.post("/admin/devis/:id/email", async (req, res) => {
 
   const transporter = createTransporter();
   const html = emailBase(`
-    <h2 style="color: #0277BD; margin: 0 0 8px;">Bonjour ${row.clientName.split(" ")[0]},</h2>
-    <p style="color: #374151; font-size: 14px; line-height: 1.7;">
-      Veuillez trouver ci-joint votre <strong>devis n° ${row.number}</strong> pour la prestation${row.subject ? ` « ${row.subject} »` : ""}.
+    <p style="margin: 0 0 14px; color: #1F2937;">Bonjour ${row.clientName.split(" ")[0]},</p>
+    <p style="margin: 0 0 14px;">
+      Veuillez trouver ci-joint votre devis <strong>n° ${row.number}</strong>${row.subject ? ` pour la prestation « ${row.subject} »` : ""}.
     </p>
-    ${customMsg ? `<div style="background:#f8f9fa;border-left:4px solid #0277BD;padding:14px 18px;border-radius:8px;color:#374151;font-size:14px;line-height:1.6;margin:16px 0;">${customMsg.replace(/\n/g, "<br>")}</div>` : ""}
-    <p style="color:#374151;font-size:14px;line-height:1.7;">
-      Total : <strong>${totalHt.toFixed(2)} €</strong> — Acompte de validation : <strong>${depositAmount.toFixed(2)} € (${Number(row.depositPercent)} %)</strong>.<br>
+    ${customMsg ? `<div style="border-left: 2px solid #1E6FA8; padding: 8px 14px; margin: 14px 0; color: #4B5563; font-size: 13.5px;">${customMsg.replace(/\n/g, "<br>")}</div>` : ""}
+    <p style="margin: 0 0 14px;">
+      Montant : <strong>${totalHt.toFixed(2)} €</strong> — Acompte de validation : <strong>${depositAmount.toFixed(2)} € (${Number(row.depositPercent)} %)</strong>.<br>
       Devis valable ${row.validityDays} jours.
     </p>
-    <p style="color:#374151;font-size:14px;">À votre disposition pour toute question.<br><br>Cordialement,<br><strong>Babacar NDIAYE</strong><br>Rédacteur Mémoire</p>
+    <p style="margin: 0 0 8px;">Nous restons à votre disposition pour toute question.</p>
+    <p style="margin: 18px 0 0; color: #1F2937;">Cordialement,<br>L'équipe Rédacteur Mémoire</p>
   `);
 
   await sendEmail(transporter, {
