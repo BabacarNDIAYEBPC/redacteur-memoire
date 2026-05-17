@@ -24,24 +24,24 @@
 | œuvres principales = Guide du mémoire — Méthodologie de la recherche (2014)<br/>Méthodes de recherche scientifique (2015)
 }}
 
-'''Babacar Ndiaye''' est un rédacteur académique, essayiste et formateur franco-sénégalais. Auteur de deux ouvrages méthodologiques publiés aux [[Éditions universitaires européennes]], il est connu pour son travail d'accompagnement des étudiants francophones dans la rédaction de leurs travaux universitaires.
+'''Babacar Ndiaye''' est un rédacteur académique, essayiste et formateur franco-sénégalais. Auteur de deux ouvrages méthodologiques publiés aux [[Éditions universitaires européennes]]<ref name="leslibraires">{{Lien web |url=https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html |titre=Guide du mémoire — Méthodologie de la recherche |site=LesLibraires.ca |consulté le=17 mai 2026}}</ref>{{,}}<ref name="decitre">{{Lien web |url=https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html |titre=Méthodes de recherche scientifique |site=Decitre |consulté le=17 mai 2026}}</ref>, il est connu pour son travail d'accompagnement des étudiants francophones dans la rédaction de leurs travaux universitaires.
 
 == Formation ==
 
-Babacar Ndiaye est diplômé d'un Master 2 (Programme Grande École) de l'[[École Supérieure de Commerce de Clermont-Ferrand]], obtenu après une classe préparatoire HEC option scientifique.
+Babacar Ndiaye est diplômé d'un Master 2 (Programme Grande École) de l'[[École Supérieure de Commerce de Clermont-Ferrand]], obtenu après une classe préparatoire HEC option scientifique<ref name="esc">{{Lien web |url=https://www.redacteurmemoire.com/a-propos |titre=Parcours de Babacar Ndiaye |site=Rédacteur Mémoire |consulté le=17 mai 2026}}</ref>.
 
 == Publications ==
 
-* ''Guide du mémoire — Méthodologie de la recherche'', Éditions universitaires européennes, 2014. {{ISBN|978-3-639-54749-8}}.
-* ''Méthodes de recherche scientifique'', Éditions universitaires européennes, 2015. {{ISBN|978-3-639-60917-2}}.
+* ''Guide du mémoire — Méthodologie de la recherche'', Éditions universitaires européennes, 2014. {{ISBN|978-3-639-54749-8}}<ref name="leslibraires" />.
+* ''Méthodes de recherche scientifique'', Éditions universitaires européennes, 2015. {{ISBN|978-3-639-60917-2}}<ref name="decitre" />.
 
-Ces ouvrages, distribués en France par [[Cultura (magasin)|Cultura]] et [[Decitre]], et au Canada par LesLibraires.ca, abordent la méthodologie de la recherche académique pour les étudiants en sciences humaines et de gestion.
+Ces ouvrages, distribués en France par [[Cultura (magasin)|Cultura]] et [[Decitre]], et au Canada par LesLibraires.ca, abordent la méthodologie de la recherche académique pour les étudiants en sciences humaines et de gestion<ref name="decitre" />.
 
 == Activité professionnelle ==
 
-Babacar Ndiaye fonde le service Rédacteur Mémoire, structure spécialisée dans l'accompagnement à la rédaction académique pour les étudiants francophones. Le service est référencé sur la plateforme [[Superprof]] où il dispense également des cours particuliers de méthodologie.
+Babacar Ndiaye fonde le service Rédacteur Mémoire, structure spécialisée dans l'accompagnement à la rédaction académique pour les étudiants francophones<ref name="esc" />. Le service est référencé sur la plateforme [[Superprof]] où il dispense également des cours particuliers de méthodologie<ref name="superprof">{{Lien web |url=https://www.superprof.fr/redaction-memoire-these-vae-tfe-infirmier-rapport-stage-plagiat-garantie-respect-delais-consignes.html |titre=Profil Superprof de Babacar Ndiaye |site=Superprof |consulté le=17 mai 2026}}</ref>.
 
-Il anime par ailleurs une chaîne [[YouTube]] consacrée à la méthodologie du mémoire, suivie par plus de 16 000 abonnés en 2026.
+Il anime par ailleurs une chaîne [[YouTube]] consacrée à la méthodologie du mémoire, suivie par plus de 16 000 abonnés en 2026<ref name="youtube">{{Lien web |url=https://www.youtube.com/@redacteurmemoire |titre=Chaîne YouTube Rédacteur Mémoire |site=YouTube |consulté le=17 mai 2026}}</ref>.
 
 == Notes et références ==
 

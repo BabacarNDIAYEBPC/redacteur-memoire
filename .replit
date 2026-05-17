@@ -72,27 +72,3 @@ ADMIN_SESSION_SECRET = "d8e2bdc6e600bd725c7f298f5bffc5f83da4cedf33d45833b84e448b
 
 [nix]
 channel = "stable-25_05"
-
-[[ports]]
-localPort = 8080
-externalPort = 8080
-
-[[ports]]
-localPort = 8081
-externalPort = 8081
-
-[[ports]]
-localPort = 8082
-externalPort = 3000
-
-[[ports]]
-localPort = 22872
-externalPort = 3001
-
-[[ports]]
-localPort = 25893
-externalPort = 80
-
-[[ports]]
-localPort = 25894
-externalPort = 3002

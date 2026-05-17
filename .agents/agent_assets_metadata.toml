@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "PA3ZynCaCCy-N0su1W8zP"
+uri = "file://attached_assets/WIKIPEDIA_BROUILLON.md"
+type = "text"
+title = "Brouillon Wikipédia — Babacar Ndiaye (avec stratégie de soumission)"
