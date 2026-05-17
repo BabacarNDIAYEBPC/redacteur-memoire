@@ -165,39 +165,33 @@ const written = [
   writeUrlset("sitemap-blog.xml", phase5Blog),
 ];
 
-// ─── Flat sitemap.xml ─────────────────────────────────────────────────────
-// We expose a SINGLE flat sitemap at /sitemap.xml so Google Search Console
-// (and any other crawler) can ingest every URL in one pass — no sitemap index,
-// no second-level fetch. The per-bucket child sitemaps stay available for
-// targeted Bing/Yandex submissions or manual audits.
-const allEntries: UrlEntry[] = [
-  ...staticEntries,
-  ...phase1Fr,
-  ...phase1En,
-  ...phase2,
-  ...phase3,
-  ...phase4,
-  ...phase5Blog,
-];
-writeUrlset("sitemap.xml", allEntries);
-
-// ─── Backup: also write a sitemap-index.xml referencing the buckets ───────
+// ─── Sitemap index at /sitemap.xml (proven to work with Google) ───────────
+// We keep the index format because Google Search Console successfully ingested
+// it and discovered all 5946 URLs after ~15 min. The flat variant is also
+// written to sitemap-flat.xml as a fallback.
 let idx = '<?xml version="1.0" encoding="UTF-8"?>\n';
 idx += '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 for (const w of written) {
   idx += `  <sitemap><loc>${SITE}/${w.file}</loc><lastmod>${today}</lastmod></sitemap>\n`;
 }
 idx += "</sitemapindex>\n";
-const idxPath = resolve(__dirname, "..", "public", "sitemap-index.xml");
-writeFileSync(idxPath, idx, "utf8");
+const indexPath = resolve(__dirname, "..", "public", "sitemap.xml");
+writeFileSync(indexPath, idx, "utf8");
+
+// Optional flat fallback
+const allEntries: UrlEntry[] = [
+  ...staticEntries, ...phase1Fr, ...phase1En, ...phase2, ...phase3, ...phase4, ...phase5Blog,
+];
+writeUrlset("sitemap-flat.xml", allEntries);
 
 // ─── Summary ──────────────────────────────────────────────────────────────
 const total = allEntries.length;
 console.log("─────────────────────────────────────────────");
-console.log(" Sitemaps written");
+console.log(" Sitemap index written (proven to work with Google)");
 console.log("─────────────────────────────────────────────");
-console.log(`  sitemap.xml (FLAT)           ${String(total).padStart(6)} URLs  ← submit this to Google`);
+console.log(`  sitemap.xml (INDEX)        ← submit this to Google`);
 for (const w of written) console.log(`  ${w.file.padEnd(28)} ${String(w.count).padStart(6)} URLs`);
-console.log(`  sitemap-index.xml             (index of buckets, optional)`);
+console.log(`  sitemap-flat.xml             ${String(total).padStart(6)} URLs  (fallback, single file)`);
 console.log("─────────────────────────────────────────────");
 console.log(`  TOTAL UNIQUE URLs            ${String(total).padStart(6)}`);
+console.log(`  Index: ${indexPath}`);
