@@ -99,51 +99,49 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
     <Layout>
       <Breadcrumbs crumbs={crumbs} />
       {/* HERO */}
-      <section className="pt-12 md:pt-16 pb-12 md:pb-16 bg-primary text-white relative overflow-hidden">
-        <div className="absolute right-0 top-0 opacity-10 pointer-events-none hidden md:block">
-          <BookOpen className="w-96 h-96 -translate-y-20 translate-x-20" />
+      <section className="pt-8 md:pt-10 pb-8 md:pb-10 bg-primary text-white relative overflow-hidden">
+        <div className="absolute right-0 top-0 opacity-[0.07] pointer-events-none hidden md:block">
+          <BookOpen className="w-72 h-72 -translate-y-10 translate-x-10" />
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="text-5xl md:text-7xl mb-4">
-            {flag}
-          </motion.div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs uppercase tracking-wider mb-4"
+            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs uppercase tracking-wider mb-3"
           >
-            <MapPin size={14} />
+            <span className="text-base leading-none">{flag}</span>
+            <MapPin size={12} />
             <span>{locLabel}</span>
           </motion.div>
           <motion.h1
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-bold mb-4 md:mb-6 leading-tight"
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+            className="!text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-3 md:mb-4 leading-tight max-w-4xl"
           >
             {c.h1}
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
-            className="text-base md:text-xl text-white/80 max-w-2xl mx-auto"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
+            className="text-sm md:text-base lg:text-lg text-white/75 max-w-2xl mb-5 md:mb-6"
           >
             {service.tagline}
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-            className="mt-6 md:mt-8 flex flex-col sm:flex-row justify-center gap-4"
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
+            className="flex flex-col sm:flex-row gap-3"
           >
             <Link
               href={contactPath}
-              className="px-6 md:px-8 py-4 rounded-xl bg-secondary text-primary font-bold text-base md:text-lg text-center hover:bg-white hover:shadow-xl hover:shadow-secondary/20 transition-all duration-300 flex items-center justify-center gap-2 group"
+              className="px-5 md:px-6 py-3 rounded-lg bg-secondary text-primary font-semibold text-sm md:text-base text-center hover:bg-white hover:shadow-lg hover:shadow-secondary/20 transition-all duration-300 flex items-center justify-center gap-2 group"
             >
               {tr("Demander un devis gratuit", "Request a free quote")}
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 md:px-8 py-4 rounded-xl border-2 border-white/30 text-white font-bold text-base md:text-lg text-center hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2"
+              className="px-5 md:px-6 py-3 rounded-lg border border-white/30 text-white font-semibold text-sm md:text-base text-center hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2"
             >
-              <MessageCircle size={20} />
+              <MessageCircle size={18} />
               WhatsApp
             </a>
           </motion.div>
