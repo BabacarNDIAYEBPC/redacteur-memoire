@@ -77,13 +77,71 @@ const services = [
 export function Home() {
   applySEO("Rédacteur Mémoire - Aide Rédaction Mémoire, Thèse, VAE | Expert Académique Francophone", "Service professionnel d'aide à la rédaction de mémoires, thèses et travaux académiques. France, Belgique, Suisse, Canada, Afrique. Zéro plagiat, confidentialité garantie. Devis gratuit sous 24h.", "/");
 
-  applyStructuredData({
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Rédacteur Mémoire",
-    "url": "https://www.redacteurmemoire.com",
-    "description": "Service professionnel d'aide à la rédaction de mémoires, thèses, VAE et travaux académiques pour étudiants francophones. France, Belgique, Suisse, Luxembourg, Canada, USA, Monaco, Andorre, Guadeloupe, Martinique, Guyane, Côte d'Ivoire, Mali, Guinée."
-  });
+  applyStructuredData([
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Rédacteur Mémoire",
+      "url": "https://www.redacteurmemoire.com",
+      "description": "Service professionnel d'aide à la rédaction de mémoires, thèses, VAE et travaux académiques pour étudiants francophones. France, Belgique, Suisse, Luxembourg, Canada, USA, Monaco, Andorre, Guadeloupe, Martinique, Guyane, Côte d'Ivoire, Mali, Guinée.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.redacteurmemoire.com/blog?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.redacteurmemoire.com/#organization",
+      "name": "Rédacteur Mémoire",
+      "url": "https://www.redacteurmemoire.com",
+      "logo": "https://www.redacteurmemoire.com/opengraph.jpg",
+      "image": "https://www.redacteurmemoire.com/opengraph.jpg",
+      "telephone": "+33661956495",
+      "email": "redaction@redacteurmemoire.com",
+      "priceRange": "€€",
+      "description": "Service professionnel d'aide à la rédaction de mémoires, thèses, VAE et travaux académiques. 30€ par page. 500+ étudiants accompagnés depuis 2015.",
+      "areaServed": [
+        { "@type": "Country", "name": "France" },
+        { "@type": "Country", "name": "Belgique" },
+        { "@type": "Country", "name": "Suisse" },
+        { "@type": "Country", "name": "Luxembourg" },
+        { "@type": "Country", "name": "Canada" },
+        { "@type": "Country", "name": "Côte d'Ivoire" },
+        { "@type": "Country", "name": "Sénégal" }
+      ],
+      "sameAs": [
+        "https://share.google/z1XTitWV05ptcNxLu",
+        "https://www.facebook.com/RedacteurMemoire",
+        "https://www.youtube.com/@redacteurmemoire",
+        "https://www.superprof.fr"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "152",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "founder": {
+        "@type": "Person",
+        "@id": "https://www.redacteurmemoire.com/#founder",
+        "name": "Rédacteur Mémoire",
+        "jobTitle": "Rédacteur académique, auteur publié",
+        "description": "Expert en rédaction académique et auteur publié chez Éditions Européennes, ouvrages distribués notamment chez Cultura.",
+        "knowsAbout": [
+          "Rédaction de mémoire",
+          "Rédaction de thèse",
+          "Méthodologie de recherche",
+          "Aide VAE",
+          "Correction académique",
+          "Statistiques appliquées"
+        ],
+        "worksFor": { "@id": "https://www.redacteurmemoire.com/#organization" }
+      }
+    }
+  ]);
 
   const { toast } = useToast();
   const [quickForm, setQuickForm] = useState({ name: "", email: "", phone: "", pages: "", service: "", message: "" });
@@ -362,13 +420,30 @@ export function Home() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Plus de 500 étudiants accompagnés — voici leurs témoignages vérifiés sur Superprof.
             </p>
-            <div className="flex items-center justify-center gap-2 mt-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-6 h-6 fill-secondary text-secondary" />
-              ))}
-              <span className="text-lg font-bold text-primary ml-2">4.9 / 5</span>
-              <span className="text-muted-foreground text-sm ml-1">sur Superprof</span>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mt-4">
+              <a
+                href="https://share.google/z1XTitWV05ptcNxLu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+              >
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />
+                ))}
+                <span className="text-base font-bold text-primary ml-1">4,8 / 5</span>
+                <span className="text-muted-foreground text-sm">— 152 avis Google</span>
+              </a>
+              <div className="flex items-center gap-2">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />
+                ))}
+                <span className="text-base font-bold text-primary ml-1">4,9 / 5</span>
+                <span className="text-muted-foreground text-sm">sur Superprof</span>
+              </div>
             </div>
+            <p className="text-sm text-muted-foreground mt-3 italic">
+              Auteur publié chez Éditions Européennes — ouvrages disponibles chez Cultura.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
