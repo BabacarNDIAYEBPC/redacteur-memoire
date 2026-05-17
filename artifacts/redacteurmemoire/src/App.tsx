@@ -7,6 +7,7 @@ import { Home } from "./pages/Home";
 import { Services } from "./pages/Services";
 import { Tarifs } from "./pages/Tarifs";
 import { About } from "./pages/About";
+import { GuideMemoireMaster } from "./pages/GuideMemoireMaster";
 import { Temoignages } from "./pages/Temoignages";
 import { Comparatif } from "./pages/Comparatif";
 import { Glossaire } from "./pages/Glossaire";
@@ -72,6 +73,7 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/tarifs" component={Tarifs} />
       <Route path="/a-propos" component={About} />
+      <Route path="/guide-memoire-master" component={GuideMemoireMaster} />
       <Route path="/temoignages" component={Temoignages} />
       <Route path="/pourquoi-nous-choisir" component={Comparatif} />
       <Route path="/glossaire" component={Glossaire} />

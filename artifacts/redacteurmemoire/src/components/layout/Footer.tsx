@@ -90,14 +90,22 @@ export function Footer() {
           <div>
             <h3 className="font-display font-semibold text-lg mb-6 text-white">Liens Rapides</h3>
             <ul className="space-y-3">
-              {["Accueil", "Services", "Tarifs", "À Propos", "Blog", "Contact"].map((item) => (
-                <li key={item}>
+              {[
+                { name: "Accueil", path: "/" },
+                { name: "Guide du mémoire de Master", path: "/guide-memoire-master" },
+                { name: "Services", path: "/services" },
+                { name: "Tarifs", path: "/tarifs" },
+                { name: "À Propos", path: "/a-propos" },
+                { name: "Blog", path: "/blog" },
+                { name: "Contact", path: "/contact" },
+              ].map((item) => (
+                <li key={item.name}>
                   <Link 
-                    href={item === "Accueil" ? "/" : `/${item.toLowerCase().replace("à ", "a-").replace(" ", "-")}`}
+                    href={item.path}
                     className="text-white/70 hover:text-secondary transition-colors flex items-center gap-2 text-sm group"
                   >
                     <ArrowRight size={14} className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300" />
-                    {item}
+                    {item.name}
                   </Link>
                 </li>
               ))}
