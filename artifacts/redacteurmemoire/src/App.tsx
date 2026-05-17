@@ -47,6 +47,7 @@ import { RedactionGuinee } from "./pages/geo/RedactionGuinee";
 import { RedactionMali } from "./pages/geo/RedactionMali";
 import { RedactionUSA } from "./pages/geo/RedactionUSA";
 import { RedactionMonaco } from "./pages/geo/RedactionMonaco";
+import { ServiceLocationPage } from "./pages/seo/ServiceLocationPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -108,6 +109,22 @@ function Router() {
       <Route path="/redaction-memoire-mali" component={RedactionMali} />
       <Route path="/redaction-memoire-usa" component={RedactionUSA} />
       <Route path="/redaction-memoire-monaco" component={RedactionMonaco} />
+
+      {/* SEO programmatic matrix — FR */}
+      <Route path="/services/:service/:country/:city">
+        {() => <ServiceLocationPage lang="fr" />}
+      </Route>
+      <Route path="/services/:service/:country">
+        {() => <ServiceLocationPage lang="fr" />}
+      </Route>
+
+      {/* SEO programmatic matrix — EN */}
+      <Route path="/en/services/:service/:country/:city">
+        {() => <ServiceLocationPage lang="en" />}
+      </Route>
+      <Route path="/en/services/:service/:country">
+        {() => <ServiceLocationPage lang="en" />}
+      </Route>
 
       <Route component={NotFound} />
     </Switch>

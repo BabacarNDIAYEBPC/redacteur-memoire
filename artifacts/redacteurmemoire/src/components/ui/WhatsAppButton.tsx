@@ -1,10 +1,14 @@
 import { MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
+import { buildWhatsAppUrl, detectLangFromPath } from "@/lib/whatsapp";
 
 export function WhatsAppButton() {
-  // Placeholder number - user will update later
-  const phoneNumber = "33661956495"; 
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=Bonjour,%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20services%20de%20r%C3%A9daction.`;
+  const [location] = useLocation();
+  const lang = detectLangFromPath(location);
+  const whatsappUrl = buildWhatsAppUrl({ lang });
+  const tooltip = lang === "en" ? "Chat with us on WhatsApp!" : "Discutons sur WhatsApp !";
+  const aria = lang === "en" ? "Contact us on WhatsApp" : "Contactez-nous sur WhatsApp";
 
   return (
     <motion.a
@@ -15,16 +19,12 @@ export function WhatsAppButton() {
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1, type: "spring" }}
-      aria-label="Contactez-nous sur WhatsApp"
+      aria-label={aria}
     >
       <MessageCircle size={32} className="group-hover:scale-110 transition-transform" />
-      
-      {/* Tooltip */}
       <span className="absolute right-full mr-4 bg-white text-gray-800 text-sm font-medium px-3 py-2 rounded-lg shadow-md whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 border border-gray-100">
-        Discutons sur WhatsApp !
+        {tooltip}
       </span>
-      
-      {/* Ping animation */}
       <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-30 animate-ping" style={{ animationDuration: '3s' }}></span>
     </motion.a>
   );
