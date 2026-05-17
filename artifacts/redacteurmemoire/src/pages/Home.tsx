@@ -769,7 +769,7 @@ export function Home() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <p className="text-muted-foreground mb-6 leading-relaxed text-center md:text-left">
-                Rédacteur académique passionné depuis plus de 4 ans, j'accompagne les étudiants francophones dans la réussite de leurs mémoires, thèses, VAE, TFE et rapports de stage. Auteur de deux ouvrages méthodologiques publiés, je mets mon expertise au service de votre projet.
+                Rédacteur académique passionné depuis plus de 8 ans, j'accompagne les étudiants francophones dans la réussite de leurs mémoires, thèses, VAE, TFE et rapports de stage. Auteur de deux ouvrages méthodologiques publiés, je mets mon expertise au service de votre projet.
               </p>
 
               {/* Parcours en puces */}
@@ -791,7 +791,7 @@ export function Home() {
               {/* 3 stats clés */}
               <div className="grid grid-cols-3 gap-3 mb-7">
                 <div className="text-center p-3 rounded-xl bg-primary/5 border border-primary/10">
-                  <div className="text-2xl md:text-3xl font-display font-bold text-primary">4+</div>
+                  <div className="text-2xl md:text-3xl font-display font-bold text-primary">8+</div>
                   <div className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-1">Années d'expertise</div>
                 </div>
                 <div className="text-center p-3 rounded-xl bg-secondary/5 border border-secondary/20">

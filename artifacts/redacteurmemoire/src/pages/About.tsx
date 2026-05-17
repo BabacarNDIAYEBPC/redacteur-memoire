@@ -55,7 +55,7 @@ export function About() {
                   </div>
                 </div>
                 <div className="absolute -bottom-5 -right-5 z-20 bg-secondary text-primary font-bold px-4 py-2 rounded-xl shadow-lg text-sm">
-                  +4 ans d'expérience
+                  +8 ans d'expérience
                 </div>
               </div>
               <div className="mt-12 flex items-center gap-4">
@@ -99,7 +99,7 @@ export function About() {
                 {[
                   {
                     q: "Depuis combien de temps exercez-vous ce métier ?",
-                    a: "Je fais ce métier de rédacteur depuis bientôt 4 ans, avec plus de 500 travaux réalisés et des centaines d'étudiants accompagnés jusqu'à la soutenance."
+                    a: "Je fais ce métier de rédacteur depuis bientôt 8 ans, avec plus de 500 travaux réalisés et des centaines d'étudiants accompagnés jusqu'à la soutenance."
                   },
                   {
                     q: "Quels types de mémoires rédigez-vous ?",
@@ -179,7 +179,7 @@ export function About() {
                 <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">Classe préparatoire HEC</strong> — option scientifique</span></li>
                 <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">Master 2 PGE</strong> — ESC Clermont-Ferrand</span></li>
                 <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">Auteur publié</strong> — Éditions universitaires européennes</span></li>
-                <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">+4 ans d'expérience</strong> · 500+ étudiants accompagnés</span></li>
+                <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">+8 ans d'expérience</strong> · 500+ étudiants accompagnés</span></li>
               </ul>
               <a
                 href="https://www.linkedin.com/in/babacar-ndiaye-m"
