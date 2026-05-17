@@ -7,9 +7,10 @@ import { writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  SERVICES_FR, SERVICES_EN, COUNTRIES_FR, COUNTRIES_EN,
+  SERVICES_FR, SERVICES_EN, COUNTRIES_FR, COUNTRIES_EN, LEVELS_FR, SERVICE_LEVELS_FR,
   SERVICE_FR_TO_EN, COUNTRY_FR_TO_EN, findCountry,
 } from "../src/data/seoTaxonomy";
+import { enumerateSchoolCombos } from "../src/data/seoSchools";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -61,10 +62,30 @@ function altPair(lang: "fr" | "en", s: string, c: string, city: string | null) {
 const frUrls = enumerateMatrix(SERVICES_FR, COUNTRIES_FR);
 const enUrls = enumerateMatrix(SERVICES_EN, COUNTRIES_EN);
 
-console.log(`FR matrix URLs: ${frUrls.length}`);
-console.log(`EN matrix URLs: ${enUrls.length}`);
-console.log(`Static routes:  ${STATIC_ROUTES.length}`);
-console.log(`TOTAL:          ${frUrls.length + enUrls.length + STATIC_ROUTES.length}`);
+// FR — niveau × géo
+const frLevelUrls: Array<{ s: string; level: string; c: string; city: string | null }> = [];
+for (const s of SERVICES_FR) {
+  const lvls = SERVICE_LEVELS_FR[s.slug];
+  if (!lvls) continue;
+  for (const level of lvls) {
+    for (const c of COUNTRIES_FR) {
+      frLevelUrls.push({ s: s.slug, level, c: c.slug, city: null });
+      for (const city of c.cities) frLevelUrls.push({ s: s.slug, level, c: c.slug, city: city.slug });
+    }
+  }
+}
+
+// FR — écoles
+const frSchoolUrls = enumerateSchoolCombos().map((co) => ({
+  s: co.service, level: co.level, school: co.school.slug,
+}));
+
+console.log(`FR matrix URLs:        ${frUrls.length}`);
+console.log(`FR niveau × géo URLs:  ${frLevelUrls.length}`);
+console.log(`FR écoles URLs:        ${frSchoolUrls.length}`);
+console.log(`EN matrix URLs:        ${enUrls.length}`);
+console.log(`Static routes:         ${STATIC_ROUTES.length}`);
+console.log(`TOTAL:                 ${frUrls.length + frLevelUrls.length + frSchoolUrls.length + enUrls.length + STATIC_ROUTES.length}`);
 
 function xmlEscape(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -88,6 +109,20 @@ for (const { s, c, city } of frUrls) {
     xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${xmlEscape(path)}"/>\n`;
   }
   xml += `  </url>\n`;
+}
+
+// FR — niveau × géo
+for (const { s, level, c, city } of frLevelUrls) {
+  const path = city ? `/services/${s}/niveau/${level}/${c}/${city}` : `/services/${s}/niveau/${level}/${c}`;
+  xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
+}
+
+// FR — écoles
+for (const { s, level, school } of frSchoolUrls) {
+  const path = level
+    ? `/services/${s}/niveau/${level}/ecole/${school}`
+    : `/services/${s}/ecole/${school}`;
+  xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
 }
 
 for (const { s, c, city } of enUrls) {

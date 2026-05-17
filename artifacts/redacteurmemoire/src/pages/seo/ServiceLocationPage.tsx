@@ -17,18 +17,18 @@ interface Props {
 
 export function ServiceLocationPage({ lang }: Props) {
   const enPrefix = lang === "en" ? "/en" : "";
-  // Order matters: most specific first
+  // Order matters: most specific (literal segments) first
+  const [matchLvlSchool, pLvlSchool] = useRoute<{ service: string; level: string; school: string }>(`${enPrefix}/services/:service/niveau/:level/ecole/:school`);
   const [matchLvlCity, pLvlCity] = useRoute<{ service: string; level: string; country: string; city: string }>(`${enPrefix}/services/:service/niveau/:level/:country/:city`);
   const [matchLvlCountry, pLvlCountry] = useRoute<{ service: string; level: string; country: string }>(`${enPrefix}/services/:service/niveau/:level/:country`);
-  const [matchLvlSchool, pLvlSchool] = useRoute<{ service: string; level: string; school: string }>(`${enPrefix}/services/:service/niveau/:level/ecole/:school`);
   const [matchSchool, pSchool] = useRoute<{ service: string; school: string }>(`${enPrefix}/services/:service/ecole/:school`);
   const [matchCity, paramsCity] = useRoute<{ service: string; country: string; city: string }>(`${enPrefix}/services/:service/:country/:city`);
   const [matchCountry, paramsCountry] = useRoute<{ service: string; country: string }>(`${enPrefix}/services/:service/:country`);
 
   let parts: { service?: string; country?: string; city?: string; level?: string; school?: string } | null = null;
-  if (matchLvlCity) parts = { service: pLvlCity.service, level: pLvlCity.level, country: pLvlCity.country, city: pLvlCity.city };
+  if (matchLvlSchool) parts = { service: pLvlSchool.service, level: pLvlSchool.level, school: pLvlSchool.school };
+  else if (matchLvlCity) parts = { service: pLvlCity.service, level: pLvlCity.level, country: pLvlCity.country, city: pLvlCity.city };
   else if (matchLvlCountry) parts = { service: pLvlCountry.service, level: pLvlCountry.level, country: pLvlCountry.country };
-  else if (matchLvlSchool) parts = { service: pLvlSchool.service, level: pLvlSchool.level, school: pLvlSchool.school };
   else if (matchSchool) parts = { service: pSchool.service, school: pSchool.school };
   else if (matchCity) parts = { service: paramsCity.service, country: paramsCity.country, city: paramsCity.city };
   else if (matchCountry) parts = { service: paramsCountry.service, country: paramsCountry.country };
@@ -108,7 +108,7 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="text-5xl md:text-7xl mb-4">
-            {country.flag}
+            {flag}
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -167,7 +167,7 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-12 text-center">
             <MapPin className="inline-block mr-2 text-secondary" size={32} />
-            {tr(`Notre accompagnement ${country.prep}`, `Our support ${country.prep}`)}
+            {tr(`Notre accompagnement ${prepLoc}`, `Our support ${prepLoc}`)}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {c.localContext.map((info, i) => (
@@ -250,14 +250,14 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
       </section>
 
       {/* UNIVERSITIES */}
-      {country.universities.length > 0 && (
+      {universities.length > 0 && (
         <section className="py-16 md:py-20 bg-background">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-12 text-center">
-              {tr(`Universités et écoles ciblées ${country.prep}`, `Universities and schools ${country.prep}`)}
+              {tr(`Universités et écoles ciblées ${prepLoc}`, `Universities and schools ${prepLoc}`)}
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {country.universities.map((uni, i) => (
+              {universities.map((uni, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }}
@@ -276,7 +276,7 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
       <section className="py-16 md:py-20 bg-primary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-12 text-center">
-            {tr(`Pourquoi nous choisir ${country.prep} ?`, `Why choose us ${country.prep}?`)}
+            {tr(`Pourquoi nous choisir ${prepLoc} ?`, `Why choose us ${prepLoc}?`)}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div className="text-center">
@@ -286,8 +286,8 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
               <h3 className="text-xl font-bold mb-3">{tr("Expertise locale", "Local expertise")}</h3>
               <p className="text-white/70 text-sm">
                 {tr(
-                  `Nos rédacteurs maîtrisent les normes académiques ${country.prep}.`,
-                  `Our writers master the academic norms ${country.prep}.`
+                  `Nos rédacteurs maîtrisent les normes académiques ${prepLoc}.`,
+                  `Our writers master the academic norms ${prepLoc}.`
                 )}
               </p>
             </div>
@@ -310,8 +310,8 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
               <h3 className="text-xl font-bold mb-3">{tr("0 % de plagiat", "0% plagiarism")}</h3>
               <p className="text-white/70 text-sm">
                 {tr(
-                  `Document original, vérifié par logiciel professionnel. Tarif ${country.pricePerPage}/page.`,
-                  `Original document, verified by professional software. Rate ${country.pricePerPage}/page.`
+                  `Document original, vérifié par logiciel professionnel. Tarif ${pricePerPage}/page.`,
+                  `Original document, verified by professional software. Rate ${pricePerPage}/page.`
                 )}
               </p>
             </div>
@@ -351,8 +351,8 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
           </h2>
           <p className="text-lg md:text-xl text-white/80 mb-10">
             {tr(
-              `Demandez votre devis gratuit. Réponse sous 24 h. Tarif ${country.pricePerPage}/page.`,
-              `Request your free quote. Response within 24 h. Rate ${country.pricePerPage}/page.`
+              `Demandez votre devis gratuit. Réponse sous 24 h. Tarif ${pricePerPage}/page.`,
+              `Request your free quote. Response within 24 h. Rate ${pricePerPage}/page.`
             )}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">

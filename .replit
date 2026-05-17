@@ -1,4 +1,4 @@
-modules = ["nodejs-24"]
+modules = ["nodejs-24", "python-3.11"]
 
 [[artifacts]]
 id = "artifacts/api-server"
@@ -35,7 +35,7 @@ outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd artifacts/redacteurmemoire && exec node_modules/.bin/tsx scripts/generateSeoContent.ts --concurrency=3 --lang=fr"
+args = "cd artifacts/redacteurmemoire && exec node_modules/.bin/tsx scripts/generateSeoContent.ts --concurrency=8 --lang=fr"
 
 [agent]
 stack = "PNPM_WORKSPACE"

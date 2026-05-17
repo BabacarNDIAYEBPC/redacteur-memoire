@@ -50,41 +50,105 @@ function tasks() {
     { lang: "fr", services: SERVICES_FR, countries: COUNTRIES_FR },
     { lang: "en", services: SERVICES_EN, countries: COUNTRIES_EN },
   ];
+  // Phase 1: service × country [× city] (existing, EN + FR)
   for (const { lang, services, countries } of matrix) {
     if (ONLY_LANG && ONLY_LANG !== lang) continue;
     for (const s of services) {
       if (ONLY_SERVICE && ONLY_SERVICE !== s.slug) continue;
       for (const c of countries) {
         if (ONLY_COUNTRY && ONLY_COUNTRY !== c.slug) continue;
-        out.push({ lang, service: s, country: c, city: null });
+        out.push({ lang, service: s, country: c, city: null, level: null, school: null });
         for (const city of c.cities) {
-          out.push({ lang, service: s, country: c, city });
+          out.push({ lang, service: s, country: c, city, level: null, school: null });
         }
+      }
+    }
+  }
+  // Phase 2 (FR only): service × niveau × country [× city]
+  if (!ONLY_LANG || ONLY_LANG === "fr") {
+    for (const s of SERVICES_FR) {
+      if (ONLY_SERVICE && ONLY_SERVICE !== s.slug) continue;
+      const levelSlugs = SERVICE_LEVELS_FR[s.slug];
+      if (!levelSlugs) continue;
+      for (const lvSlug of levelSlugs) {
+        const level = LEVELS_FR.find((l) => l.slug === lvSlug);
+        if (!level) continue;
+        for (const c of COUNTRIES_FR) {
+          if (ONLY_COUNTRY && ONLY_COUNTRY !== c.slug) continue;
+          out.push({ lang: "fr", service: s, country: c, city: null, level, school: null });
+          for (const city of c.cities) {
+            out.push({ lang: "fr", service: s, country: c, city, level, school: null });
+          }
+        }
+      }
+    }
+  }
+  // Phase 3 (FR only): service × school [× niveau]
+  if (!ONLY_LANG || ONLY_LANG === "fr") {
+    if (!ONLY_COUNTRY) {
+      for (const combo of enumerateSchoolCombos()) {
+        if (ONLY_SERVICE && ONLY_SERVICE !== combo.service) continue;
+        const s = findService("fr", combo.service);
+        if (!s) continue;
+        const level = combo.level ? LEVELS_FR.find((l) => l.slug === combo.level) ?? null : null;
+        out.push({ lang: "fr", service: s, country: null, city: null, level, school: combo.school });
       }
     }
   }
   return out;
 }
 
-function filePath({ lang, service, country, city }) {
-  const key = [service.slug, country.slug, city?.slug].filter(Boolean).join("__");
-  return resolve(PUBLIC_DIR, lang, `${key}.json`);
+function filePath({ lang, service, country, city, level, school }) {
+  const parts = [service.slug];
+  if (level) parts.push(`niveau-${level.slug}`);
+  if (school) {
+    parts.push(`ecole-${school.slug}`);
+  } else if (country) {
+    parts.push(country.slug);
+    if (city) parts.push(city.slug);
+  }
+  return resolve(PUBLIC_DIR, lang, `${parts.join("__")}.json`);
 }
 
 function promptFor(t) {
-  const { lang, service, country, city } = t;
-  const locLabel = city ? `${city.name}, ${country.name}` : country.name;
+  const { lang, service, country, city, level, school } = t;
   const fr = lang === "fr";
+
+  // Build a localized location label depending on branch (geo vs school).
+  let locLabel: string;
+  let priceLabel: string;
+  let universitiesLine: string;
+  let contextLine: string;
+  let targetTitle: string;
+  if (school) {
+    locLabel = `${school.shortLabel} (${school.city})`;
+    priceLabel = "30 € / page";
+    universitiesLine = `Établissement cible : ${school.name} — ${school.city}.`;
+    contextLine = `Catégorie : ${school.category}. Page dédiée aux étudiants inscrits dans cet établissement.`;
+    targetTitle = `${service.metaNoun}${level ? ` niveau ${level.name}` : ""} pour ${school.shortLabel}`;
+  } else {
+    locLabel = city ? `${city.name}, ${country.name}` : country.name;
+    priceLabel = `${country.pricePerPage} / page`;
+    universitiesLine = `Universités cibles : ${country.universities.join(", ")}.`;
+    contextLine = `Contexte académique local : ${country.academicNotes}`;
+    targetTitle = `${service.metaNoun}${level ? ` niveau ${level.name}` : ""} ${city ? `à ${city.name}` : country.prep}`;
+  }
+
   const sys = fr
     ? "Tu es un expert SEO et rédacteur académique pour Rédacteur Mémoire (redacteurmemoire.com). Tu produis du contenu en français, professionnel, riche et factuel. JAMAIS mentionner de nom de personne, juste « Rédacteur Mémoire ». Cible : étudiants et doctorants."
     : "You are an SEO expert and academic writer for Rédacteur Mémoire (redacteurmemoire.com). You produce rich, professional, factual content in English. NEVER mention any person's name, only « Rédacteur Mémoire ». Target audience: students and PhD candidates.";
 
-  const userFr = `Rédige le contenu d'une page SEO ciblant : "${service.metaNoun} ${city ? `à ${city.name}` : country.prep}".
+  const levelLine = level
+    ? `Niveau ciblé : ${level.name} — ${level.desc} Volume typique : ${level.typicalVolume}.`
+    : "";
+
+  const userFr = `Rédige le contenu d'une page SEO ciblant : "${targetTitle}".
 Service : ${service.noun} (${service.metaNoun}, volume moyen ${service.averageVolume}).
-Lieu : ${locLabel}.
-Tarif : ${country.pricePerPage} / page.
-Universités cibles : ${country.universities.join(", ")}.
-Contexte académique local : ${country.academicNotes}
+Lieu / établissement : ${locLabel}.
+${levelLine}
+Tarif : ${priceLabel}.
+${universitiesLine}
+${contextLine}
 
 Renvoie un JSON strict avec ces clés :
 {
@@ -103,16 +167,16 @@ Contraintes impératives :
 - AUCUN texte générique ; chaque page doit être unique pour ${service.metaNoun} × ${locLabel}
 - Mentionne au moins 2 universités locales par paragraphe d'intro
 - Anti-plagiat : Compilatio (FR/CA) ou Turnitin selon le pays
-- Tarif exact : ${country.pricePerPage} par page
+- Tarif exact : ${priceLabel}
 - Aucun nom de personne, juste « Rédacteur Mémoire »
 - JSON strict, échappement correct des guillemets`;
 
-  const userEn = `Write the content of an SEO page targeting: "${service.metaNoun} ${city ? `in ${city.name}` : country.prep}".
+  const userEn = `Write the content of an SEO page targeting: "${targetTitle}".
 Service: ${service.noun} (${service.metaNoun}, typical volume ${service.averageVolume}).
 Location: ${locLabel}.
-Rate: ${country.pricePerPage} / page.
-Target universities: ${country.universities.join(", ")}.
-Local academic context: ${country.academicNotes}
+Rate: ${priceLabel}.
+${universitiesLine}
+${contextLine}
 
 Return a strict JSON with these keys:
 {
@@ -131,7 +195,7 @@ Hard constraints:
 - NO generic content; each page must be unique for ${service.metaNoun} × ${locLabel}
 - Mention at least 2 local universities per intro paragraph
 - Plagiarism check: Turnitin (or Compilatio for FR/CA)
-- Exact rate: ${country.pricePerPage} per page
+- Exact rate: ${priceLabel}
 - No person's name, only « Rédacteur Mémoire »
 - Strict JSON, proper escaping`;
 
@@ -222,7 +286,9 @@ async function runPool(items, worker, concurrency) {
         }
       } catch (e) {
         errors.push({ t, error: String(e) });
-        console.error(`  ❌ ${t.lang} ${t.service.slug}/${t.country.slug}${t.city ? `/${t.city.slug}` : ""}: ${String(e).slice(0, 200)}`);
+        const loc = t.school ? `ecole-${t.school.slug}` : `${t.country?.slug ?? "?"}${t.city ? `/${t.city.slug}` : ""}`;
+        const lvl = t.level ? `niveau-${t.level.slug}/` : "";
+        console.error(`  ❌ ${t.lang} ${t.service.slug}/${lvl}${loc}: ${String(e).slice(0, 200)}`);
       }
     }
   }
@@ -257,6 +323,11 @@ const errors = await runPool(todo, async (t) => {
 console.log(`\n✅ Done. Errors: ${errors.length}`);
 if (errors.length > 0) {
   const errLog = resolve(__dirname, "..", "seo-errors.log");
-  writeFileSync(errLog, errors.map((e) => `${e.t.lang} ${e.t.service.slug}/${e.t.country.slug}${e.t.city ? `/${e.t.city.slug}` : ""}\n  ${e.error}\n`).join("\n"));
+  writeFileSync(errLog, errors.map((e) => {
+    const t = e.t;
+    const loc = t.school ? `ecole-${t.school.slug}` : `${t.country?.slug ?? "?"}${t.city ? `/${t.city.slug}` : ""}`;
+    const lvl = t.level ? `niveau-${t.level.slug}/` : "";
+    return `${t.lang} ${t.service.slug}/${lvl}${loc}\n  ${e.error}\n`;
+  }).join("\n"));
   console.log(`Error details: ${errLog}`);
 }

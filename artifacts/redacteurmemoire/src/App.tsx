@@ -110,11 +110,11 @@ function Router() {
       <Route path="/redaction-memoire-usa" component={RedactionUSA} />
       <Route path="/redaction-memoire-monaco" component={RedactionMonaco} />
 
-      {/* SEO programmatic matrix — FR */}
-      <Route path="/services/:service/niveau/:level/:country/:city">
+      {/* SEO programmatic matrix — FR. ORDER MATTERS: most specific literal segments first. */}
+      <Route path="/services/:service/niveau/:level/ecole/:school">
         {() => <ServiceLocationPage lang="fr" />}
       </Route>
-      <Route path="/services/:service/niveau/:level/ecole/:school">
+      <Route path="/services/:service/niveau/:level/:country/:city">
         {() => <ServiceLocationPage lang="fr" />}
       </Route>
       <Route path="/services/:service/niveau/:level/:country">
