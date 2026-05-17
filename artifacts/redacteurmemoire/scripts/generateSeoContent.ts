@@ -17,6 +17,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SERVICES_FR, SERVICES_EN, COUNTRIES_FR, COUNTRIES_EN, LEVELS_FR, SERVICE_LEVELS_FR, findService } from "../src/data/seoTaxonomy";
 import { SCHOOLS_FR, SCHOOL_CATEGORY_RULES, enumerateSchoolCombos } from "../src/data/seoSchools";
+import { enumerateRubricCombos } from "../src/data/seoRubrics";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = resolve(__dirname, "..", "public", "seo");
@@ -95,10 +96,21 @@ function tasks() {
       }
     }
   }
+  // Phase 4 (FR only): rubric [× city] — independent axis, no service.
+  if ((!ONLY_LANG || ONLY_LANG === "fr") && !ONLY_SERVICE && !ONLY_COUNTRY) {
+    for (const combo of enumerateRubricCombos()) {
+      out.push({ lang: "fr", service: null, country: null, city: null, level: null, school: null, rubric: combo.rubric, rubricCity: combo.city ?? null });
+    }
+  }
   return out;
 }
 
-function filePath({ lang, service, country, city, level, school }) {
+function filePath({ lang, service, country, city, level, school, rubric, rubricCity }) {
+  if (rubric) {
+    const parts = [`rubrique-${rubric.slug}`];
+    if (rubricCity) parts.push(rubricCity.slug);
+    return resolve(PUBLIC_DIR, lang, `${parts.join("__")}.json`);
+  }
   const parts = [service.slug];
   if (level) parts.push(`niveau-${level.slug}`);
   if (school) {
@@ -111,8 +123,46 @@ function filePath({ lang, service, country, city, level, school }) {
 }
 
 function promptFor(t) {
-  const { lang, service, country, city, level, school } = t;
+  const { lang, service, country, city, level, school, rubric, rubricCity } = t;
   const fr = lang === "fr";
+
+  // ─── Rubric branch (FR only) ────────────────────────────────────────────
+  if (rubric) {
+    const cityLabel = rubricCity ? ` à ${rubricCity.name}` : "";
+    const locLine = rubricCity
+      ? `Localisation : ${rubricCity.name} (${rubricCity.countryName}). Mentionne au moins une université ou école locale.`
+      : `Cible : étudiants francophones de France, Belgique, Suisse, Québec, Luxembourg, Monaco.`;
+    const volLine = rubric.typicalVolume ? `Volume typique de cette section : ${rubric.typicalVolume}.` : "";
+    const sysR = "Tu es un expert SEO et rédacteur académique pour Rédacteur Mémoire (redacteurmemoire.com). Tu produis du contenu en français, professionnel, riche et factuel sur les méthodologies, sections et normes du mémoire universitaire. JAMAIS mentionner de nom de personne, juste « Rédacteur Mémoire ». Cible : étudiants et doctorants.";
+    const userR = `Rédige le contenu d'une page SEO ciblant : "${rubric.name}${cityLabel} — méthode et accompagnement".
+Section / rubrique : ${rubric.name} (catégorie : ${rubric.category}).
+Définition : ${rubric.description}
+${volLine}
+${locLine}
+Tarif unique : 30 € / page.
+
+Renvoie un JSON strict avec ces clés :
+{
+  "metaTitle": "max 65 chars, optimisé SEO, mentionne la rubrique${cityLabel ? " ET la ville" : ""}",
+  "metaDescription": "max 160 chars, accroche méthodologique, mentionne le tarif et un CTA",
+  "h1": "titre H1 percutant, 8-12 mots, mentionne la rubrique${cityLabel ? " + la ville" : ""}",
+  "intro": ["paragraphe 1", "paragraphe 2", "paragraphe 3"]  // 3 paragraphes de 60-100 mots chacun, expliquent ${rubric.shortLabel}, son rôle dans le mémoire, et l'accompagnement proposé
+  "localContext": ["6 points courts"],   // 6 phrases courtes (15-25 mots) sur l'accompagnement${cityLabel ? cityLabel : " francophone"}
+  "methodology": [{"title": "...", "body": "60-100 mots détaillés"}],   // 5-6 étapes méthodologiques pour rédiger ${rubric.shortLabel}
+  "tips": [{"title": "court", "body": "40-70 mots concrets"}],          // 5 conseils d'expert spécifiques à ${rubric.shortLabel}
+  "faqs": [{"q": "question", "a": "réponse de 40-80 mots"}]              // 6 FAQ sur ${rubric.shortLabel}, le tarif, le délai, la confidentialité, l'anti-plagiat
+}
+
+Contraintes impératives :
+- 100% français correct, ton professionnel mais accessible
+- AUCUN texte générique ; chaque page doit être unique pour ${rubric.name}${cityLabel}
+- Cite au moins 2 auteurs ou références méthodologiques académiques pertinents (sans inventer)
+- Anti-plagiat : Compilatio (FR/CA) ou Turnitin selon la filière
+- Tarif exact : 30 € par page
+- Aucun nom de personne (rédacteur, fondateur), juste « Rédacteur Mémoire »
+- JSON strict, échappement correct des guillemets`;
+    return { system: sysR, user: userR };
+  }
 
   // Build a localized location label depending on branch (geo vs school).
   let locLabel: string;
@@ -286,14 +336,21 @@ async function runPool(items, worker, concurrency) {
         }
       } catch (e) {
         errors.push({ t, error: String(e) });
-        const loc = t.school ? `ecole-${t.school.slug}` : `${t.country?.slug ?? "?"}${t.city ? `/${t.city.slug}` : ""}`;
-        const lvl = t.level ? `niveau-${t.level.slug}/` : "";
-        console.error(`  ❌ ${t.lang} ${t.service.slug}/${lvl}${loc}: ${String(e).slice(0, 200)}`);
+        console.error(`  ❌ ${t.lang} ${taskLabel(t)}: ${String(e).slice(0, 200)}`);
       }
     }
   }
   await Promise.all(Array.from({ length: concurrency }, next));
   return errors;
+}
+
+function taskLabel(t) {
+  if (t.rubric) {
+    return `rubrique-${t.rubric.slug}${t.rubricCity ? `/${t.rubricCity.slug}` : ""}`;
+  }
+  const loc = t.school ? `ecole-${t.school.slug}` : `${t.country?.slug ?? "?"}${t.city ? `/${t.city.slug}` : ""}`;
+  const lvl = t.level ? `niveau-${t.level.slug}/` : "";
+  return `${t.service?.slug ?? "?"}/${lvl}${loc}`;
 }
 
 const all = tasks();
@@ -324,10 +381,7 @@ console.log(`\n✅ Done. Errors: ${errors.length}`);
 if (errors.length > 0) {
   const errLog = resolve(__dirname, "..", "seo-errors.log");
   writeFileSync(errLog, errors.map((e) => {
-    const t = e.t;
-    const loc = t.school ? `ecole-${t.school.slug}` : `${t.country?.slug ?? "?"}${t.city ? `/${t.city.slug}` : ""}`;
-    const lvl = t.level ? `niveau-${t.level.slug}/` : "";
-    return `${t.lang} ${t.service.slug}/${lvl}${loc}\n  ${e.error}\n`;
+    return `${e.t.lang} ${taskLabel(e.t)}\n  ${e.error}\n`;
   }).join("\n"));
   console.log(`Error details: ${errLog}`);
 }

@@ -48,6 +48,7 @@ import { RedactionMali } from "./pages/geo/RedactionMali";
 import { RedactionUSA } from "./pages/geo/RedactionUSA";
 import { RedactionMonaco } from "./pages/geo/RedactionMonaco";
 import { ServiceLocationPage } from "./pages/seo/ServiceLocationPage";
+import { RubricPage } from "./pages/seo/RubricPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -109,6 +110,14 @@ function Router() {
       <Route path="/redaction-memoire-mali" component={RedactionMali} />
       <Route path="/redaction-memoire-usa" component={RedactionUSA} />
       <Route path="/redaction-memoire-monaco" component={RedactionMonaco} />
+
+      {/* Rubric pages (FR only) — /rubrique/:rubric[/:city] */}
+      <Route path="/rubrique/:rubric/:city">
+        {() => <RubricPage />}
+      </Route>
+      <Route path="/rubrique/:rubric">
+        {() => <RubricPage />}
+      </Route>
 
       {/* SEO programmatic matrix — FR. ORDER MATTERS: most specific literal segments first. */}
       <Route path="/services/:service/niveau/:level/ecole/:school">

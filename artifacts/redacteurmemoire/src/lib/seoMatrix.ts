@@ -9,26 +9,45 @@ import {
   SERVICE_FR_TO_EN, SERVICE_EN_TO_FR, COUNTRY_FR_TO_EN, COUNTRY_EN_TO_FR,
 } from "@/data/seoTaxonomy";
 import { findSchool, SCHOOL_CATEGORY_RULES, type SchoolDef } from "@/data/seoSchools";
+import { findRubric, findRubricCity, type RubricDef, type RubricCity } from "@/data/seoRubrics";
 
 export interface MatrixUrlParts {
   lang: Lang;
-  service: string;
+  /** Service axis (Service × Country/City [× Level]) and (Service × School [× Level]) */
+  service?: string;
   country?: string;
   city?: string;
   level?: string;
   school?: string;
+  /** Rubric axis (Rubric [× City]) — independent from service axis */
+  rubric?: string;
+  rubricCity?: string;
 }
 
 export interface ResolvedMatrix {
   lang: Lang;
-  service: ServiceDef;
+  service?: ServiceDef;
   country?: CountryDef;
   city?: { slug: string; name: string };
   level?: LevelDef;
   school?: SchoolDef;
+  rubric?: RubricDef;
+  rubricCity?: RubricCity;
 }
 
 export function resolveMatrix(parts: MatrixUrlParts): ResolvedMatrix | null {
+  // ─── Rubric branch (FR only) ────────────────────────────────────────────
+  if (parts.rubric) {
+    if (parts.lang !== "fr") return null;
+    const rubric = findRubric(parts.rubric);
+    if (!rubric) return null;
+    const rubricCity = parts.rubricCity ? findRubricCity(parts.rubricCity) : undefined;
+    if (parts.rubricCity && !rubricCity) return null;
+    return { lang: "fr", rubric, rubricCity };
+  }
+
+  // ─── Service branch ─────────────────────────────────────────────────────
+  if (!parts.service) return null;
   const service = findService(parts.lang, parts.service);
   if (!service) return null;
   const level = parts.level ? findLevel(parts.lang, parts.level) : undefined;
@@ -56,8 +75,14 @@ export function resolveMatrix(parts: MatrixUrlParts): ResolvedMatrix | null {
 }
 
 export function buildMatrixPath(m: MatrixUrlParts): string {
+  // Rubric branch (FR only)
+  if (m.rubric) {
+    const parts = ["/rubrique", m.rubric];
+    if (m.rubricCity) parts.push(m.rubricCity);
+    return parts.join("/");
+  }
   const langPrefix = m.lang === "en" ? "/en" : "";
-  const parts: string[] = ["/services", m.service];
+  const parts: string[] = ["/services", m.service!];
   if (m.level) parts.push("niveau", m.level);
   if (m.school) {
     parts.push("ecole", m.school);
@@ -73,6 +98,7 @@ export function buildMatrixPath(m: MatrixUrlParts): string {
  * School pages are FR-only for now, so we skip them.
  */
 export function buildAlternateLangPath(m: MatrixUrlParts): string | null {
+  if (m.rubric) return null; // rubrics are FR-only
   if (m.school) return null;
   const targetLang: Lang = m.lang === "fr" ? "en" : "fr";
   const svcMap = m.lang === "fr" ? SERVICE_FR_TO_EN : SERVICE_EN_TO_FR;
@@ -120,7 +146,13 @@ export interface PageContent {
  *   tfe-infirmier__ecole-ifsi-pitie-salpetriere
  */
 export function buildContentKey(m: MatrixUrlParts): string {
-  const parts: string[] = [m.service];
+  // Rubric branch: rubrique-<slug>[__<city>]
+  if (m.rubric) {
+    const parts = [`rubrique-${m.rubric}`];
+    if (m.rubricCity) parts.push(m.rubricCity);
+    return parts.join("__");
+  }
+  const parts: string[] = [m.service!];
   if (m.level) parts.push(`niveau-${m.level}`);
   if (m.school) {
     parts.push(`ecole-${m.school}`);
@@ -132,7 +164,53 @@ export function buildContentKey(m: MatrixUrlParts): string {
 }
 
 export function fallbackContent(r: ResolvedMatrix): PageContent {
-  const { lang, service, country, city, level, school } = r;
+  const { lang, service, country, city, level, school, rubric, rubricCity } = r;
+
+  // ─── Rubric branch ──────────────────────────────────────────────────────
+  if (rubric) {
+    const cityLabel = rubricCity ? ` à ${rubricCity.name}` : "";
+    const studentsLoc = rubricCity ? `étudiants de ${rubricCity.name}` : "étudiants francophones";
+    const volume = rubric.typicalVolume ? ` (${rubric.typicalVolume})` : "";
+    return {
+      metaTitle: `${rubric.name}${cityLabel} | Aide rédaction | Rédacteur Mémoire`,
+      metaDescription: `Aide à la rédaction de ${rubric.shortLabel}${cityLabel}. Méthodologie, exemples, accompagnement par des rédacteurs diplômés. Devis gratuit, 30 €/page.`,
+      h1: `${rubric.name}${cityLabel} — méthode et accompagnement`,
+      intro: [
+        `Vous travaillez sur ${rubric.article} ${rubric.shortLabel}${cityLabel} et cherchez une méthode claire pour réussir cette étape clé de votre mémoire ? Rédacteur Mémoire accompagne les ${studentsLoc} avec une expertise éprouvée.`,
+        `${rubric.description} Nos rédacteurs (Master 2 et Doctorat) connaissent les attentes des jurys universitaires${cityLabel ? ` et notamment celles des établissements ${rubricCity ? `de ${rubricCity.name}` : "francophones"}` : ""}.`,
+        `Suivi personnalisé, livraison dans les délais, révisions illimitées${volume ? `. Volume typique${volume}.` : "."} Tarif unique de 30 € par page.`,
+      ],
+      localContext: [
+        `Méthodologie éprouvée pour ${rubric.shortLabel}.`,
+        `Rédacteurs diplômés${cityLabel ? `, familiers du contexte académique ${cityLabel ? `de ${rubricCity!.name}` : "local"}` : ""}.`,
+        `Anti-plagiat Compilatio ou Turnitin inclus.`,
+        `Acompte 30 % à la commande, solde à la livraison.`,
+        `Confidentialité totale et conformité RGPD.`,
+        `Communication WhatsApp, email ou téléphone — réponse sous 24 h.`,
+      ],
+      methodology: [
+        { title: "Cadrage", body: `Définition précise de ${rubric.article} ${rubric.shortLabel} en lien avec votre problématique et votre directeur de mémoire.` },
+        { title: "Documentation", body: `Recensement des sources académiques pertinentes, lectures préparatoires, prises de notes structurées.` },
+        { title: "Rédaction", body: `Production d'un premier jet rigoureux, respectant les normes académiques (APA, Vancouver ou AFNOR selon votre filière).` },
+        { title: "Relecture", body: `Vérification du fond et de la forme, cohérence avec le reste du mémoire, validation des références.` },
+        { title: "Anti-plagiat", body: `Passage par Compilatio ou Turnitin, rapport remis avec la livraison finale.` },
+      ],
+      tips: [
+        { title: "Articuler avec la problématique", body: `${rubric.name.charAt(0).toUpperCase() + rubric.name.slice(1)} ne se rédige jamais isolément : chaque paragraphe doit faire écho à la question centrale du mémoire.` },
+        { title: "Citer rigoureusement", body: `Toute affirmation doit être sourcée. Les paraphrases comme les citations directes doivent respecter les normes de votre filière.` },
+        { title: "Valider avec le directeur", body: `Présentez un plan avant de rédiger. Une heure de validation préalable évite plusieurs jours de réécriture.` },
+        { title: "Soigner les transitions", body: `Les transitions entre les sections sont déterminantes pour la lisibilité globale du mémoire.` },
+        { title: "Anticiper la mise en forme", body: `La typographie, les listes et les notes de bas de page comptent pour la note finale — ne les négligez pas.` },
+      ],
+      faqs: [
+        { q: `Pouvez-vous rédiger uniquement ${rubric.article} ${rubric.shortLabel}${cityLabel} ?`, a: `Oui. Nous intervenons sur la rédaction complète d'un mémoire ou uniquement sur une section ciblée comme ${rubric.shortLabel}. Le tarif est de 30 € par page.` },
+        { q: `Quel est le tarif pour ${rubric.article} ${rubric.shortLabel} ?`, a: `Le tarif est unique : 30 € par page, quel que soit le sujet ou la filière. Un acompte de 30 % est demandé à la commande.` },
+        { q: `Combien de temps faut-il prévoir ?`, a: `Pour ${rubric.shortLabel}${rubric.typicalVolume ? ` (${rubric.typicalVolume})` : ""}, comptez 1 à 3 semaines selon la complexité du sujet et votre échéance. Un service express est disponible.` },
+        { q: `Le contenu sera-t-il original ?`, a: `Oui, 100 %. Chaque section est rédigée from scratch et passée à l'anti-plagiat (Compilatio ou Turnitin). Vous recevez le rapport avec la livraison.` },
+        { q: `Travaillez-vous avec les étudiants${cityLabel} ?`, a: `Oui, nous accompagnons régulièrement des ${studentsLoc} pour leurs mémoires, TFE, rapports de stage et VAE. Nos rédacteurs maîtrisent les attentes des universités francophones.` },
+      ],
+    };
+  }
 
   if (school) {
     const loc = `${school.shortLabel}`;

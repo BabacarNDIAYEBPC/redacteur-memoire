@@ -11,6 +11,7 @@ import {
   SERVICE_FR_TO_EN, COUNTRY_FR_TO_EN, findCountry,
 } from "../src/data/seoTaxonomy";
 import { enumerateSchoolCombos } from "../src/data/seoSchools";
+import { enumerateRubricCombos } from "../src/data/seoRubrics";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -80,12 +81,18 @@ const frSchoolUrls = enumerateSchoolCombos().map((co) => ({
   s: co.service, level: co.level, school: co.school.slug,
 }));
 
+// FR — rubriques [× ville]
+const frRubricUrls = enumerateRubricCombos().map((co) => ({
+  rubric: co.rubric.slug, city: co.city?.slug ?? null,
+}));
+
 console.log(`FR matrix URLs:        ${frUrls.length}`);
 console.log(`FR niveau × géo URLs:  ${frLevelUrls.length}`);
 console.log(`FR écoles URLs:        ${frSchoolUrls.length}`);
+console.log(`FR rubriques URLs:     ${frRubricUrls.length}`);
 console.log(`EN matrix URLs:        ${enUrls.length}`);
 console.log(`Static routes:         ${STATIC_ROUTES.length}`);
-console.log(`TOTAL:                 ${frUrls.length + frLevelUrls.length + frSchoolUrls.length + enUrls.length + STATIC_ROUTES.length}`);
+console.log(`TOTAL:                 ${frUrls.length + frLevelUrls.length + frSchoolUrls.length + frRubricUrls.length + enUrls.length + STATIC_ROUTES.length}`);
 
 function xmlEscape(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -123,6 +130,12 @@ for (const { s, level, school } of frSchoolUrls) {
     ? `/services/${s}/niveau/${level}/ecole/${school}`
     : `/services/${s}/ecole/${school}`;
   xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
+}
+
+// FR — rubriques [× ville]
+for (const { rubric, city } of frRubricUrls) {
+  const path = city ? `/rubrique/${rubric}/${city}` : `/rubrique/${rubric}`;
+  xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
 }
 
 for (const { s, c, city } of enUrls) {
