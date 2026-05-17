@@ -115,6 +115,7 @@ export function Home() {
         "https://share.google/z1XTitWV05ptcNxLu",
         "https://www.facebook.com/RedacteurMemoire",
         "https://www.youtube.com/@redacteurmemoire",
+        "https://www.linkedin.com/in/babacar-ndiaye-m",
         "https://www.superprof.fr"
       ],
       "aggregateRating": {
@@ -127,9 +128,15 @@ export function Home() {
       "founder": {
         "@type": "Person",
         "@id": "https://www.redacteurmemoire.com/#founder",
-        "name": "Rédacteur Mémoire",
+        "name": "Babacar Ndiaye",
+        "alternateName": "Rédacteur Mémoire",
         "jobTitle": "Rédacteur académique, auteur publié",
-        "description": "Expert en rédaction académique et auteur publié chez Éditions Européennes, ouvrages distribués notamment chez Cultura.",
+        "description": "Expert en rédaction académique, auteur de deux ouvrages méthodologiques publiés aux Éditions universitaires européennes (distribués chez Cultura, Decitre, LesLibraires.ca).",
+        "sameAs": [
+          "https://www.linkedin.com/in/babacar-ndiaye-m",
+          "https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html",
+          "https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html"
+        ],
         "knowsAbout": [
           "Rédaction de mémoire",
           "Rédaction de thèse",
@@ -140,6 +147,26 @@ export function Home() {
         ],
         "worksFor": { "@id": "https://www.redacteurmemoire.com/#organization" }
       }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "name": "Guide du mémoire — Méthodologie de la recherche",
+      "author": { "@id": "https://www.redacteurmemoire.com/#founder" },
+      "isbn": "9783639547498",
+      "publisher": { "@type": "Organization", "name": "Éditions universitaires européennes" },
+      "inLanguage": "fr",
+      "url": "https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "name": "Méthodes de recherche scientifique",
+      "author": { "@id": "https://www.redacteurmemoire.com/#founder" },
+      "isbn": "9783639609172",
+      "publisher": { "@type": "Organization", "name": "Éditions universitaires européennes" },
+      "inLanguage": "fr",
+      "url": "https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html"
     }
   ]);
 
@@ -441,9 +468,39 @@ export function Home() {
                 <span className="text-muted-foreground text-sm">sur Superprof</span>
               </div>
             </div>
-            <p className="text-sm text-muted-foreground mt-3 italic">
-              Auteur publié chez Éditions Européennes — ouvrages disponibles chez Cultura.
+          </div>
+
+          {/* Bandeau Autorité — Ouvrages publiés */}
+          <div className="max-w-4xl mx-auto mb-12 bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <BookOpen className="w-5 h-5 text-secondary" />
+              <span className="text-xs uppercase tracking-wider font-bold text-secondary">Auteur publié — Éditions universitaires européennes</span>
+            </div>
+            <p className="text-center text-sm text-muted-foreground mb-6">
+              Deux ouvrages méthodologiques de référence, disponibles en librairie (Cultura, Decitre, Les Libraires).
             </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <a
+                href="https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block p-4 rounded-xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all"
+              >
+                <p className="font-bold text-primary text-base leading-snug mb-1">Guide du mémoire</p>
+                <p className="text-sm text-muted-foreground mb-2">Méthodologie de la recherche</p>
+                <p className="text-xs text-secondary font-semibold">Disponible sur LesLibraires.ca →</p>
+              </a>
+              <a
+                href="https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block p-4 rounded-xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all"
+              >
+                <p className="font-bold text-primary text-base leading-snug mb-1">Méthodes de recherche scientifique</p>
+                <p className="text-sm text-muted-foreground mb-2">Éditions universitaires européennes</p>
+                <p className="text-xs text-secondary font-semibold">Disponible sur Decitre →</p>
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
