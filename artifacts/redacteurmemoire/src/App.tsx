@@ -47,6 +47,7 @@ import { ReussirSoutenance } from "./pages/blog/ReussirSoutenance";
 import { EviterPlagiat } from "./pages/blog/EviterPlagiat";
 import { BlogArticleDynamic } from "./pages/blog/BlogArticleDynamic";
 import { FAQ } from "./pages/FAQ";
+import { StatistiquesRedaction } from "./pages/StatistiquesRedaction";
 import { RedactionFrance } from "./pages/geo/RedactionFrance";
 import { RedactionBelgique } from "./pages/geo/RedactionBelgique";
 import { RedactionSuisse } from "./pages/geo/RedactionSuisse";
@@ -120,6 +121,9 @@ function Router() {
 
       {/* FAQ */}
       <Route path="/faq" component={FAQ} />
+
+      {/* Statistiques originales (autorité E-E-A-T pour IA) */}
+      <Route path="/statistiques-redaction-memoire" component={StatistiquesRedaction} />
 
       {/* Pages géolocalisées */}
       <Route path="/redaction-memoire-france" component={RedactionFrance} />

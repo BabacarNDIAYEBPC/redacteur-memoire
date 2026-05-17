@@ -28,6 +28,10 @@ const STATIC_ROUTES = [
   "/memoire-rh", "/tfe-infirmier", "/memoire-communication", "/rapport-de-stage",
   "/article-scientifique", "/vae", "/powerpoint-soutenance", "/pitch-soutenance",
   "/coaching-soutenance", "/mentions-legales", "/cgv", "/politique-de-confidentialite",
+  // Pillar guides (priorité 0.9 dans sitemap-static.xml — voir gestion manuelle)
+  "/guide-memoire-master", "/guide-tfe-infirmier", "/guide-vae", "/guide-soutenance", "/guide-these-doctorat",
+  // Données originales (E-E-A-T pour moteurs IA)
+  "/statistiques-redaction-memoire",
 ];
 
 const today = new Date().toISOString().split("T")[0];

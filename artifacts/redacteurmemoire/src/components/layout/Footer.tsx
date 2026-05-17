@@ -97,6 +97,7 @@ export function Footer() {
                 { name: "Guide VAE", path: "/guide-vae" },
                 { name: "Guide soutenance", path: "/guide-soutenance" },
                 { name: "Guide thèse doctorat", path: "/guide-these-doctorat" },
+                { name: "Statistiques 2026", path: "/statistiques-redaction-memoire" },
                 { name: "Tarifs", path: "/tarifs" },
                 { name: "Blog", path: "/blog" },
                 { name: "Contact", path: "/contact" },

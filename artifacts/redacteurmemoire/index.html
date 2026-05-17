@@ -228,6 +228,25 @@
       }
     }
     </script>
+
+    <!-- Speakable — assistants vocaux (ChatGPT voice, Alexa, Siri, Google Assistant) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": "https://www.redacteurmemoire.com/",
+      "name": "Rédacteur Mémoire — Aide rédaction mémoire, thèse, VAE",
+      "inLanguage": "fr-FR",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", "h2", ".hero-subtitle", "p.lead"],
+        "xpath": [
+          "/html/head/title",
+          "/html/head/meta[@name='description']/@content"
+        ]
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

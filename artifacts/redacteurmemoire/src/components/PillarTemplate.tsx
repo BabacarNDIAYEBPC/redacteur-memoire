@@ -31,6 +31,11 @@ export interface PillarRelated {
   cols?: 2 | 3 | 4 | 5;
 }
 
+export interface PillarHowToStep {
+  name: string;
+  text: string;
+}
+
 interface PillarTemplateProps {
   slug: string;
   metaTitle: string;
@@ -47,6 +52,8 @@ interface PillarTemplateProps {
   ctaTitle?: string;
   ctaSubtitle?: string;
   breadcrumbName: string;
+  howToName?: string;
+  howToSteps?: PillarHowToStep[];
 }
 
 export function PillarTemplate(props: PillarTemplateProps) {
@@ -66,14 +73,14 @@ export function PillarTemplate(props: PillarTemplateProps) {
     ctaTitle = "Besoin d'aide pour votre projet ?",
     ctaSubtitle = "Notre équipe accompagne plus de 500 étudiants chaque année. Devis personnalisé sous 24 h, 30 €/page, garantie plagiat < 5 %.",
     breadcrumbName,
+    howToName,
+    howToSteps,
   } = props;
 
   const [location] = useLocation();
   applySEO(metaTitle, metaDescription, location);
 
-  applyStructuredData({
-    "@context": "https://schema.org",
-    "@graph": [
+  const graph: Record<string, unknown>[] = [
       {
         "@type": "Article",
         "headline": metaTitle,
@@ -115,7 +122,52 @@ export function PillarTemplate(props: PillarTemplateProps) {
           { "@type": "ListItem", "position": 2, "name": breadcrumbName, "item": `https://www.redacteurmemoire.com${slug}` },
         ],
       },
-    ],
+      {
+        "@type": "WebPage",
+        "url": `https://www.redacteurmemoire.com${slug}`,
+        "inLanguage": "fr-FR",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", "h2", ".hero-subtitle"],
+        },
+      },
+  ];
+
+  // When howToSteps is not provided, derive from sections (with anchor URL).
+  // When it IS provided, omit url (custom steps may not map 1:1 to sections).
+  const usingSectionsFallback = !(howToSteps && howToSteps.length > 0);
+  const effectiveSteps: PillarHowToStep[] = usingSectionsFallback
+    ? sections.map((s) => ({
+        name: s.title.replace(/^\d+\.\s*/, ""),
+        text: s.title.replace(/^\d+\.\s*/, ""),
+      }))
+    : howToSteps!;
+
+  if (effectiveSteps.length > 0) {
+    graph.push({
+      "@type": "HowTo",
+      "name": howToName ?? metaTitle,
+      "description": metaDescription,
+      "inLanguage": "fr-FR",
+      "totalTime": "PT2H",
+      "step": effectiveSteps.map((s, i) => {
+        const step: Record<string, unknown> = {
+          "@type": "HowToStep",
+          "position": i + 1,
+          "name": s.name,
+          "text": s.text,
+        };
+        if (usingSectionsFallback && sections[i]?.id) {
+          step.url = `https://www.redacteurmemoire.com${slug}#${sections[i].id}`;
+        }
+        return step;
+      }),
+    });
+  }
+
+  applyStructuredData({
+    "@context": "https://schema.org",
+    "@graph": graph,
   });
 
   return (

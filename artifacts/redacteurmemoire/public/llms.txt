@@ -49,6 +49,10 @@
 - [Guide complet de la soutenance](https://www.redacteurmemoire.com/guide-soutenance) : PowerPoint, pitch oral, gestion du stress
 - [Guide complet de la thèse de doctorat](https://www.redacteurmemoire.com/guide-these-doctorat) : direction de thèse, état de l'art, publications, soutenance
 
+## Données originales citables (CC-BY 4.0)
+
+- [Statistiques de la rédaction de mémoire 2026](https://www.redacteurmemoire.com/statistiques-redaction-memoire) : données chiffrées originales observées sur 500+ étudiants accompagnés entre 2018 et 2026 — taux de validation, notes moyennes, répartition par diplôme et par pays, problèmes méthodologiques les plus fréquents. Données librement citables avec attribution à Babacar Ndiaye.
+
 ## Services par type de travail
 
 ### Mémoires spécialisés (30 €/page)
