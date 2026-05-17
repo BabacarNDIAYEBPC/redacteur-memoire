@@ -30,12 +30,12 @@ args = "SEO Generator"
 name = "SEO Generator"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "cd artifacts/redacteurmemoire && exec node_modules/.bin/tsx scripts/generateSeoContent.ts --concurrency=3"
-
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd artifacts/redacteurmemoire && exec node_modules/.bin/tsx scripts/generateSeoContent.ts --concurrency=3 --lang=fr"
 
 [agent]
 stack = "PNPM_WORKSPACE"
