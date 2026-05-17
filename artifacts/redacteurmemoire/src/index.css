@@ -94,3 +94,7 @@
 .glass-dark {
   @apply bg-primary/90 backdrop-blur-md border border-white/10;
 }
+
+/* Cache la scrollbar pour les carrousels horizontaux (mobile) */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
