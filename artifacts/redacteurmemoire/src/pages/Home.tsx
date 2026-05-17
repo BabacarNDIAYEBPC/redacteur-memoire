@@ -196,6 +196,32 @@ export function Home() {
 
   const [showAllAvis, setShowAllAvis] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
+
+  // Auto-défilement du carrousel "Garanties" sur mobile (boucle infinie, pause à l'interaction)
+  const featuresScrollRef = useRef<HTMLDivElement>(null);
+  const [featuresPaused, setFeaturesPaused] = useState(false);
+  useEffect(() => {
+    if (featuresPaused) return;
+    const el = featuresScrollRef.current;
+    if (!el) return;
+    if (window.matchMedia("(min-width: 768px)").matches) return; // desktop : pas d'auto-scroll
+    const interval = setInterval(() => {
+      const cardWidth = el.children[0]?.getBoundingClientRect().width ?? el.clientWidth * 0.92;
+      const gap = 16;
+      const step = cardWidth + gap;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      const next = el.scrollLeft + step;
+      el.scrollTo({ left: next > maxScroll - 10 ? 0 : next, behavior: "smooth" });
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [featuresPaused]);
+
+  // Reprise auto 8s après interaction utilisateur
+  useEffect(() => {
+    if (!featuresPaused) return;
+    const t = setTimeout(() => setFeaturesPaused(false), 8000);
+    return () => clearTimeout(t);
+  }, [featuresPaused]);
   useEffect(() => {
     const interval = setInterval(() => {
       setWordIndex((prev) => (prev + 1) % rotatingWords.length);
@@ -382,17 +408,14 @@ export function Home() {
       {/* Trust Features Section */}
       <section className="py-20 bg-background relative z-20 -mt-10">
         <div className="max-w-7xl mx-auto md:px-4 sm:px-6 lg:px-8">
-          {/* Indicateur de défilement — mobile uniquement */}
-          <div className="md:hidden flex items-center justify-center gap-2 mb-4 text-xs font-semibold uppercase tracking-widest text-primary/70">
-            <ArrowRight className="w-4 h-4 -scale-x-100 animate-pulse" />
-            Glissez pour voir nos garanties
-            <ArrowRight className="w-4 h-4 animate-pulse" />
-          </div>
-          {/* Mobile : 1 carte plein écran par défilement · Desktop : grille */}
+          {/* Mobile : 1 carte plein écran qui défile automatiquement · Desktop : grille */}
           <div
+            ref={featuresScrollRef}
             tabIndex={0}
             role="region"
-            aria-label="Nos garanties — faites glisser pour voir toutes les cartes"
+            aria-label="Nos garanties — défilement automatique"
+            onTouchStart={() => setFeaturesPaused(true)}
+            onMouseDown={() => setFeaturesPaused(true)}
             className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-4 md:px-0 pb-4 md:pb-0 no-scrollbar focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-2xl"
           >
             {features.map((feature, index) => (
