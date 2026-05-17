@@ -117,17 +117,52 @@ export function BlogArticleTemplate({
               </div>
             </div>
 
-            <div className="mt-12 p-8 rounded-2xl bg-primary text-white text-center">
+            {/* Maillage interne : services associés */}
+            <div className="mt-12 p-6 md:p-8 rounded-2xl bg-gray-50 border border-gray-100">
+              <h3 className="text-xl font-display font-bold text-primary mb-2">Nos services associés</h3>
+              <p className="text-sm text-muted-foreground mb-5">Découvrez nos prestations spécialisées en lien avec cet article :</p>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {[
+                  { label: "Rédaction de mémoire", path: "/services" },
+                  { label: "Aide à la thèse", path: "/article-scientifique" },
+                  { label: "TFE Infirmier", path: "/tfe-infirmier" },
+                  { label: "Dossier VAE", path: "/vae" },
+                  { label: "Rapport de stage", path: "/rapport-de-stage" },
+                  { label: "PowerPoint soutenance", path: "/powerpoint-soutenance" },
+                  { label: "Mémoire Marketing", path: "/memoire-marketing" },
+                  { label: "Mémoire Finance", path: "/memoire-finance" },
+                  { label: "Mémoire RH", path: "/memoire-rh" },
+                ].map((s) => (
+                  <Link
+                    key={s.path}
+                    href={s.path}
+                    className="block px-4 py-2.5 rounded-lg bg-white border border-gray-200 text-sm text-primary font-medium hover:border-secondary hover:bg-secondary/5 transition-all"
+                  >
+                    {s.label} →
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 p-8 rounded-2xl bg-primary text-white text-center">
               <h3 className="text-2xl font-display font-bold mb-3">Besoin d'aide pour votre mémoire ?</h3>
               <p className="text-white/80 mb-6 max-w-lg mx-auto">
                 Nos rédacteurs experts vous accompagnent de A à Z. Devis gratuit sous 24h, zéro plagiat garanti.
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-secondary text-primary font-bold hover:bg-secondary/90 transition-colors"
-              >
-                Demander un devis gratuit
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-secondary text-primary font-bold hover:bg-secondary/90 transition-colors"
+                >
+                  Demander un devis gratuit
+                </Link>
+                <Link
+                  href="/temoignages"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 text-white font-bold hover:bg-white/20 border border-white/20 transition-colors"
+                >
+                  Voir les avis clients
+                </Link>
+              </div>
             </div>
           </div>
         </section>

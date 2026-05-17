@@ -460,13 +460,28 @@ export function Home() {
                 <span className="text-base font-bold text-primary ml-1">4,8 / 5</span>
                 <span className="text-muted-foreground text-sm">— 152 avis Google</span>
               </a>
-              <div className="flex items-center gap-2">
+              <a
+                href="https://www.superprof.fr/redaction-memoire-these-vae-tfe-infirmier-rapport-stage-plagiat-garantie-respect-delais-consignes.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+              >
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />
                 ))}
                 <span className="text-base font-bold text-primary ml-1">4,9 / 5</span>
-                <span className="text-muted-foreground text-sm">sur Superprof</span>
-              </div>
+                <span className="text-muted-foreground text-sm">— sur Superprof</span>
+              </a>
+              <a
+                href="https://www.youtube.com/@redacteurmemoire"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+              >
+                <span className="text-red-600 font-bold text-lg">▶</span>
+                <span className="text-base font-bold text-primary">16 000 abonnés</span>
+                <span className="text-muted-foreground text-sm">— YouTube</span>
+              </a>
             </div>
           </div>
 

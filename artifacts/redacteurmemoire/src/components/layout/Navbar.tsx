@@ -32,6 +32,7 @@ const navLinks = [
   // Services is replaced by mega-menu
   { name: "Tarifs", path: "/tarifs" },
   { name: "À Propos", path: "/a-propos" },
+  { name: "Témoignages", path: "/temoignages" },
   { name: "Blog", path: "/blog" },
   { name: "Vidéos", path: "/videos" },
   { name: "Contact", path: "/contact" },

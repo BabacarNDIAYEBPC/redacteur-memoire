@@ -7,6 +7,7 @@ import { Home } from "./pages/Home";
 import { Services } from "./pages/Services";
 import { Tarifs } from "./pages/Tarifs";
 import { About } from "./pages/About";
+import { Temoignages } from "./pages/Temoignages";
 import { Blog } from "./pages/Blog";
 import { Contact } from "./pages/Contact";
 import Videos from "./pages/Videos";
@@ -68,6 +69,7 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/tarifs" component={Tarifs} />
       <Route path="/a-propos" component={About} />
+      <Route path="/temoignages" component={Temoignages} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/comment-structurer-memoire-master" component={StructurerMemoire} />
       <Route path="/blog/normes-apa-guide-complet" component={NormesAPA} />

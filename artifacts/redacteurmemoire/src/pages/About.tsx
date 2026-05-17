@@ -1,10 +1,10 @@
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Award, Target, Users, GraduationCap, MapPin, Clock, BookOpen, CheckCircle } from "lucide-react";
+import { Award, Target, Users, GraduationCap, MapPin, Clock, BookOpen, CheckCircle, Linkedin, Star, ExternalLink } from "lucide-react";
 import { applySEO } from "@/lib/seo";
 
 export function About() {
-  applySEO("À Propos - Babacar NDIAYE, Expert Rédaction Académique | Rédacteur Mémoire", "Découvrez Babacar NDIAYE, rédacteur expert diplômé ESC Clermont-Ferrand, spécialiste de la rédaction de mémoires, thèses, VAE et TFE infirmier. France, Belgique, Suisse, Canada, Afrique.", "/a-propos");
+  applySEO("À Propos - Babacar NDIAYE, Expert Rédaction Académique | Rédacteur Mémoire", "Découvrez Babacar NDIAYE, rédacteur expert diplômé ESC Clermont-Ferrand, auteur publié aux Éditions universitaires européennes. 4,8/5 sur 152 avis Google.", "/a-propos");
   return (
     <Layout>
       <section className="pt-32 pb-16 bg-primary text-white">
@@ -137,8 +137,8 @@ export function About() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { value: "+500", label: "Travaux rédigés" },
-              { value: "4 ans", label: "D'expérience" },
-              { value: "4.9/5", label: "Note Superprof" },
+              { value: "4,8/5", label: "152 avis Google" },
+              { value: "16 000", label: "Abonnés YouTube" },
               { value: "< 5%", label: "Taux de plagiat" },
             ].map((stat, i) => (
               <motion.div
@@ -152,6 +152,114 @@ export function About() {
                 <div className="text-white/70 text-sm uppercase tracking-wide">{stat.label}</div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Parcours & Réseaux */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.img
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              src={`${import.meta.env.BASE_URL}images/portrait-fondateur.jpg`}
+              alt="Babacar NDIAYE — Rédacteur académique, auteur publié"
+              className="w-full max-w-md mx-auto rounded-3xl shadow-2xl object-cover"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <p className="text-sm font-bold text-secondary uppercase tracking-widest mb-2">Parcours</p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-6">Un parcours académique solide</h2>
+              <ul className="space-y-3 mb-6 text-muted-foreground">
+                <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">Classe préparatoire HEC</strong> — option scientifique</span></li>
+                <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">Master 2 PGE</strong> — ESC Clermont-Ferrand</span></li>
+                <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">Auteur publié</strong> — Éditions universitaires européennes</span></li>
+                <li className="flex gap-3"><CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" /><span><strong className="text-primary">+4 ans d'expérience</strong> · 500+ étudiants accompagnés</span></li>
+              </ul>
+              <a
+                href="https://www.linkedin.com/in/babacar-ndiaye-m"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0A66C2] text-white font-bold hover:bg-[#004182] transition-colors"
+              >
+                <Linkedin className="w-5 h-5" /> Voir le parcours complet sur LinkedIn
+              </a>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ouvrages publiés */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs font-bold uppercase tracking-widest mb-3">
+              <BookOpen className="w-4 h-4" /> Auteur publié
+            </div>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-3">Deux ouvrages méthodologiques publiés</h2>
+            <p className="text-muted-foreground">Éditions universitaires européennes — disponibles chez Cultura, Decitre et LesLibraires.ca</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a
+              href="https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:border-secondary transition-all"
+            >
+              <div className="w-16 h-20 mb-4 rounded-md bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow-md">
+                <BookOpen className="w-8 h-8 text-secondary" />
+              </div>
+              <h3 className="font-display font-bold text-xl text-primary mb-2 leading-snug">Guide du mémoire</h3>
+              <p className="text-sm text-muted-foreground mb-1">Méthodologie de la recherche</p>
+              <p className="text-xs text-muted-foreground mb-4">ISBN : 9783639547498</p>
+              <span className="inline-flex items-center gap-1 text-sm font-bold text-secondary group-hover:gap-2 transition-all">Disponible sur LesLibraires.ca <ExternalLink className="w-3.5 h-3.5" /></span>
+            </a>
+            <a
+              href="https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:border-secondary transition-all"
+            >
+              <div className="w-16 h-20 mb-4 rounded-md bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow-md">
+                <BookOpen className="w-8 h-8 text-secondary" />
+              </div>
+              <h3 className="font-display font-bold text-xl text-primary mb-2 leading-snug">Méthodes de recherche scientifique</h3>
+              <p className="text-sm text-muted-foreground mb-1">Éditions universitaires européennes</p>
+              <p className="text-xs text-muted-foreground mb-4">ISBN : 9783639609172</p>
+              <span className="inline-flex items-center gap-1 text-sm font-bold text-secondary group-hover:gap-2 transition-all">Disponible sur Decitre <ExternalLink className="w-3.5 h-3.5" /></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Preuves sociales */}
+      <section className="py-16 bg-white border-y border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center text-2xl md:text-3xl font-display font-bold text-primary mb-10">Reconnu sur les plateformes de référence</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="https://share.google/z1XTitWV05ptcNxLu" target="_blank" rel="noopener noreferrer"
+              className="block p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg border border-gray-100 transition-all text-center">
+              <div className="flex justify-center mb-2">{[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />)}</div>
+              <p className="text-2xl font-display font-bold text-primary">4,8 / 5</p>
+              <p className="text-sm text-muted-foreground mt-1">152 avis Google ↗</p>
+            </a>
+            <a href="https://www.superprof.fr/redaction-memoire-these-vae-tfe-infirmier-rapport-stage-plagiat-garantie-respect-delais-consignes.html" target="_blank" rel="noopener noreferrer"
+              className="block p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg border border-gray-100 transition-all text-center">
+              <div className="flex justify-center mb-2">{[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />)}</div>
+              <p className="text-2xl font-display font-bold text-primary">4,9 / 5</p>
+              <p className="text-sm text-muted-foreground mt-1">sur Superprof ↗</p>
+            </a>
+            <a href="https://www.youtube.com/@redacteurmemoire" target="_blank" rel="noopener noreferrer"
+              className="block p-6 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-lg border border-gray-100 transition-all text-center">
+              <span className="text-red-600 font-bold text-3xl">▶</span>
+              <p className="text-2xl font-display font-bold text-primary mt-1">16 000</p>
+              <p className="text-sm text-muted-foreground mt-1">abonnés YouTube ↗</p>
+            </a>
           </div>
         </div>
       </section>

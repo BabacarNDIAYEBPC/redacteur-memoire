@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.redacteurmemoire.com/temoignages</loc>
+    <lastmod>2026-05-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.redacteurmemoire.com/blog</loc>
     <lastmod>2026-05-17</lastmod>
     <changefreq>weekly</changefreq>
