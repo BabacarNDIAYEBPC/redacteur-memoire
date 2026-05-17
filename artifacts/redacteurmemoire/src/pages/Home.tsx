@@ -311,13 +311,13 @@ export function Home() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8 }}
-                className="w-full max-w-lg space-y-5"
+                className="w-full max-w-2xl space-y-5"
               >
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
                   <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
                   Service d'excellence académique
                 </div>
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-primary leading-tight">
+                <h1 className="text-3xl md:text-[2.25rem] lg:text-[2.5rem] font-display font-bold text-primary leading-tight whitespace-nowrap">
                   Rédaction de{" "}
                   <span className="inline-block relative">
                     <AnimatePresence mode="wait">
@@ -327,18 +327,14 @@ export function Home() {
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: -30, opacity: 0 }}
                         transition={{ duration: 0.4 }}
-                        className="inline-block text-[#0277BD]"
+                        className="inline-block text-secondary"
                       >
                         {rotatingWords[wordIndex]}
                       </motion.span>
                     </AnimatePresence>
-                  </span>
-                  <br />
+                  </span>{" "}
                   <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
                 </h1>
-                <p className="text-xl text-[#1a6fb5] font-semibold italic">
-                  Taux de plagiat garanti &lt; 5%
-                </p>
                 <p className="text-base text-gray-700 leading-relaxed">
                   Vous cherchez une aide à la rédaction de mémoire ? Que vous soyez en France, Belgique, Suisse, Canada ou Afrique, notre équipe de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
                   <strong className="text-primary">+500 travaux rédigés</strong>{" "}
@@ -348,14 +344,14 @@ export function Home() {
                   <a
                     href="#devis"
                     onClick={(e) => { e.preventDefault(); document.getElementById("devis")?.scrollIntoView({ behavior: "smooth" }); }}
-                    className="px-7 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center hover:bg-primary hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
+                    className="px-7 py-4 rounded-xl bg-[#1a6fb5] text-white font-bold text-base text-center hover:bg-primary hover:shadow-xl transition-all duration-300 inline-flex items-center justify-center gap-2 group cursor-pointer whitespace-nowrap"
                   >
                     Demander un devis gratuit
                     <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </a>
                   <Link
                     href="/services"
-                    className="px-7 py-4 rounded-xl border border-primary/30 text-primary font-medium text-base text-center hover:bg-primary/5 transition-all duration-300"
+                    className="px-7 py-4 rounded-xl border border-primary/30 text-primary font-medium text-base text-center hover:bg-primary/5 transition-all duration-300 whitespace-nowrap"
                   >
                     Découvrir nos services
                   </Link>
