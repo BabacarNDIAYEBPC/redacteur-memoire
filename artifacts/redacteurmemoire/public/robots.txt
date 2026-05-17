@@ -1,8 +1,10 @@
 User-agent: *
 Allow: /
 
+# Sitemap index (lists all child sitemaps)
 Sitemap: https://www.redacteurmemoire.com/sitemap.xml
 
+# AI crawlers (allowed for visibility in AI answer engines)
 User-agent: GPTBot
 Allow: /
 
@@ -25,4 +27,7 @@ User-agent: Bytespider
 Allow: /
 
 User-agent: CCBot
+Allow: /
+
+User-agent: IndexNowBot
 Allow: /

@@ -4,6 +4,9 @@ import { motion } from "framer-motion";
 import { Link, useRoute } from "wouter";
 import { CheckCircle, Shield, Clock, GraduationCap, ArrowRight, MessageCircle, MapPin, Lightbulb, BookOpen, Globe2 } from "lucide-react";
 import { applySEO, applyStructuredData } from "@/lib/seo";
+import { buildAllStructuredData, buildBreadcrumbs } from "@/lib/seoStructuredData";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
   resolveMatrix, buildMatrixPath, buildAlternateLangPath,
@@ -73,15 +76,8 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
     alternate: altPath ? { lang: lang === "fr" ? "en" : "fr", path: altPath } : null,
   });
 
-  applyStructuredData({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": c.faqs.map((f) => ({
-      "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": { "@type": "Answer", "text": f.a },
-    })),
-  });
+  applyStructuredData(buildAllStructuredData(r, c, canonicalPath));
+  const crumbs = buildBreadcrumbs(r);
 
   const waUrl = buildWhatsAppUrl({
     lang,
@@ -101,8 +97,9 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
 
   return (
     <Layout>
+      <Breadcrumbs crumbs={crumbs} />
       {/* HERO */}
-      <section className="pt-24 md:pt-32 pb-12 md:pb-16 bg-primary text-white relative overflow-hidden">
+      <section className="pt-12 md:pt-16 pb-12 md:pb-16 bg-primary text-white relative overflow-hidden">
         <div className="absolute right-0 top-0 opacity-10 pointer-events-none hidden md:block">
           <BookOpen className="w-96 h-96 -translate-y-20 translate-x-20" />
         </div>
@@ -381,6 +378,7 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
           )}
         </div>
       </section>
+      <RelatedLinks resolved={r} />
     </Layout>
   );
 }

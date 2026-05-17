@@ -108,16 +108,32 @@ export function applySEO(title: string, description: string, path?: string, opts
   }, [title, description, path, opts.lang, opts.alternate?.path]);
 }
 
-export function applyStructuredData(data: Record<string, unknown>) {
+export function applyStructuredData(
+  data: Record<string, unknown> | Record<string, unknown>[]
+) {
+  const items = Array.isArray(data) ? data : [data];
+  const json = JSON.stringify(items);
   useEffect(() => {
-    let script = document.querySelector('script[data-seo-ld]') as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement("script");
+    document.querySelectorAll('script[data-seo-ld]').forEach((el) => el.remove());
+    items.forEach((entry, i) => {
+      const script = document.createElement("script");
       script.type = "application/ld+json";
-      script.setAttribute("data-seo-ld", "true");
+      script.setAttribute("data-seo-ld", String(i));
+      script.textContent = JSON.stringify(entry);
       document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(data);
-    return () => { script?.remove(); };
-  }, [JSON.stringify(data)]);
+    });
+    return () => {
+      document.querySelectorAll('script[data-seo-ld]').forEach((el) => el.remove());
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [json]);
 }
+
+export const SITE = {
+  url: "https://www.redacteurmemoire.com",
+  name: "Rédacteur Mémoire",
+  legalName: "Rédacteur Mémoire",
+  email: "redaction@redacteurmemoire.com",
+  phone: "+33661956495",
+  whatsapp: "+33661956495",
+};

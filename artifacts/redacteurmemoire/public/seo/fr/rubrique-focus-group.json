@@ -1,0 +1,88 @@
+{
+  "metaTitle": "Focus group : méthode d'entretien collectif | Rédacteur Mémoire",
+  "metaDescription": "Découvrez la méthode du focus group pour vos mémoires. Accompagnement à 30 € la page. Contactez-nous pour plus d'infos !",
+  "h1": "Focus group : méthode efficace pour vos recherches collectives",
+  "intro": [
+    "Le focus group est une méthode de recherche qualitative qui réunit un groupe de 6 à 10 participants pour explorer des représentations et des arguments partagés. Ce type d'entretien collectif est particulièrement utile pour comprendre des perceptions, des attitudes et des comportements autour d'un sujet donné.",
+    "Dans le cadre d'un mémoire, le focus group permet d'enrichir l'analyse des données en apportant des perspectives variées. Les échanges entre participants peuvent faire émerger des thèmes récurrents et des divergences, offrant ainsi une profondeur d'analyse essentielle à la recherche académique.",
+    "Rédacteur Mémoire propose un accompagnement personnalisé pour la réalisation de focus groups, garantissant une méthodologie rigoureuse et adaptée à votre sujet. Nos experts vous aident à concevoir, animer et analyser ces entretiens afin de maximiser la pertinence de vos résultats."
+  ],
+  "localContext": [
+    "Accompagnement sur mesure en méthodologie de recherche.",
+    "Experts disponibles pour des conseils en direct.",
+    "Ressources en français adaptées à chaque région francophone.",
+    "Analyse et synthèse des données collectées garanties.",
+    "Confidentialité des participants et des données respectée.",
+    "Tarif compétitif de 30 € par page pour un soutien complet."
+  ],
+  "methodology": [
+    {
+      "title": "Définition des objectifs",
+      "body": "Avant de réaliser un focus group, il est crucial de définir clairement vos objectifs de recherche. Quelles questions souhaitez-vous explorer ? Cette étape détermine le choix des participants et les thèmes à aborder."
+    },
+    {
+      "title": "Sélection des participants",
+      "body": "Identifiez et recrutez des participants représentatifs de votre cible. Assurez-vous que le groupe soit homogène en termes de caractéristiques pertinentes pour éviter les biais et favoriser un échange riche."
+    },
+    {
+      "title": "Élaboration du guide d'entretien",
+      "body": "Créez un guide structuré contenant des questions ouvertes qui orientent la discussion sans l'orienter. Cela permet de garantir que tous les thèmes importants soient abordés tout en laissant place à des échanges spontanés."
+    },
+    {
+      "title": "Animation de la session",
+      "body": "L’animateur doit créer un climat de confiance propice aux échanges. Il est essentiel de modérer le groupe pour encourager la participation de tous et gérer les dynamiques de groupe afin d'éviter les tensions."
+    },
+    {
+      "title": "Analyse des données",
+      "body": "Après la session, enregistrez et transcrivez les échanges pour procéder à une analyse qualitative. Identifiez les thèmes récurrents et les divergences pour enrichir votre mémoire. Utilisez des outils d'analyse comme NVivo ou Atlas.ti."
+    }
+  ],
+  "tips": [
+    {
+      "title": "Préparation est clé",
+      "body": "Préparez-vous minutieusement avant la session. Familiarisez-vous avec le guide d'entretien et anticipez les réponses potentielles. Cela vous permettra de gérer la discussion de manière plus efficace."
+    },
+    {
+      "title": "Diversité des participants",
+      "body": "Assurez-vous d'inclure des participants avec des points de vue différents pour enrichir la discussion. Une diversité bien pensée peut conduire à des résultats plus complets et nuancés."
+    },
+    {
+      "title": "Écoute active",
+      "body": "Pratiquez l'écoute active pendant les échanges. Posez des questions de suivi pour approfondir les idées émises par les participants, ce qui peut révéler des insights inattendus."
+    },
+    {
+      "title": "Respectez la confidentialité",
+      "body": "Informez clairement les participants sur la confidentialité de leurs réponses. Cela les encouragera à s'exprimer librement et à partager des opinions authentiques."
+    },
+    {
+      "title": "Restez neutre",
+      "body": "L’animateur doit garder une posture neutre, évitant de donner son avis ou de guider les participants vers une réponse. Cela garantit l'objectivité des résultats obtenus."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Quel est le tarif pour un focus group ?",
+      "a": "Le tarif pour l'accompagnement dans la réalisation d'un focus group est de 30 € par page. Ce tarif inclut la préparation, l'animation et l'analyse des résultats."
+    },
+    {
+      "q": "Combien de temps faut-il pour organiser un focus group ?",
+      "a": "Le temps nécessaire pour organiser un focus group varie selon la disponibilité des participants et la préparation. Comptez environ 2 à 4 semaines pour une planification efficace."
+    },
+    {
+      "q": "Comment garantir la confidentialité des participants ?",
+      "a": "Nous garantissons la confidentialité des participants en ne divulguant aucune information personnelle et en anonymisant les données collectées lors des entretiens."
+    },
+    {
+      "q": "Quelles sont les méthodes anti-plagiat utilisées ?",
+      "a": "Rédacteur Mémoire utilise des outils de détection de plagiat comme Compilatio et Turnitin pour garantir l'originalité et l'intégrité académique de votre travail."
+    },
+    {
+      "q": "Puis-je modifier le guide d'entretien proposé ?",
+      "a": "Oui, le guide d'entretien est un document flexible. Vous pouvez le modifier selon vos besoins spécifiques pour l'adapter à votre sujet de recherche."
+    },
+    {
+      "q": "Quels types d'analyse sont faits après le focus group ?",
+      "a": "Après le focus group, une analyse qualitative est effectuée pour identifier les thèmes principaux, les divergences et les insights, assurant ainsi une interprétation riche des données."
+    }
+  ]
+}

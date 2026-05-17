@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /**
- * Generates public/sitemap.xml enumerating the full SEO matrix.
+ * Generates sitemap-index.xml + child sitemaps under public/.
+ * Splits URLs into logical buckets to stay well below Google's 50k / 50MB limits
+ * and let Search Console show per-bucket indexing stats.
+ *
  * Run: pnpm --filter @workspace/redacteurmemoire run seo:sitemap
  */
 import { writeFileSync } from "node:fs";
@@ -27,124 +30,141 @@ const STATIC_ROUTES = [
 
 const today = new Date().toISOString().split("T")[0];
 
-function enumerateMatrix(services, countries) {
-  const urls = [];
-  for (const s of services) {
-    for (const c of countries) {
-      // country-level
-      urls.push({ s: s.slug, c: c.slug, city: null });
-      // city-level
-      for (const city of c.cities) {
-        urls.push({ s: s.slug, c: c.slug, city: city.slug });
+function xmlEscape(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+type UrlEntry = {
+  path: string;
+  /** Language of THIS entry's URL (self). */
+  lang?: "fr" | "en";
+  priority?: string;
+  changefreq?: string;
+  alternates?: { lang: "fr" | "en"; path: string }[];
+};
+
+function writeUrlset(filename: string, entries: UrlEntry[]) {
+  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+  xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+  for (const e of entries) {
+    xml += `  <url>\n    <loc>${SITE}${xmlEscape(e.path)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${e.changefreq ?? "monthly"}</changefreq>\n    <priority>${e.priority ?? "0.7"}</priority>\n`;
+    if (e.alternates && e.alternates.length > 0 && e.lang) {
+      // Self
+      xml += `    <xhtml:link rel="alternate" hreflang="${e.lang}" href="${SITE}${xmlEscape(e.path)}"/>\n`;
+      // Alternates
+      for (const a of e.alternates) {
+        xml += `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${SITE}${xmlEscape(a.path)}"/>\n`;
+      }
+      // x-default → FR
+      const frPath = e.lang === "fr" ? e.path : e.alternates.find((a) => a.lang === "fr")?.path;
+      if (frPath) {
+        xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${xmlEscape(frPath)}"/>\n`;
       }
     }
+    xml += `  </url>\n`;
   }
-  return urls;
+  xml += "</urlset>\n";
+  const outPath = resolve(__dirname, "..", "public", filename);
+  writeFileSync(outPath, xml, "utf8");
+  return { file: filename, count: entries.length };
 }
 
-function urlFor(lang, s, c, city) {
-  const prefix = lang === "en" ? "/en" : "";
-  return city ? `${prefix}/services/${s}/${c}/${city}` : `${prefix}/services/${s}/${c}`;
-}
+// ─── Build URL buckets ────────────────────────────────────────────────────
+const staticEntries: UrlEntry[] = STATIC_ROUTES.map((p) => ({
+  path: p, priority: p === "/" ? "1.0" : "0.8", changefreq: "weekly",
+}));
 
-function altPair(lang: "fr" | "en", s: string, c: string, city: string | null) {
-  if (lang !== "fr") return null;
-  const es = SERVICE_FR_TO_EN[s];
-  const ec = COUNTRY_FR_TO_EN[c];
-  if (!es || !ec) return null;
-  if (city) {
-    // Only carry city if it exists in the EN country
-    const enCountry = findCountry("en", ec);
-    if (!enCountry?.cities.some((x) => x.slug === city)) return null;
+// Phase 1 — Service × Pays × Ville (FR)
+const phase1Fr: UrlEntry[] = [];
+for (const s of SERVICES_FR) {
+  for (const c of COUNTRIES_FR) {
+    const enS = SERVICE_FR_TO_EN[s.slug];
+    const enC = COUNTRY_FR_TO_EN[c.slug];
+    phase1Fr.push({
+      path: `/services/${s.slug}/${c.slug}`,
+      lang: "fr",
+      priority: "0.7",
+      alternates: enS && enC ? [{ lang: "en", path: `/en/services/${enS}/${enC}` }] : undefined,
+    });
+    for (const city of c.cities) {
+      const enHasCity = enS && enC && findCountry("en", enC)?.cities.some((x) => x.slug === city.slug);
+      phase1Fr.push({
+        path: `/services/${s.slug}/${c.slug}/${city.slug}`,
+        lang: "fr",
+        priority: "0.7",
+        alternates: enHasCity ? [{ lang: "en", path: `/en/services/${enS}/${enC}/${city.slug}` }] : undefined,
+      });
+    }
   }
-  return { lang: "en" as const, s: es, c: ec };
 }
 
-const frUrls = enumerateMatrix(SERVICES_FR, COUNTRIES_FR);
-const enUrls = enumerateMatrix(SERVICES_EN, COUNTRIES_EN);
+// Phase 1 — EN
+const phase1En: UrlEntry[] = [];
+for (const s of SERVICES_EN) {
+  for (const c of COUNTRIES_EN) {
+    phase1En.push({ path: `/en/services/${s.slug}/${c.slug}`, priority: "0.7" });
+    for (const city of c.cities) {
+      phase1En.push({ path: `/en/services/${s.slug}/${c.slug}/${city.slug}`, priority: "0.7" });
+    }
+  }
+}
 
-// FR — niveau × géo
-const frLevelUrls: Array<{ s: string; level: string; c: string; city: string | null }> = [];
+// Phase 2 — Service × Niveau × Géo
+const phase2: UrlEntry[] = [];
 for (const s of SERVICES_FR) {
   const lvls = SERVICE_LEVELS_FR[s.slug];
   if (!lvls) continue;
   for (const level of lvls) {
     for (const c of COUNTRIES_FR) {
-      frLevelUrls.push({ s: s.slug, level, c: c.slug, city: null });
-      for (const city of c.cities) frLevelUrls.push({ s: s.slug, level, c: c.slug, city: city.slug });
+      phase2.push({ path: `/services/${s.slug}/niveau/${level}/${c.slug}`, priority: "0.6" });
+      for (const city of c.cities) {
+        phase2.push({ path: `/services/${s.slug}/niveau/${level}/${c.slug}/${city.slug}`, priority: "0.6" });
+      }
     }
   }
 }
 
-// FR — écoles
-const frSchoolUrls = enumerateSchoolCombos().map((co) => ({
-  s: co.service, level: co.level, school: co.school.slug,
+// Phase 3 — Écoles
+const phase3: UrlEntry[] = enumerateSchoolCombos().map((co) => ({
+  path: co.level
+    ? `/services/${co.service}/niveau/${co.level}/ecole/${co.school.slug}`
+    : `/services/${co.service}/ecole/${co.school.slug}`,
+  priority: "0.7",
 }));
 
-// FR — rubriques [× ville]
-const frRubricUrls = enumerateRubricCombos().map((co) => ({
-  rubric: co.rubric.slug, city: co.city?.slug ?? null,
+// Phase 4 — Rubriques [× ville]
+const phase4: UrlEntry[] = enumerateRubricCombos().map((co) => ({
+  path: co.city ? `/rubrique/${co.rubric.slug}/${co.city.slug}` : `/rubrique/${co.rubric.slug}`,
+  priority: co.city ? "0.5" : "0.6",
 }));
 
-console.log(`FR matrix URLs:        ${frUrls.length}`);
-console.log(`FR niveau × géo URLs:  ${frLevelUrls.length}`);
-console.log(`FR écoles URLs:        ${frSchoolUrls.length}`);
-console.log(`FR rubriques URLs:     ${frRubricUrls.length}`);
-console.log(`EN matrix URLs:        ${enUrls.length}`);
-console.log(`Static routes:         ${STATIC_ROUTES.length}`);
-console.log(`TOTAL:                 ${frUrls.length + frLevelUrls.length + frSchoolUrls.length + frRubricUrls.length + enUrls.length + STATIC_ROUTES.length}`);
+// ─── Write child sitemaps ─────────────────────────────────────────────────
+const written = [
+  writeUrlset("sitemap-static.xml", staticEntries),
+  writeUrlset("sitemap-services-fr.xml", phase1Fr),
+  writeUrlset("sitemap-services-en.xml", phase1En),
+  writeUrlset("sitemap-niveau.xml", phase2),
+  writeUrlset("sitemap-ecoles.xml", phase3),
+  writeUrlset("sitemap-rubriques.xml", phase4),
+];
 
-function xmlEscape(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// ─── Sitemap index ────────────────────────────────────────────────────────
+let idx = '<?xml version="1.0" encoding="UTF-8"?>\n';
+idx += '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+for (const w of written) {
+  idx += `  <sitemap><loc>${SITE}/${w.file}</loc><lastmod>${today}</lastmod></sitemap>\n`;
 }
+idx += "</sitemapindex>\n";
 
-let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+const indexPath = resolve(__dirname, "..", "public", "sitemap.xml");
+writeFileSync(indexPath, idx, "utf8");
 
-for (const path of STATIC_ROUTES) {
-  xml += `  <url><loc>${SITE}${path}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n`;
-}
-
-for (const { s, c, city } of frUrls) {
-  const path = urlFor("fr", s, c, city);
-  const alt = altPair("fr", s, c, city);
-  const altPath = alt ? urlFor("en", alt.s, alt.c, city) : null;
-  xml += `  <url>\n    <loc>${SITE}${xmlEscape(path)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n`;
-  if (altPath) {
-    xml += `    <xhtml:link rel="alternate" hreflang="fr" href="${SITE}${xmlEscape(path)}"/>\n`;
-    xml += `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${xmlEscape(altPath)}"/>\n`;
-    xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${xmlEscape(path)}"/>\n`;
-  }
-  xml += `  </url>\n`;
-}
-
-// FR — niveau × géo
-for (const { s, level, c, city } of frLevelUrls) {
-  const path = city ? `/services/${s}/niveau/${level}/${c}/${city}` : `/services/${s}/niveau/${level}/${c}`;
-  xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
-}
-
-// FR — écoles
-for (const { s, level, school } of frSchoolUrls) {
-  const path = level
-    ? `/services/${s}/niveau/${level}/ecole/${school}`
-    : `/services/${s}/ecole/${school}`;
-  xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
-}
-
-// FR — rubriques [× ville]
-for (const { rubric, city } of frRubricUrls) {
-  const path = city ? `/rubrique/${rubric}/${city}` : `/rubrique/${rubric}`;
-  xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
-}
-
-for (const { s, c, city } of enUrls) {
-  const path = urlFor("en", s, c, city);
-  xml += `  <url><loc>${SITE}${xmlEscape(path)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
-}
-
-xml += "</urlset>\n";
-
-const outPath = resolve(__dirname, "..", "public", "sitemap.xml");
-writeFileSync(outPath, xml, "utf8");
-console.log(`✅ Sitemap written: ${outPath}`);
+// ─── Summary ──────────────────────────────────────────────────────────────
+const total = written.reduce((sum, w) => sum + w.count, 0);
+console.log("─────────────────────────────────────────────");
+console.log(" Sitemap index written");
+console.log("─────────────────────────────────────────────");
+for (const w of written) console.log(`  ${w.file.padEnd(28)} ${String(w.count).padStart(6)} URLs`);
+console.log("─────────────────────────────────────────────");
+console.log(`  TOTAL                        ${String(total).padStart(6)} URLs`);
+console.log(`  Index: ${indexPath}`);

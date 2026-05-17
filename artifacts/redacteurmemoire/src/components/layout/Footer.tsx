@@ -1,6 +1,28 @@
 import { Link, useLocation } from "wouter";
 import { Mail, Phone, MapPin, ArrowRight, BookOpen, Clock, ShieldCheck, Facebook, Youtube } from "lucide-react";
 import { useState } from "react";
+import { SERVICES_FR, COUNTRIES_FR } from "@/data/seoTaxonomy";
+import { RUBRICS_FR } from "@/data/seoRubrics";
+
+const TOP_CITY_SLUGS = [
+  "paris", "lyon", "marseille", "toulouse", "bordeaux", "lille", "nantes", "strasbourg",
+  "montpellier", "nice", "bruxelles", "geneve", "lausanne", "montreal",
+  "luxembourg-ville", "casablanca", "abidjan", "dakar",
+];
+
+function topCityLinks() {
+  const links: { name: string; path: string; countrySlug: string }[] = [];
+  for (const slug of TOP_CITY_SLUGS) {
+    for (const country of COUNTRIES_FR) {
+      const city = country.cities.find((c) => c.slug === slug);
+      if (city) {
+        links.push({ name: city.name, path: `/services/memoire/${country.slug}/${city.slug}`, countrySlug: country.slug });
+        break;
+      }
+    }
+  }
+  return links.slice(0, 18);
+}
 
 export function Footer() {
   const [, setLocation] = useLocation();
@@ -126,6 +148,46 @@ export function Footer() {
                 <MapPin size={20} className="mt-0.5 text-secondary flex-shrink-0" />
                 <span className="text-sm">Service disponible partout en France et pays francophones.</span>
               </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Dynamic SEO link clusters */}
+        <div className="border-t border-white/10 pt-12 pb-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">Villes principales</h4>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+              {topCityLinks().map((c) => (
+                <li key={c.path}>
+                  <Link href={c.path} className="text-white/60 hover:text-secondary text-xs transition-colors">
+                    Mémoire {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">Tous nos services</h4>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+              {SERVICES_FR.slice(0, 12).map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}/france`} className="text-white/60 hover:text-secondary text-xs transition-colors">
+                    {s.metaNoun}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">Méthodologie</h4>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+              {RUBRICS_FR.filter((r) => r.category === "methode" || r.category === "section").slice(0, 12).map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/rubrique/${r.slug}`} className="text-white/60 hover:text-secondary text-xs transition-colors">
+                    {r.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
