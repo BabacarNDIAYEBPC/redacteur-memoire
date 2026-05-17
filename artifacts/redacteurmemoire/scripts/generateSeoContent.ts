@@ -15,7 +15,8 @@
 import { writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SERVICES_FR, SERVICES_EN, COUNTRIES_FR, COUNTRIES_EN } from "../src/data/seoTaxonomy";
+import { SERVICES_FR, SERVICES_EN, COUNTRIES_FR, COUNTRIES_EN, LEVELS_FR, SERVICE_LEVELS_FR, findService } from "../src/data/seoTaxonomy";
+import { SCHOOLS_FR, SCHOOL_CATEGORY_RULES, enumerateSchoolCombos } from "../src/data/seoSchools";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = resolve(__dirname, "..", "public", "seo");
