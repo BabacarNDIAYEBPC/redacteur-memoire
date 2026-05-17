@@ -34,11 +34,11 @@ const ONLY_COUNTRY = args.country;    // slug
 const MODEL = args.model || "gpt-4o-mini";
 const CONCURRENCY = parseInt(args.concurrency || "5", 10);
 
-// Prefer Replit AI Integrations proxy if configured, otherwise fall back to direct OpenAI key.
-const OPENAI_KEY = process.env.AI_INTEGRATIONS_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
-const OPENAI_BASE = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL || "https://api.openai.com/v1";
+// Use the user's direct OpenAI API key (their credits).
+const OPENAI_KEY = process.env.OPENAI_API_KEY;
+const OPENAI_BASE = "https://api.openai.com/v1";
 if (!OPENAI_KEY) {
-  console.error("❌ Neither AI_INTEGRATIONS_OPENAI_API_KEY nor OPENAI_API_KEY is set.");
+  console.error("❌ OPENAI_API_KEY is not set. Add it via the Secrets pane.");
   process.exit(1);
 }
 console.log(`Using OpenAI endpoint: ${OPENAI_BASE}`);

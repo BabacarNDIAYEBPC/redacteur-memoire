@@ -111,6 +111,18 @@ function Router() {
       <Route path="/redaction-memoire-monaco" component={RedactionMonaco} />
 
       {/* SEO programmatic matrix — FR */}
+      <Route path="/services/:service/niveau/:level/:country/:city">
+        {() => <ServiceLocationPage lang="fr" />}
+      </Route>
+      <Route path="/services/:service/niveau/:level/ecole/:school">
+        {() => <ServiceLocationPage lang="fr" />}
+      </Route>
+      <Route path="/services/:service/niveau/:level/:country">
+        {() => <ServiceLocationPage lang="fr" />}
+      </Route>
+      <Route path="/services/:service/ecole/:school">
+        {() => <ServiceLocationPage lang="fr" />}
+      </Route>
       <Route path="/services/:service/:country/:city">
         {() => <ServiceLocationPage lang="fr" />}
       </Route>
