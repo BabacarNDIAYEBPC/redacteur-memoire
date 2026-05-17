@@ -10,7 +10,7 @@
  * Run after a full generation pass:
  *   pnpm --filter @workspace/redacteurmemoire run seo:indexnow
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,14 +21,13 @@ const PUBLIC_DIR = resolve(__dirname, "..", "public");
 
 // Read the IndexNow key from public/<key>.txt (the key file's basename IS the key)
 function readKey(): string {
-  const fs = require("node:fs") as typeof import("node:fs");
-  const files = fs.readdirSync(PUBLIC_DIR);
+  const files = readdirSync(PUBLIC_DIR);
   const keyFile = files.find((f) => /^[a-f0-9]{32}\.txt$/i.test(f));
   if (!keyFile) {
     throw new Error("IndexNow key file not found in public/. Expected a <32-hex>.txt file.");
   }
   const key = keyFile.replace(/\.txt$/, "");
-  const body = fs.readFileSync(resolve(PUBLIC_DIR, keyFile), "utf8").trim();
+  const body = readFileSync(resolve(PUBLIC_DIR, keyFile), "utf8").trim();
   if (body !== key) {
     throw new Error(`IndexNow key file content (${body}) must equal its filename (${key}).`);
   }
