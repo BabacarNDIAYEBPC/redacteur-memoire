@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send } from "lucide-react";
+import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send, Phone } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { applySEO, applyStructuredData } from "@/lib/seo";
 import { YouTubeWidget } from "@/components/YouTubeWidget";
@@ -836,6 +836,181 @@ export function Home() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
+        </div>
+      </section>
+
+      {/* ══ Comment je travaille — Méthode personnelle ══ */}
+      <section className="py-20 md:py-24 bg-gradient-to-br from-primary/5 via-white to-[#1a6fb5]/5 border-y border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
+            <p className="text-sm font-bold text-secondary uppercase tracking-widest mb-3">Ma méthode</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary leading-tight mb-4">
+              Comment je travaille avec vous
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Un accompagnement humain, sans engagement au premier contact, avec une feuille de route claire et des corrections illimitées à chaque étape.
+            </p>
+          </motion.div>
+
+          <div className="space-y-6">
+            {/* Étape 1 — L'appel découverte */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8"
+            >
+              <div className="flex flex-col md:flex-row gap-5 md:gap-6">
+                <div className="flex-shrink-0">
+                  <div className="w-14 h-14 rounded-full bg-[#1a6fb5] text-white flex items-center justify-center font-bold text-xl shadow-md">
+                    1
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xl md:text-2xl font-display font-bold text-primary mb-2">
+                    L'appel découverte — sans engagement
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed mb-3">
+                    Vous m'appelez, et que vous commandiez ou non, je prends le temps de vous écouter. Une heure, parfois deux s'il le faut. Je tiens à cerner précisément votre sujet, votre niveau, votre échéance et vos contraintes.
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Très souvent, derrière une demande d'aide à la rédaction se cache une histoire personnelle&nbsp;: surcharge, fatigue, conflits familiaux, période de doute, sentiment d'être dépassé par les études. <strong className="text-primary">Je suis là pour comprendre l'ensemble du contexte</strong>, sans jugement, afin de vous proposer la solution la plus juste pour vous.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Étape 2 — La feuille de route */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8"
+            >
+              <div className="flex flex-col md:flex-row gap-5 md:gap-6">
+                <div className="flex-shrink-0">
+                  <div className="w-14 h-14 rounded-full bg-[#1a6fb5] text-white flex items-center justify-center font-bold text-xl shadow-md">
+                    2
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xl md:text-2xl font-display font-bold text-primary mb-2">
+                    Une feuille de route claire, en deux parties
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed mb-5">
+                    Une fois les contours de votre projet bien saisis, je vous propose une méthodologie structurée et un calendrier précis. Le travail est découpé en deux livraisons distinctes, chacune validée avant de passer à la suivante.
+                  </p>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="rounded-xl border border-[#1a6fb5]/20 bg-[#1a6fb5]/5 p-5">
+                      <p className="text-xs font-bold text-[#1a6fb5] uppercase tracking-wider mb-2">Partie 1 — Cadrage théorique</p>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-[#1a6fb5] flex-shrink-0 mt-0.5" />
+                          <span>Élaboration du plan détaillé</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-[#1a6fb5] flex-shrink-0 mt-0.5" />
+                          <span>Problématique et hypothèses</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-[#1a6fb5] flex-shrink-0 mt-0.5" />
+                          <span>Introduction générale</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-[#1a6fb5] flex-shrink-0 mt-0.5" />
+                          <span>Revue de littérature</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="rounded-xl border border-secondary/30 bg-secondary/10 p-5">
+                      <p className="text-xs font-bold text-primary uppercase tracking-wider mb-2">Partie 2 — Travail empirique</p>
+                      <p className="text-xs text-muted-foreground italic mb-2">Démarrée après validation de la partie 1</p>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                          <span>Méthodologie empirique complète</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                          <span>Rédaction des guides d'entretien (option)</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                          <span>Analyse des résultats</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                          <span>Discussion et conclusion</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Étape 3 — Corrections illimitées */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8"
+            >
+              <div className="flex flex-col md:flex-row gap-5 md:gap-6">
+                <div className="flex-shrink-0">
+                  <div className="w-14 h-14 rounded-full bg-[#1a6fb5] text-white flex items-center justify-center font-bold text-xl shadow-md">
+                    3
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xl md:text-2xl font-display font-bold text-primary mb-2">
+                    Corrections illimitées à chaque étape
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    À la livraison de chaque partie, vous me faites vos retours&nbsp;: directeur de mémoire, jury, exigences spécifiques de votre établissement. <strong className="text-primary">Je reprends le texte autant de fois que nécessaire, sans surcoût</strong>, jusqu'à ce que vous (et votre encadrant) soyez pleinement satisfaits. C'est cette garantie qui explique nos 98,5&nbsp;% de satisfaction.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-12 text-center"
+          >
+            <p className="text-muted-foreground mb-5">Discutons de votre projet — l'appel est gratuit et sans engagement.</p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href="tel:+33661956495"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1a6fb5] text-white font-semibold shadow-md hover:shadow-lg hover:bg-[#155a93] transition-all"
+              >
+                <Phone className="w-5 h-5" />
+                +33 6 61 95 64 95
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border-2 border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-all"
+              >
+                Demander un devis gratuit
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
