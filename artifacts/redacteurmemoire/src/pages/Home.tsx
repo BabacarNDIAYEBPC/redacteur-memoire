@@ -625,7 +625,7 @@ export function Home() {
                       onClick={() => setAvisVisible((v) => Math.min(v + 5, allAvis.length))}
                       className="mt-5 w-full py-3 rounded-xl border-2 border-primary/30 bg-white text-primary font-semibold text-sm hover:bg-primary/5 transition-colors"
                     >
-                      Voir {Math.min(5, allAvis.length - avisVisible)} avis de plus
+                      Voir plus
                     </button>
                   )}
 
