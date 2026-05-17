@@ -387,18 +387,22 @@ export function Home() {
                     Découvrir nos services
                   </Link>
                 </div>
-                <div className="flex flex-wrap gap-4 pt-2">
-                  <div className="flex items-center gap-2 text-gray-600 text-sm">
-                    <CheckCircle size={15} className="text-[#1a6fb5] flex-shrink-0" />
-                    <span>100% confidentiel</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-gray-200">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-[#1a6fb5]">8 ans</div>
+                    <div className="text-xs text-gray-600">d'expérience</div>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-600 text-sm">
-                    <CheckCircle size={15} className="text-[#1a6fb5] flex-shrink-0" />
-                    <span>Livraison garantie</span>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-[#1a6fb5]">+500</div>
+                    <div className="text-xs text-gray-600">travaux rédigés</div>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-600 text-sm">
-                    <CheckCircle size={15} className="text-[#1a6fb5] flex-shrink-0" />
-                    <span>Devis gratuit 24h</span>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-[#1a6fb5]">98,5%</div>
+                    <div className="text-xs text-gray-600">satisfaction</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-[#1a6fb5]">7j/7</div>
+                    <div className="text-xs text-gray-600">8h - 20h</div>
                   </div>
                 </div>
               </motion.div>
