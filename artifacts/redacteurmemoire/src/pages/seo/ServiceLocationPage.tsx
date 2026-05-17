@@ -17,12 +17,24 @@ interface Props {
 
 export function ServiceLocationPage({ lang }: Props) {
   const enPrefix = lang === "en" ? "/en" : "";
+  // Order matters: most specific first
+  const [matchLvlCity, pLvlCity] = useRoute<{ service: string; level: string; country: string; city: string }>(`${enPrefix}/services/:service/niveau/:level/:country/:city`);
+  const [matchLvlCountry, pLvlCountry] = useRoute<{ service: string; level: string; country: string }>(`${enPrefix}/services/:service/niveau/:level/:country`);
+  const [matchLvlSchool, pLvlSchool] = useRoute<{ service: string; level: string; school: string }>(`${enPrefix}/services/:service/niveau/:level/ecole/:school`);
+  const [matchSchool, pSchool] = useRoute<{ service: string; school: string }>(`${enPrefix}/services/:service/ecole/:school`);
   const [matchCity, paramsCity] = useRoute<{ service: string; country: string; city: string }>(`${enPrefix}/services/:service/:country/:city`);
   const [matchCountry, paramsCountry] = useRoute<{ service: string; country: string }>(`${enPrefix}/services/:service/:country`);
 
-  const params = matchCity ? paramsCity : matchCountry ? paramsCountry : null;
-  const resolved = params
-    ? resolveMatrix({ lang, service: params.service, country: params.country, city: (params as any).city })
+  let parts: { service?: string; country?: string; city?: string; level?: string; school?: string } | null = null;
+  if (matchLvlCity) parts = { service: pLvlCity.service, level: pLvlCity.level, country: pLvlCity.country, city: pLvlCity.city };
+  else if (matchLvlCountry) parts = { service: pLvlCountry.service, level: pLvlCountry.level, country: pLvlCountry.country };
+  else if (matchLvlSchool) parts = { service: pLvlSchool.service, level: pLvlSchool.level, school: pLvlSchool.school };
+  else if (matchSchool) parts = { service: pSchool.service, school: pSchool.school };
+  else if (matchCity) parts = { service: paramsCity.service, country: paramsCity.country, city: paramsCity.city };
+  else if (matchCountry) parts = { service: paramsCountry.service, country: paramsCountry.country };
+
+  const resolved = parts && parts.service
+    ? resolveMatrix({ lang, service: parts.service, country: parts.country, city: parts.city, level: parts.level, school: parts.school })
     : null;
 
   const [content, setContent] = useState<PageContent | null>(null);
@@ -33,16 +45,17 @@ export function ServiceLocationPage({ lang }: Props) {
     loadPreGeneratedContent({
       lang: resolved.lang,
       service: resolved.service.slug,
-      country: resolved.country.slug,
+      country: resolved.country?.slug,
       city: resolved.city?.slug,
+      level: resolved.level?.slug,
+      school: resolved.school?.slug,
     }).then((c) => {
       if (!cancelled) setContent(c ?? fallbackContent(resolved));
     });
     return () => { cancelled = true; };
-  }, [resolved?.service.slug, resolved?.country.slug, resolved?.city?.slug, resolved?.lang]);
+  }, [resolved?.service.slug, resolved?.country?.slug, resolved?.city?.slug, resolved?.level?.slug, resolved?.school?.slug, resolved?.lang]);
 
   if (!resolved || !content) {
-    // Either not found or content loading. To avoid the "no content" flash, render a tiny skeleton when resolved is valid.
     if (!resolved) return <NotFound />;
     return <Layout><div className="min-h-[60vh]" /></Layout>;
   }
@@ -50,9 +63,9 @@ export function ServiceLocationPage({ lang }: Props) {
 }
 
 function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
-  const { lang, service, country, city } = r;
-  const canonicalPath = buildMatrixPath({ lang, service: service.slug, country: country.slug, city: city?.slug });
-  const altPath = buildAlternateLangPath({ lang, service: service.slug, country: country.slug, city: city?.slug });
+  const { lang, service, country, city, level, school } = r;
+  const canonicalPath = buildMatrixPath({ lang, service: service.slug, country: country?.slug, city: city?.slug, level: level?.slug, school: school?.slug });
+  const altPath = buildAlternateLangPath({ lang, service: service.slug, country: country?.slug, city: city?.slug });
   const tr = (frText: string, enText: string) => (lang === "fr" ? frText : enText);
 
   applySEO(c.metaTitle, c.metaDescription, canonicalPath, {
@@ -73,12 +86,18 @@ function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
   const waUrl = buildWhatsAppUrl({
     lang,
     serviceLabel: service.noun,
-    countryName: country.name,
-    cityName: city?.name,
+    countryName: country?.name ?? school?.shortLabel,
+    cityName: city?.name ?? (school ? school.city : undefined),
   });
 
-  const contactPath = lang === "en" ? "/contact" : "/contact"; // single contact page for now
-  const locLabel = city ? `${city.name}, ${country.name}` : country.name;
+  const contactPath = lang === "en" ? "/contact" : "/contact";
+  const locLabel = school
+    ? `${school.shortLabel} — ${school.city}`
+    : city ? `${city.name}, ${country!.name}` : country!.name;
+  const prepLoc = school ? `pour ${school.shortLabel}` : (country!.prep);
+  const pricePerPage = country?.pricePerPage ?? "30 €";
+  const flag = country?.flag ?? "🎓";
+  const universities = country?.universities ?? [];
 
   return (
     <Layout>

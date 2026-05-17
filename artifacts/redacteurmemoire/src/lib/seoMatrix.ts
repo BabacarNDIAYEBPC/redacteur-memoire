@@ -1,6 +1,6 @@
 /**
  * URL helpers and content fallback for the SEO matrix
- * (Service × Country × City [× Level]).
+ * (Service × Country × City [× Level]) and (Service × School [× Level]).
  */
 
 import {
@@ -8,62 +8,87 @@ import {
   type Lang, type ServiceDef, type CountryDef, type LevelDef,
   SERVICE_FR_TO_EN, SERVICE_EN_TO_FR, COUNTRY_FR_TO_EN, COUNTRY_EN_TO_FR,
 } from "@/data/seoTaxonomy";
+import { findSchool, SCHOOL_CATEGORY_RULES, type SchoolDef } from "@/data/seoSchools";
 
 export interface MatrixUrlParts {
   lang: Lang;
   service: string;
-  country: string;
+  country?: string;
   city?: string;
   level?: string;
+  school?: string;
 }
 
 export interface ResolvedMatrix {
   lang: Lang;
   service: ServiceDef;
-  country: CountryDef;
+  country?: CountryDef;
   city?: { slug: string; name: string };
   level?: LevelDef;
+  school?: SchoolDef;
 }
 
 export function resolveMatrix(parts: MatrixUrlParts): ResolvedMatrix | null {
   const service = findService(parts.lang, parts.service);
-  const country = findCountry(parts.lang, parts.country);
-  if (!service || !country) return null;
-  const city = parts.city ? findCity(country, parts.city) : undefined;
-  if (parts.city && !city) return null;
+  if (!service) return null;
   const level = parts.level ? findLevel(parts.lang, parts.level) : undefined;
   if (parts.level && !level) return null;
+
+  // School branch
+  if (parts.school) {
+    const school = findSchool(parts.school);
+    if (!school) return null;
+    const rules = SCHOOL_CATEGORY_RULES[school.category];
+    if (!rules.services.includes(parts.service)) return null;
+    if (rules.levels.length > 0 && parts.level && !rules.levels.includes(parts.level)) return null;
+    if (rules.levels.length > 0 && !parts.level) return null; // level required for this category
+    if (rules.levels.length === 0 && parts.level) return null; // no level for this category
+    return { lang: parts.lang, service, level, school };
+  }
+
+  // Country/City branch
+  if (!parts.country) return null;
+  const country = findCountry(parts.lang, parts.country);
+  if (!country) return null;
+  const city = parts.city ? findCity(country, parts.city) : undefined;
+  if (parts.city && !city) return null;
   return { lang: parts.lang, service, country, city, level };
 }
 
 export function buildMatrixPath(m: MatrixUrlParts): string {
   const langPrefix = m.lang === "en" ? "/en" : "";
-  const parts = ["/services", m.service, m.country];
-  if (m.city) parts.push(m.city);
-  let p = langPrefix + parts.join("/");
-  if (m.level) p = `${langPrefix}/niveau/${m.level}/${m.service}/${m.country}${m.city ? `/${m.city}` : ""}`;
-  return p;
+  const parts: string[] = ["/services", m.service];
+  if (m.level) parts.push("niveau", m.level);
+  if (m.school) {
+    parts.push("ecole", m.school);
+  } else if (m.country) {
+    parts.push(m.country);
+    if (m.city) parts.push(m.city);
+  }
+  return langPrefix + parts.join("/");
 }
 
 /**
  * Returns the equivalent path in the other language, or null if no equivalent exists.
- * Used for hreflang and language switcher.
+ * School pages are FR-only for now, so we skip them.
  */
 export function buildAlternateLangPath(m: MatrixUrlParts): string | null {
+  if (m.school) return null;
   const targetLang: Lang = m.lang === "fr" ? "en" : "fr";
   const svcMap = m.lang === "fr" ? SERVICE_FR_TO_EN : SERVICE_EN_TO_FR;
   const ctyMap = m.lang === "fr" ? COUNTRY_FR_TO_EN : COUNTRY_EN_TO_FR;
   const targetService = svcMap[m.service];
+  if (!targetService) return null;
+  if (!m.country) return null;
   const targetCountry = ctyMap[m.country];
-  if (!targetService || !targetCountry) return null;
-  // Only carry the city across if it exists in the target-language country taxonomy.
+  if (!targetCountry) return null;
   let targetCity: string | undefined = undefined;
   if (m.city) {
     const country = findCountry(targetLang, targetCountry);
     if (country?.cities.some((c) => c.slug === m.city)) targetCity = m.city;
-    else return null; // city-level page has no exact equivalent — don't emit a bad alternate
+    else return null;
   }
-  // Also verify the resulting route fully resolves.
+  // Levels are FR-only at the moment too — strip when crossing languages.
   if (!resolveMatrix({ lang: targetLang, service: targetService, country: targetCountry, city: targetCity })) {
     return null;
   }
@@ -72,7 +97,7 @@ export function buildAlternateLangPath(m: MatrixUrlParts): string | null {
 
 /**
  * Content shape that can come from a pre-generated JSON file
- * (under /seo/<lang>/<service>__<country>[__<city>].json) or fall back to template.
+ * (under /seo/<lang>/<key>.json) or fall back to template.
  */
 export interface PageContent {
   metaTitle: string;
@@ -85,22 +110,77 @@ export interface PageContent {
   faqs: { q: string; a: string }[];
 }
 
+/**
+ * Build the filename key (without .json) for a matrix entry.
+ * Examples:
+ *   memoire__france
+ *   memoire__france__lyon
+ *   memoire__niveau-master__france__lyon
+ *   memoire__niveau-master__ecole-hec-paris
+ *   tfe-infirmier__ecole-ifsi-pitie-salpetriere
+ */
+export function buildContentKey(m: MatrixUrlParts): string {
+  const parts: string[] = [m.service];
+  if (m.level) parts.push(`niveau-${m.level}`);
+  if (m.school) {
+    parts.push(`ecole-${m.school}`);
+  } else if (m.country) {
+    parts.push(m.country);
+    if (m.city) parts.push(m.city);
+  }
+  return parts.join("__");
+}
+
 export function fallbackContent(r: ResolvedMatrix): PageContent {
-  const { lang, service, country, city, level } = r;
-  const loc = city ? `${city.name}, ${country.name}` : country.name;
+  const { lang, service, country, city, level, school } = r;
+
+  if (school) {
+    const loc = `${school.shortLabel}`;
+    const cityLabel = school.city;
+    const levelLabel = level ? ` ${level.name}` : "";
+    return {
+      metaTitle: `${service.metaNoun}${levelLabel} pour ${school.shortLabel} | Rédacteur Mémoire`,
+      metaDescription: `Service expert de ${service.noun}${levelLabel ? ` niveau${levelLabel}` : ""} pour les étudiants de ${school.shortLabel} (${cityLabel}). Devis gratuit, zéro plagiat.`,
+      h1: `${service.metaNoun}${levelLabel} — ${school.shortLabel}`,
+      intro: [
+        `Vous êtes étudiant à ${school.shortLabel} et vous recherchez un service professionnel de ${service.noun}${levelLabel} ? Rédacteur Mémoire accompagne depuis plus de 10 ans les étudiants des grandes écoles françaises.`,
+        `Notre équipe de rédacteurs diplômés (Master 2 et Doctorat) connaît les exigences académiques spécifiques de ${school.shortLabel}, ses normes de rédaction et les attentes du jury.`,
+        `Suivi personnalisé, livraison dans les délais, révisions illimitées jusqu'à validation par votre encadrant. Tarif unique, sans surprise.`,
+      ],
+      localContext: [
+        `Connaissance fine des standards de ${school.shortLabel}.`,
+        `Rédacteurs spécialisés dans les disciplines enseignées à ${school.shortLabel}.`,
+        `Anti-plagiat Compilatio ou Turnitin inclus.`,
+        `Acompte 30 % à la commande, solde à la livraison.`,
+        `Confidentialité totale et conformité RGPD.`,
+        `Communication WhatsApp, email ou téléphone — réponse sous 24 h.`,
+      ],
+      methodology: service.methodology,
+      tips: service.tips,
+      faqs: [
+        { q: `Travaillez-vous pour ${school.shortLabel} ?`, a: `Oui. Nous accompagnons régulièrement des étudiants de ${school.shortLabel}. Nos rédacteurs maîtrisent les attentes méthodologiques et académiques de l'établissement.` },
+        { q: `Quel est le tarif d'un ${service.metaNoun.toLowerCase()}${levelLabel} pour ${school.shortLabel} ?`, a: `Le tarif est de 30 € par page, quel que soit le sujet. Un acompte de 30 % est demandé à la commande.` },
+        { q: `Combien de temps faut-il prévoir ?`, a: `Pour ${service.averageVolume}, comptez 4 à 8 semaines selon votre délai. Un service express existe pour les demandes urgentes.` },
+        { q: `Mon document sera-t-il original ?`, a: `Oui, 100 %. Chaque document est rédigé from scratch et vérifié par Compilatio ou Turnitin. Vous recevez le rapport anti-plagiat avec la livraison finale.` },
+        { q: `Mes données sont-elles confidentielles ?`, a: `Absolument. Nous signons un engagement de confidentialité, vos données ne sont jamais partagées et sont supprimées après livraison.` },
+      ],
+    };
+  }
+
+  if (!country) {
+    // Should not happen since resolveMatrix requires either school or country.
+    return { metaTitle: "", metaDescription: "", h1: "", intro: [], localContext: [], methodology: [], tips: [], faqs: [] };
+  }
 
   if (lang === "fr") {
-    const fr = (s: string) => s;
     const prepLoc = city ? `à ${city.name}` : country.prep;
-    const h1Bits = [service.metaNoun];
-    if (level) h1Bits.push(level.name);
-    h1Bits.push(prepLoc);
+    const levelLabel = level ? ` ${level.name}` : "";
     return {
-      metaTitle: `${service.metaNoun}${level ? ` ${level.name}` : ""} ${prepLoc} | Rédacteur Mémoire`,
+      metaTitle: `${service.metaNoun}${levelLabel} ${prepLoc} | Rédacteur Mémoire`,
       metaDescription: `Service expert de ${service.noun}${level ? ` niveau ${level.name}` : ""} ${prepLoc}. Devis gratuit, zéro plagiat, accompagnement par des rédacteurs diplômés. Tarif ${country.pricePerPage}/page.`,
-      h1: h1Bits.join(" — "),
+      h1: `${service.metaNoun}${levelLabel} ${prepLoc}`,
       intro: [
-        `Vous recherchez un service professionnel de ${service.noun} ${prepLoc} ? Rédacteur Mémoire accompagne depuis plus de 10 ans les étudiants ${prepLoc} dans la réussite de leur projet académique.`,
+        `Vous recherchez un service professionnel de ${service.noun}${levelLabel ? ` niveau${levelLabel}` : ""} ${prepLoc} ? Rédacteur Mémoire accompagne depuis plus de 10 ans les étudiants ${prepLoc} dans la réussite de leur projet académique.`,
         `Notre équipe de rédacteurs diplômés (Master 2 et Doctorat) maîtrise les exigences académiques spécifiques ${prepLoc}. ${country.academicNotes}`,
         `Que vous soyez ${city ? `étudiant à ${city.name}` : `étudiant ${prepLoc}`}, vous bénéficiez d'un suivi personnalisé, d'une livraison dans les délais et de révisions illimitées jusqu'à satisfaction.`,
       ],
@@ -116,7 +196,7 @@ export function fallbackContent(r: ResolvedMatrix): PageContent {
       tips: service.tips,
       faqs: [
         { q: `Travaillez-vous avec toutes les universités ${prepLoc} ?`, a: `Oui, nous intervenons pour toutes les universités et grandes écoles ${prepLoc}, y compris ${country.universities.slice(0, 3).join(", ")} et toutes les autres.` },
-        { q: `Quel est le tarif pour un ${service.metaNoun.toLowerCase()} ${prepLoc} ?`, a: `Le tarif est de ${country.pricePerPage} par page, quel que soit le sujet ou la discipline. Un acompte de 30 % est demandé à la commande.` },
+        { q: `Quel est le tarif pour un ${service.metaNoun.toLowerCase()}${levelLabel} ${prepLoc} ?`, a: `Le tarif est de ${country.pricePerPage} par page, quel que soit le sujet ou la discipline. Un acompte de 30 % est demandé à la commande.` },
         { q: `Combien de temps faut-il prévoir ?`, a: `Pour ${service.averageVolume}, comptez 4 à 8 semaines selon votre délai et la complexité du sujet. Un service express est disponible pour les demandes urgentes.` },
         { q: `Mon ${service.metaNoun.toLowerCase()} sera-t-il original ?`, a: `Oui, 100 %. Chaque document est rédigé from scratch et vérifié par Compilatio ou Turnitin. Vous recevez le rapport anti-plagiat avec la livraison finale.` },
         { q: `Mes données sont-elles confidentielles ?`, a: `Absolument. Nous signons un engagement de confidentialité, vos données ne sont jamais partagées et sont supprimées après la livraison.` },
@@ -160,7 +240,7 @@ export function fallbackContent(r: ResolvedMatrix): PageContent {
  */
 export async function loadPreGeneratedContent(m: MatrixUrlParts): Promise<PageContent | null> {
   const base = (import.meta as any).env?.BASE_URL ?? "/";
-  const key = [m.service, m.country, m.city].filter(Boolean).join("__");
+  const key = buildContentKey(m);
   const url = `${base}seo/${m.lang}/${key}.json`.replace(/\/+/g, "/");
   try {
     const res = await fetch(url, { cache: "force-cache" });

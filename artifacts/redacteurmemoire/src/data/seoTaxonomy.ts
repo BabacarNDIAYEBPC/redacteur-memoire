@@ -752,14 +752,22 @@ export const COUNTRIES_EN: CountryDef[] = [
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const LEVELS_FR: LevelDef[] = [
-  { slug: "licence", lang: "fr", name: "Licence", typicalVolume: "40 à 60 pages", desc: "Mémoire de Licence (Bac+3) — synthèse rigoureuse d'un sujet, premier exercice de recherche." },
-  { slug: "master-1", lang: "fr", name: "Master 1", typicalVolume: "60 à 80 pages", desc: "Mémoire de Master 1 (Bac+4) — recherche appliquée avec terrain léger." },
-  { slug: "master-2", lang: "fr", name: "Master 2", typicalVolume: "80 à 120 pages", desc: "Mémoire de Master 2 (Bac+5) — recherche approfondie avec contribution originale." },
-  { slug: "doctorat", lang: "fr", name: "Doctorat", typicalVolume: "200 à 400 pages", desc: "Thèse de Doctorat (Bac+8) — contribution scientifique originale au champ académique." },
-  { slug: "bts-dut", lang: "fr", name: "BTS / DUT", typicalVolume: "30 à 50 pages", desc: "Rapport de stage ou projet — premier diplôme professionnel (Bac+2)." },
-  { slug: "ecole-commerce", lang: "fr", name: "École de commerce", typicalVolume: "60 à 100 pages", desc: "Mémoire de fin d'études d'école de management — exigence professionnelle et académique." },
-  { slug: "ecole-ingenieur", lang: "fr", name: "École d'ingénieur", typicalVolume: "60 à 100 pages", desc: "PFE d'école d'ingénieur — projet technique avec dimension entreprise." },
+  { slug: "licence", lang: "fr", name: "Licence", typicalVolume: "40 à 60 pages", desc: "Mémoire de Licence (Bac+3) — synthèse rigoureuse d'un sujet, premier exercice de recherche académique." },
+  { slug: "master", lang: "fr", name: "Master", typicalVolume: "80 à 120 pages", desc: "Mémoire de Master (Bac+4 / Bac+5) — recherche approfondie avec terrain et contribution originale." },
 ];
+
+/**
+ * Service × Level matrix: which services support which levels.
+ * Services NOT in this map are not paired with levels (URLs without /niveau/...).
+ */
+export const SERVICE_LEVELS_FR: Record<string, string[]> = {
+  "memoire": ["licence", "master"],
+  "rapport-de-stage": ["licence", "master"],
+  "article-scientifique": ["licence", "master"],
+  "pfe": ["licence", "master"],
+  "powerpoint-soutenance": ["licence", "master"],
+  "pitch-soutenance": ["licence", "master"],
+};
 
 export const LEVELS_EN: LevelDef[] = [
   { slug: "bachelor", lang: "en", name: "Bachelor", typicalVolume: "40 to 60 pages", desc: "Undergraduate dissertation — rigorous synthesis of a topic, first research exercise." },
