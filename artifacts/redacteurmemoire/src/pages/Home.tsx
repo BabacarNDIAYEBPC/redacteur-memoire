@@ -194,6 +194,7 @@ export function Home() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const [showAllAvis, setShowAllAvis] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
   useEffect(() => {
     const interval = setInterval(() => {
@@ -575,19 +576,39 @@ export function Home() {
                       allowFullScreen
                     />
                   </div>
-                  <div
-                    tabIndex={0}
-                    role="region"
-                    aria-label="Témoignages d'étudiants — faites glisser horizontalement"
-                    className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-4 no-scrollbar focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  >
-                    {allAvis.map((avis, i) => (
-                      <div key={i} className="shrink-0 w-[82%] snap-start">
+                  {/* Liste verticale : 5 avis affichés, le reste révélé au clic */}
+                  <div className="space-y-4">
+                    {(showAllAvis ? allAvis : allAvis.slice(0, 5)).map((avis, i) => (
+                      <motion.div
+                        key={i}
+                        initial={i < 5 ? { opacity: 0, y: 12 } : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, y: 0, height: "auto" }}
+                        transition={{ delay: i < 5 ? i * 0.08 : 0, duration: 0.3 }}
+                      >
                         <AvisCard avis={avis} accent={i % 2 === 0 ? "primary" : "secondary"} />
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
-                  <p className="text-center text-xs text-muted-foreground mt-2">← Glissez pour voir les {allAvis.length} avis →</p>
+
+                  {!showAllAvis && allAvis.length > 5 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllAvis(true)}
+                      className="mt-5 w-full py-3 rounded-xl border-2 border-primary/30 bg-white text-primary font-semibold text-sm hover:bg-primary/5 transition-colors"
+                    >
+                      Voir {allAvis.length - 5} avis de plus
+                    </button>
+                  )}
+
+                  {/* Lien vérification externe (toujours visible) */}
+                  <a
+                    href="https://www.superprof.fr/redaction-memoire-these-vae-tfe-infirmier-rapport-stage-plagiat-garantie-respect-delais-consignes.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 block text-center text-sm text-primary underline underline-offset-4 hover:text-secondary"
+                  >
+                    Lire tous les avis vérifiés sur Superprof →
+                  </a>
 
                   {/* Badges (Google · Superprof · YouTube) — défilement horizontal sous les avis */}
                   <div
