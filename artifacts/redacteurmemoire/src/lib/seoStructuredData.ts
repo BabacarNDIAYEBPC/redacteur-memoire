@@ -128,6 +128,13 @@ export function serviceLd(r: ResolvedMatrix, c: PageContent, canonicalPath: stri
   };
 }
 
+/** Public profiles that confirm the business identity to Google. */
+const SAME_AS = [
+  "https://share.google/oyhzBHxZ4bkXZp3TI",
+  "https://www.facebook.com/RedacteurMemoire",
+  "https://www.youtube.com/@redacteurmemoire",
+];
+
 /** LocalBusiness — only on geo pages. */
 export function localBusinessLd(r: ResolvedMatrix) {
   const placeName = r.city ? `${r.city.name}, ${r.country!.name}` : r.country!.name;
@@ -138,6 +145,7 @@ export function localBusinessLd(r: ResolvedMatrix) {
     "url": SITE.url,
     "telephone": SITE.phone,
     "email": SITE.email,
+    "sameAs": SAME_AS,
     "areaServed": { "@type": "Place", "name": placeName },
     "priceRange": "€€",
     "image": `${SITE.url}/opengraph.jpg`,
