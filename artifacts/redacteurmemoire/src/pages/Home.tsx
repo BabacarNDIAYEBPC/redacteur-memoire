@@ -194,7 +194,7 @@ export function Home() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const [showAllAvis, setShowAllAvis] = useState(false);
+  const [avisVisible, setAvisVisible] = useState(5);
   const [wordIndex, setWordIndex] = useState(0);
 
   // Auto-défilement du carrousel "Garanties" sur mobile (boucle infinie, pause à l'interaction)
@@ -605,27 +605,27 @@ export function Home() {
                       allowFullScreen
                     />
                   </div>
-                  {/* Liste verticale : 5 avis affichés, le reste révélé au clic */}
+                  {/* Liste verticale paginée : 5 avis par clic, jusqu'à épuisement */}
                   <div className="space-y-4">
-                    {(showAllAvis ? allAvis : allAvis.slice(0, 5)).map((avis, i) => (
+                    {allAvis.slice(0, avisVisible).map((avis, i) => (
                       <motion.div
                         key={i}
-                        initial={i < 5 ? { opacity: 0, y: 12 } : { opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, y: 0, height: "auto" }}
-                        transition={{ delay: i < 5 ? i * 0.08 : 0, duration: 0.3 }}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: (i % 5) * 0.08, duration: 0.3 }}
                       >
                         <AvisCard avis={avis} accent={i % 2 === 0 ? "primary" : "secondary"} />
                       </motion.div>
                     ))}
                   </div>
 
-                  {!showAllAvis && allAvis.length > 5 && (
+                  {avisVisible < allAvis.length && (
                     <button
                       type="button"
-                      onClick={() => setShowAllAvis(true)}
+                      onClick={() => setAvisVisible((v) => Math.min(v + 5, allAvis.length))}
                       className="mt-5 w-full py-3 rounded-xl border-2 border-primary/30 bg-white text-primary font-semibold text-sm hover:bg-primary/5 transition-colors"
                     >
-                      Voir {allAvis.length - 5} avis de plus
+                      Voir {Math.min(5, allAvis.length - avisVisible)} avis de plus
                     </button>
                   )}
 
@@ -730,37 +730,45 @@ export function Home() {
 
       {/* ══ Qui suis-je ? — bloc À propos condensé ══ */}
       <section className="py-16 md:py-24 bg-white border-t border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            {/* Portrait */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="order-2 lg:order-1"
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}images/portrait-fondateur.jpg`}
-                alt="Rédacteur Mémoire — Auteur publié, expert en rédaction académique"
-                className="w-full max-w-sm mx-auto rounded-3xl shadow-2xl object-cover"
-                loading="lazy"
-              />
-            </motion.div>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Titre centré */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-8"
+          >
+            <p className="text-sm font-bold text-secondary uppercase tracking-widest mb-3">À propos</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary leading-tight">
+              Qui suis-je&nbsp;?
+            </h2>
+          </motion.div>
 
-            {/* Contenu */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="order-1 lg:order-2"
-            >
-              <p className="text-sm font-bold text-secondary uppercase tracking-widest mb-3">À propos</p>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-5 leading-tight">
-                Qui suis-je&nbsp;?
-              </h2>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
+          {/* Portrait juste sous le titre */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex justify-center mb-10"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}images/portrait-fondateur.jpg`}
+              alt="Rédacteur Mémoire — Auteur publié, expert en rédaction académique"
+              className="w-56 h-56 md:w-64 md:h-64 rounded-full shadow-2xl object-cover border-4 border-white ring-4 ring-secondary/20"
+              loading="lazy"
+            />
+          </motion.div>
+
+          {/* Contenu */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <p className="text-muted-foreground mb-6 leading-relaxed text-center md:text-left">
                 Rédacteur académique passionné depuis plus de 4 ans, j'accompagne les étudiants francophones dans la réussite de leurs mémoires, thèses, VAE, TFE et rapports de stage. Auteur de deux ouvrages méthodologiques publiés, je mets mon expertise au service de votre projet.
               </p>
 
@@ -806,7 +814,6 @@ export function Home() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
-          </div>
         </div>
       </section>
 
