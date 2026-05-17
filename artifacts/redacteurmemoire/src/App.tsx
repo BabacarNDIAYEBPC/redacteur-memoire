@@ -8,6 +8,9 @@ import { Services } from "./pages/Services";
 import { Tarifs } from "./pages/Tarifs";
 import { About } from "./pages/About";
 import { Temoignages } from "./pages/Temoignages";
+import { Comparatif } from "./pages/Comparatif";
+import { Glossaire } from "./pages/Glossaire";
+import { GlossaireTerme } from "./pages/glossaire/GlossaireTerme";
 import { Blog } from "./pages/Blog";
 import { Contact } from "./pages/Contact";
 import Videos from "./pages/Videos";
@@ -70,6 +73,9 @@ function Router() {
       <Route path="/tarifs" component={Tarifs} />
       <Route path="/a-propos" component={About} />
       <Route path="/temoignages" component={Temoignages} />
+      <Route path="/pourquoi-nous-choisir" component={Comparatif} />
+      <Route path="/glossaire" component={Glossaire} />
+      <Route path="/glossaire/:slug" component={GlossaireTerme} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/comment-structurer-memoire-master" component={StructurerMemoire} />
       <Route path="/blog/normes-apa-guide-complet" component={NormesAPA} />

@@ -33,6 +33,7 @@ const navLinks = [
   { name: "Tarifs", path: "/tarifs" },
   { name: "À Propos", path: "/a-propos" },
   { name: "Témoignages", path: "/temoignages" },
+  { name: "Glossaire", path: "/glossaire" },
   { name: "Blog", path: "/blog" },
   { name: "Vidéos", path: "/videos" },
   { name: "Contact", path: "/contact" },

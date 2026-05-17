@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, CheckCircle, GraduationCap, Clock, Shield, PenTool, ArrowRight, Star, FileText, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { applySEO, applyStructuredData } from "@/lib/seo";
+import { YouTubeWidget } from "@/components/YouTubeWidget";
+import { LeadMagnetForm } from "@/components/LeadMagnetForm";
 import { useToast } from "@/hooks/use-toast";
 import { COUNTRIES } from "@/lib/countries";
 
@@ -648,6 +650,35 @@ export function Home() {
             >
               Voir tous nos services
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* YouTube Widget */}
+      <YouTubeWidget />
+
+      {/* Lead Magnet — Guide PDF gratuit */}
+      <section className="py-20 bg-gradient-to-br from-secondary/10 via-white to-primary/5 border-y border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/20 text-secondary text-xs font-bold uppercase tracking-widest mb-3">
+                <BookOpen className="w-4 h-4" /> Guide gratuit · PDF
+              </div>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-3 leading-tight">50 erreurs à éviter dans son mémoire</h2>
+              <p className="text-muted-foreground mb-5 leading-relaxed">
+                Le guide complet écrit par notre fondateur (auteur publié) : problématique mal cadrée, plagiat involontaire, soutenance ratée…
+                Recevez le PDF immédiatement dans votre boîte mail.
+              </p>
+              <ul className="space-y-2 text-sm text-gray-700">
+                <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" /> Les pièges méthodologiques les plus fréquents</li>
+                <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" /> Comment passer sous 5% de plagiat</li>
+                <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" /> Préparer une soutenance qui convainc le jury</li>
+              </ul>
+            </div>
+            <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100">
+              <LeadMagnetForm />
+            </div>
           </div>
         </div>
       </section>

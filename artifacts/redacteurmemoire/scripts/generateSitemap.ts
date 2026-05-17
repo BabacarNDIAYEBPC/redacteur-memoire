@@ -16,12 +16,13 @@ import {
 import { enumerateSchoolCombos } from "../src/data/seoSchools";
 import { enumerateRubricCombos } from "../src/data/seoRubrics";
 import { BLOG_TOPICS } from "../src/data/blogTopics";
+import { GLOSSAIRE } from "../src/data/glossaire";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const SITE = "https://www.redacteurmemoire.com";
 const STATIC_ROUTES = [
-  "/", "/services", "/tarifs", "/a-propos", "/temoignages", "/blog", "/videos", "/contact", "/faq",
+  "/", "/services", "/tarifs", "/a-propos", "/temoignages", "/pourquoi-nous-choisir", "/glossaire", "/blog", "/videos", "/contact", "/faq",
   "/memoire-dscg", "/memoire-dec", "/memoire-finance", "/memoire-marketing",
   "/memoire-psychologie", "/memoire-management", "/memoire-educateur-specialise",
   "/memoire-rh", "/tfe-infirmier", "/memoire-communication", "/rapport-de-stage",
@@ -74,6 +75,11 @@ function writeUrlset(filename: string, entries: UrlEntry[]) {
 const staticEntries: UrlEntry[] = STATIC_ROUTES.map((p) => ({
   path: p, priority: p === "/" ? "1.0" : "0.8", changefreq: "weekly",
 }));
+
+const glossaireEntries: UrlEntry[] = GLOSSAIRE.map((t) => ({
+  path: `/glossaire/${t.slug}`, priority: "0.6", changefreq: "monthly",
+}));
+staticEntries.push(...glossaireEntries);
 
 // Phase 1 — Service × Pays × Ville (FR)
 const phase1Fr: UrlEntry[] = [];
