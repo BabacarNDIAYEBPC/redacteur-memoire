@@ -444,108 +444,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* Auteur Publié — E-E-A-T */}
-      <section className="py-20 bg-gradient-to-br from-primary/5 via-white to-[#1a6fb5]/5 border-y border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Texte */}
-            <div className="space-y-5">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1a6fb5]/10 border border-[#1a6fb5]/20 text-[#1a6fb5] text-xs font-bold uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1a6fb5] animate-pulse" />
-                Auteur publié & reconnu
-              </div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-primary leading-tight">
-                Un service fondé par un <span className="text-[#1a6fb5]">auteur publié</span> en méthodologie de la recherche
-              </h2>
-              <p className="text-base text-gray-700 leading-relaxed">
-                <strong>Babacar Ndiaye</strong>, fondateur de Rédacteur Mémoire, est l'auteur de <strong>deux ouvrages de référence</strong> publiés aux <strong>Éditions Universitaires Européennes</strong>, dédiés à la méthodologie du mémoire et de la recherche scientifique. Diplômé de l'ESC Clermont, il accompagne depuis 8 ans des centaines d'étudiants vers la réussite.
-              </p>
-              <ul className="space-y-2.5 pt-2">
-                <li className="flex items-start gap-3 text-sm text-gray-700">
-                  <CheckCircle size={18} className="text-[#1a6fb5] flex-shrink-0 mt-0.5" />
-                  <span><strong>2 livres publiés</strong> aux Éditions Universitaires Européennes</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm text-gray-700">
-                  <CheckCircle size={18} className="text-[#1a6fb5] flex-shrink-0 mt-0.5" />
-                  <span><strong>Diplômé ESC Clermont</strong> Business School</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm text-gray-700">
-                  <CheckCircle size={18} className="text-[#1a6fb5] flex-shrink-0 mt-0.5" />
-                  <span><strong>16 000+ abonnés YouTube</strong> sur la méthodologie du mémoire</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm text-gray-700">
-                  <CheckCircle size={18} className="text-[#1a6fb5] flex-shrink-0 mt-0.5" />
-                  <span><strong>8 ans d'expérience</strong> en accompagnement académique</span>
-                </li>
-              </ul>
-              <div className="pt-3">
-                <Link
-                  href="/a-propos"
-                  className="inline-flex items-center gap-2 text-[#1a6fb5] font-semibold hover:gap-3 transition-all"
-                >
-                  En savoir plus sur l'auteur <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-
-            {/* Couvertures des livres */}
-            <div className="relative">
-              <div className="grid grid-cols-2 gap-5 md:gap-6">
-                <motion.a
-                  href="https://www.editions-ue.com/catalog/details/store/fr/book/978-3-639-60917-2/m%C3%A9thodes-de-recherche-scientifique"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  whileHover={{ y: -6, rotate: -1 }}
-                  className="block group"
-                >
-                  <div className="aspect-[2/3] overflow-hidden rounded-lg shadow-xl group-hover:shadow-2xl transition-shadow bg-white">
-                    <img
-                      src={`${import.meta.env.BASE_URL}images/livres/methodes-recherche-scientifique.jpg`}
-                      alt="Méthodes de recherche scientifique — Babacar Ndiaye"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="mt-3 text-center">
-                    <p className="text-sm font-bold text-primary">Méthodes de Recherche Scientifique</p>
-                    <p className="text-xs text-gray-500 mt-0.5">Éditions Universitaires Européennes</p>
-                  </div>
-                </motion.a>
-
-                <motion.a
-                  href="https://www.editions-ue.com/catalog/details/store/fr/book/978-620-2-29688-7/guide-du-m%C3%A9moire"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 }}
-                  whileHover={{ y: -6, rotate: 1 }}
-                  className="block group"
-                >
-                  <div className="aspect-[2/3] overflow-hidden rounded-lg shadow-xl group-hover:shadow-2xl transition-shadow bg-white">
-                    <img
-                      src={`${import.meta.env.BASE_URL}images/livres/guide-memoire-methodologie.jpg`}
-                      alt="Guide du mémoire : Méthodologie de la recherche — Babacar Ndiaye"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="mt-3 text-center">
-                    <p className="text-sm font-bold text-primary">Guide du Mémoire : Méthodologie</p>
-                    <p className="text-xs text-gray-500 mt-0.5">Éditions Universitaires Européennes</p>
-                  </div>
-                </motion.a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Types de Mémoires */}
       <section className="py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -642,21 +540,37 @@ export function Home() {
                 href="https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block p-4 rounded-xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all"
+                className="flex gap-4 p-4 rounded-xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all"
               >
-                <p className="font-bold text-primary text-base leading-snug mb-1">Guide du mémoire</p>
-                <p className="text-sm text-muted-foreground mb-2">Méthodologie de la recherche</p>
-                <p className="text-xs text-secondary font-semibold">Disponible sur LesLibraires.ca →</p>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/livres/guide-memoire-methodologie.jpg`}
+                  alt="Guide du mémoire : Méthodologie de la recherche — Babacar Ndiaye"
+                  className="w-20 md:w-24 aspect-[2/3] object-cover rounded-md shadow-md flex-shrink-0"
+                  loading="lazy"
+                />
+                <div className="flex flex-col justify-center min-w-0">
+                  <p className="font-bold text-primary text-base leading-snug mb-1">Guide du mémoire</p>
+                  <p className="text-sm text-muted-foreground mb-2">Méthodologie de la recherche</p>
+                  <p className="text-xs text-secondary font-semibold">Disponible sur LesLibraires.ca →</p>
+                </div>
               </a>
               <a
                 href="https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block p-4 rounded-xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all"
+                className="flex gap-4 p-4 rounded-xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all"
               >
-                <p className="font-bold text-primary text-base leading-snug mb-1">Méthodes de recherche scientifique</p>
-                <p className="text-sm text-muted-foreground mb-2">Éditions universitaires européennes</p>
-                <p className="text-xs text-secondary font-semibold">Disponible sur Decitre →</p>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/livres/methodes-recherche-scientifique.jpg`}
+                  alt="Méthodes de recherche scientifique — Babacar Ndiaye"
+                  className="w-20 md:w-24 aspect-[2/3] object-cover rounded-md shadow-md flex-shrink-0"
+                  loading="lazy"
+                />
+                <div className="flex flex-col justify-center min-w-0">
+                  <p className="font-bold text-primary text-base leading-snug mb-1">Méthodes de recherche scientifique</p>
+                  <p className="text-sm text-muted-foreground mb-2">Éditions universitaires européennes</p>
+                  <p className="text-xs text-secondary font-semibold">Disponible sur Decitre →</p>
+                </div>
               </a>
             </div>
           </div>
