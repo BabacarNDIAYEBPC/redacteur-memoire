@@ -382,7 +382,13 @@ export function Home() {
       {/* Trust Features Section */}
       <section className="py-20 bg-background relative z-20 -mt-10">
         <div className="max-w-7xl mx-auto md:px-4 sm:px-6 lg:px-8">
-          {/* Mobile : carrousel horizontal · Desktop : grille */}
+          {/* Indicateur de défilement — mobile uniquement */}
+          <div className="md:hidden flex items-center justify-center gap-2 mb-4 text-xs font-semibold uppercase tracking-widest text-primary/70">
+            <ArrowRight className="w-4 h-4 -scale-x-100 animate-pulse" />
+            Glissez pour voir nos garanties
+            <ArrowRight className="w-4 h-4 animate-pulse" />
+          </div>
+          {/* Mobile : 1 carte plein écran par défilement · Desktop : grille */}
           <div
             tabIndex={0}
             role="region"
@@ -396,7 +402,7 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group snap-start shrink-0 w-[78%] sm:w-[55%] md:w-auto md:shrink"
+                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group snap-center shrink-0 w-[92%] md:w-auto md:shrink"
               >
                 <div className="w-16 h-16 rounded-xl bg-primary/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   {feature.icon}
@@ -610,27 +616,56 @@ export function Home() {
                     Lire tous les avis vérifiés sur Superprof →
                   </a>
 
-                  {/* Badges (Google · Superprof · YouTube) — défilement horizontal sous les avis */}
-                  <div
-                    tabIndex={0}
-                    role="region"
-                    aria-label="Nos notes Google, Superprof et YouTube"
-                    className="mt-8 flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-3 no-scrollbar focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  >
-                    <a href="https://share.google/z1XTitWV05ptcNxLu" target="_blank" rel="noopener noreferrer" className="shrink-0 snap-start flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm">
-                      {[...Array(5)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-secondary text-secondary" />))}
-                      <span className="text-sm font-bold text-primary ml-1">4,8 / 5</span>
-                      <span className="text-muted-foreground text-xs whitespace-nowrap">— 152 avis Google</span>
+                  {/* Badges (Google · Superprof · YouTube) — empilés verticalement sous les avis */}
+                  <div className="mt-8 flex flex-col gap-3">
+                    <a
+                      href="https://share.google/z1XTitWV05ptcNxLu"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 px-5 py-4 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex gap-0.5 flex-shrink-0">
+                          {[...Array(5)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-secondary text-secondary" />))}
+                        </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className="text-sm font-bold text-primary leading-tight">4,8 / 5 — Google My Business</span>
+                          <span className="text-muted-foreground text-xs">152 avis vérifiés</span>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-primary/60 flex-shrink-0" />
                     </a>
-                    <a href="https://www.superprof.fr/redaction-memoire-these-vae-tfe-infirmier-rapport-stage-plagiat-garantie-respect-delais-consignes.html" target="_blank" rel="noopener noreferrer" className="shrink-0 snap-start flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm">
-                      {[...Array(5)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-secondary text-secondary" />))}
-                      <span className="text-sm font-bold text-primary ml-1">4,9 / 5</span>
-                      <span className="text-muted-foreground text-xs whitespace-nowrap">— Superprof</span>
+                    <a
+                      href="https://www.superprof.fr/redaction-memoire-these-vae-tfe-infirmier-rapport-stage-plagiat-garantie-respect-delais-consignes.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 px-5 py-4 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex gap-0.5 flex-shrink-0">
+                          {[...Array(5)].map((_, i) => (<Star key={i} className="w-4 h-4 fill-secondary text-secondary" />))}
+                        </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className="text-sm font-bold text-primary leading-tight">4,9 / 5 — Superprof</span>
+                          <span className="text-muted-foreground text-xs">Avis vérifiés des étudiants</span>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-primary/60 flex-shrink-0" />
                     </a>
-                    <a href="https://www.youtube.com/@redacteurmemoire" target="_blank" rel="noopener noreferrer" className="shrink-0 snap-start flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm">
-                      <span className="text-red-600 font-bold text-lg">▶</span>
-                      <span className="text-sm font-bold text-primary whitespace-nowrap">16 000 abonnés</span>
-                      <span className="text-muted-foreground text-xs whitespace-nowrap">— YouTube</span>
+                    <a
+                      href="https://www.youtube.com/@redacteurmemoire"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 px-5 py-4 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="text-red-600 font-bold text-xl flex-shrink-0">▶</span>
+                        <div className="flex flex-col min-w-0">
+                          <span className="text-sm font-bold text-primary leading-tight">16 000 abonnés — YouTube</span>
+                          <span className="text-muted-foreground text-xs">Conseils méthodologiques gratuits</span>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-primary/60 flex-shrink-0" />
                     </a>
                   </div>
                 </div>
