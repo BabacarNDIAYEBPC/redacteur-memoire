@@ -53,6 +53,104 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- AI / LLM discovery (ChatGPT, Perplexity, Claude, Gemini) -->
+    <link rel="alternate" type="text/plain" title="LLM context (short)" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLM context (full)" href="/llms-full.txt" />
+
+    <!-- WebSite + SearchAction (Google sitelinks searchbox + AI engines) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Rédacteur Mémoire",
+      "alternateName": "Performance Consulting Groupe",
+      "url": "https://www.redacteurmemoire.com",
+      "inLanguage": ["fr-FR", "fr-BE", "fr-CH", "fr-CA"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Rédacteur Mémoire",
+        "url": "https://www.redacteurmemoire.com",
+        "logo": "https://www.redacteurmemoire.com/images/logo.png"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.redacteurmemoire.com/blog?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Person schema — fondateur (E-E-A-T pour moteurs IA) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Babacar Ndiaye",
+      "alternateName": "Babacar NDIAYE",
+      "url": "https://www.redacteurmemoire.com/a-propos",
+      "jobTitle": "Rédacteur académique, essayiste et formateur",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Rédacteur Mémoire",
+        "url": "https://www.redacteurmemoire.com"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "École Supérieure de Commerce de Clermont-Ferrand",
+        "url": "https://www.esc-clermont.fr"
+      },
+      "knowsAbout": [
+        "Méthodologie de la recherche académique",
+        "Rédaction de mémoires de Master",
+        "Thèses de doctorat",
+        "Validation des Acquis de l'Expérience (VAE)",
+        "Travail de Fin d'Études infirmier (TFE)",
+        "Normes APA, MLA, Chicago",
+        "Préparation à la soutenance orale"
+      ],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Rédacteur académique",
+        "occupationalCategory": "27-3043"
+      },
+      "knowsLanguage": ["fr", "en"],
+      "sameAs": [
+        "https://www.youtube.com/@redacteurmemoire",
+        "https://www.facebook.com/RedacteurMemoire",
+        "https://www.superprof.fr/redaction-memoire-these-vae-tfe-infirmier-rapport-stage-plagiat-garantie-respect-delais-consignes.html",
+        "https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html",
+        "https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html"
+      ]
+    }
+    </script>
+
+    <!-- Books schema — preuve d'autorité E-E-A-T -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Book",
+          "name": "Guide du mémoire — Méthodologie de la recherche",
+          "author": { "@type": "Person", "name": "Babacar Ndiaye" },
+          "publisher": { "@type": "Organization", "name": "Éditions universitaires européennes" },
+          "isbn": "9783639547498",
+          "inLanguage": "fr",
+          "url": "https://www.leslibraires.ca/livres/guide-du-memoire-methodologie-de-la-babacar-ndiaye-9783639547498.html"
+        },
+        {
+          "@type": "Book",
+          "name": "Méthodes de recherche scientifique",
+          "author": { "@type": "Person", "name": "Babacar Ndiaye" },
+          "publisher": { "@type": "Organization", "name": "Éditions universitaires européennes" },
+          "isbn": "9783639609172",
+          "inLanguage": "fr",
+          "url": "https://www.decitre.fr/livre-pod/methodes-de-recherche-scientifique-9783639609172.html"
+        }
+      ]
+    }
+    </script>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

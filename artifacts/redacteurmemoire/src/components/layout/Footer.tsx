@@ -92,10 +92,12 @@ export function Footer() {
             <ul className="space-y-3">
               {[
                 { name: "Accueil", path: "/" },
-                { name: "Guide du mémoire de Master", path: "/guide-memoire-master" },
-                { name: "Services", path: "/services" },
+                { name: "Guide mémoire de Master", path: "/guide-memoire-master" },
+                { name: "Guide TFE infirmier", path: "/guide-tfe-infirmier" },
+                { name: "Guide VAE", path: "/guide-vae" },
+                { name: "Guide soutenance", path: "/guide-soutenance" },
+                { name: "Guide thèse doctorat", path: "/guide-these-doctorat" },
                 { name: "Tarifs", path: "/tarifs" },
-                { name: "À Propos", path: "/a-propos" },
                 { name: "Blog", path: "/blog" },
                 { name: "Contact", path: "/contact" },
               ].map((item) => (

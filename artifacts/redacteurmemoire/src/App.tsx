@@ -8,6 +8,10 @@ import { Services } from "./pages/Services";
 import { Tarifs } from "./pages/Tarifs";
 import { About } from "./pages/About";
 import { GuideMemoireMaster } from "./pages/GuideMemoireMaster";
+import { GuideTFEInfirmier } from "./pages/GuideTFEInfirmier";
+import { GuideVAE } from "./pages/GuideVAE";
+import { GuideSoutenance } from "./pages/GuideSoutenance";
+import { GuideTheseDoctorat } from "./pages/GuideTheseDoctorat";
 import { Temoignages } from "./pages/Temoignages";
 import { Comparatif } from "./pages/Comparatif";
 import { Glossaire } from "./pages/Glossaire";
@@ -74,6 +78,10 @@ function Router() {
       <Route path="/tarifs" component={Tarifs} />
       <Route path="/a-propos" component={About} />
       <Route path="/guide-memoire-master" component={GuideMemoireMaster} />
+      <Route path="/guide-tfe-infirmier" component={GuideTFEInfirmier} />
+      <Route path="/guide-vae" component={GuideVAE} />
+      <Route path="/guide-soutenance" component={GuideSoutenance} />
+      <Route path="/guide-these-doctorat" component={GuideTheseDoctorat} />
       <Route path="/temoignages" component={Temoignages} />
       <Route path="/pourquoi-nous-choisir" component={Comparatif} />
       <Route path="/glossaire" component={Glossaire} />
