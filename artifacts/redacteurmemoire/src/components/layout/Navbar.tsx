@@ -45,6 +45,8 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const isHome = location === "/";
+  const isOpaque = isScrolled || mobileMenuOpen || !isHome;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -94,7 +96,7 @@ export function Navbar() {
       <div
         className={cn(
           "transition-all duration-300 w-full",
-          isScrolled || mobileMenuOpen ? "bg-white shadow-sm py-2" : "bg-transparent py-3"
+          isOpaque ? "bg-white shadow-sm py-2" : "bg-transparent py-3"
         )}
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
