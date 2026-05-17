@@ -34,10 +34,14 @@ const ONLY_COUNTRY = args.country;    // slug
 const MODEL = args.model || "gpt-4o-mini";
 const CONCURRENCY = parseInt(args.concurrency || "5", 10);
 
-if (!process.env.OPENAI_API_KEY) {
-  console.error("❌ OPENAI_API_KEY missing in environment.");
+// Prefer Replit AI Integrations proxy if configured, otherwise fall back to direct OpenAI key.
+const OPENAI_KEY = process.env.AI_INTEGRATIONS_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
+const OPENAI_BASE = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL || "https://api.openai.com/v1";
+if (!OPENAI_KEY) {
+  console.error("❌ Neither AI_INTEGRATIONS_OPENAI_API_KEY nor OPENAI_API_KEY is set.");
   process.exit(1);
 }
+console.log(`Using OpenAI endpoint: ${OPENAI_BASE}`);
 
 function tasks() {
   const out = [];
@@ -133,13 +137,18 @@ Hard constraints:
   return { system: sys, user: fr ? userFr : userEn };
 }
 
+class RateLimitError extends Error {
+  retryAfterMs: number;
+  constructor(retryAfterMs: number, msg: string) { super(msg); this.retryAfterMs = retryAfterMs; }
+}
+
 async function generateOne(t) {
   const { system, user } = promptFor(t);
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  const res = await fetch(`${OPENAI_BASE.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+      Authorization: `Bearer ${OPENAI_KEY}`,
     },
     body: JSON.stringify({
       model: MODEL,
@@ -153,6 +162,17 @@ async function generateOne(t) {
   });
   if (!res.ok) {
     const txt = await res.text();
+    if (res.status === 429 || res.status === 503) {
+      const retryAfterHeader = res.headers.get("retry-after");
+      let retryMs = retryAfterHeader ? parseFloat(retryAfterHeader) * 1000 : 0;
+      const reset = res.headers.get("x-ratelimit-reset-requests") || res.headers.get("x-ratelimit-reset");
+      if (!retryMs && reset) {
+        const m = String(reset).match(/(\d+(?:\.\d+)?)s/);
+        if (m) retryMs = parseFloat(m[1]) * 1000;
+      }
+      if (!retryMs) retryMs = 15000;
+      throw new RateLimitError(retryMs, `HTTP ${res.status} (rate-limit, retry in ${Math.round(retryMs / 1000)}s)`);
+    }
     throw new Error(`OpenAI HTTP ${res.status}: ${txt.slice(0, 300)}`);
   }
   const json = await res.json();
@@ -162,13 +182,20 @@ async function generateOne(t) {
   return parsed;
 }
 
-async function withRetry(fn, retries = 3) {
+async function withRetry(fn, retries = 8) {
   let lastErr;
   for (let i = 0; i < retries; i++) {
     try { return await fn(); }
-    catch (e) {
+    catch (e: any) {
       lastErr = e;
-      await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+      let waitMs: number;
+      if (e instanceof RateLimitError) {
+        // Use server-suggested delay, plus small jitter + escalating cushion.
+        waitMs = e.retryAfterMs + 500 + i * 2000 + Math.random() * 1000;
+      } else {
+        waitMs = Math.min(30000, 2000 * Math.pow(2, i)) + Math.random() * 500;
+      }
+      await new Promise((r) => setTimeout(r, waitMs));
     }
   }
   throw lastErr;
