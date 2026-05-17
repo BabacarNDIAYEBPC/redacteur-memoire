@@ -728,6 +728,88 @@ export function Home() {
         </div>
       </section>
 
+      {/* ══ Qui suis-je ? — bloc À propos condensé ══ */}
+      <section className="py-16 md:py-24 bg-white border-t border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            {/* Portrait */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="order-2 lg:order-1"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/portrait-fondateur.jpg`}
+                alt="Rédacteur Mémoire — Auteur publié, expert en rédaction académique"
+                className="w-full max-w-sm mx-auto rounded-3xl shadow-2xl object-cover"
+                loading="lazy"
+              />
+            </motion.div>
+
+            {/* Contenu */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="order-1 lg:order-2"
+            >
+              <p className="text-sm font-bold text-secondary uppercase tracking-widest mb-3">À propos</p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mb-5 leading-tight">
+                Qui suis-je&nbsp;?
+              </h2>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Rédacteur académique passionné depuis plus de 4 ans, j'accompagne les étudiants francophones dans la réussite de leurs mémoires, thèses, VAE, TFE et rapports de stage. Auteur de deux ouvrages méthodologiques publiés, je mets mon expertise au service de votre projet.
+              </p>
+
+              {/* Parcours en puces */}
+              <ul className="space-y-3 mb-7">
+                <li className="flex gap-3 text-sm md:text-base">
+                  <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                  <span className="text-muted-foreground"><strong className="text-primary">Classe préparatoire HEC</strong> + <strong className="text-primary">Master 2 PGE</strong> (ESC Clermont-Ferrand)</span>
+                </li>
+                <li className="flex gap-3 text-sm md:text-base">
+                  <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                  <span className="text-muted-foreground"><strong className="text-primary">Auteur publié</strong> — Éditions universitaires européennes (2 ouvrages)</span>
+                </li>
+                <li className="flex gap-3 text-sm md:text-base">
+                  <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                  <span className="text-muted-foreground"><strong className="text-primary">500+ étudiants accompagnés</strong> avec succès en France, Belgique, Suisse, Canada et Afrique</span>
+                </li>
+              </ul>
+
+              {/* 3 stats clés */}
+              <div className="grid grid-cols-3 gap-3 mb-7">
+                <div className="text-center p-3 rounded-xl bg-primary/5 border border-primary/10">
+                  <div className="text-2xl md:text-3xl font-display font-bold text-primary">4+</div>
+                  <div className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-1">Années d'expertise</div>
+                </div>
+                <div className="text-center p-3 rounded-xl bg-secondary/5 border border-secondary/20">
+                  <div className="text-2xl md:text-3xl font-display font-bold text-primary">500+</div>
+                  <div className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-1">Étudiants aidés</div>
+                </div>
+                <div className="text-center p-3 rounded-xl bg-primary/5 border border-primary/10">
+                  <div className="text-2xl md:text-3xl font-display font-bold text-primary">2</div>
+                  <div className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-1">Livres publiés</div>
+                </div>
+              </div>
+
+              {/* CTA */}
+              <Link
+                href="/a-propos"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors shadow-md hover:shadow-lg"
+              >
+                <BookOpen className="w-5 h-5" />
+                En savoir plus sur mon parcours
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Main Services Preview */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
