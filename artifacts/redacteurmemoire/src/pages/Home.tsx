@@ -278,9 +278,10 @@ export function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[35%] via-white/85 via-[52%] to-white" />
 
         {/* Texte ancré en bas — commence à mi-image */}
-        <div className="absolute inset-x-0 bottom-0 pl-5 pr-20 pb-16 space-y-2 z-10">
+        <div className="absolute inset-x-0 bottom-0 px-4 pb-6 z-10">
+          <div className="bg-white/90 backdrop-blur-md rounded-2xl p-5 space-y-2 shadow-xl">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1a6fb5] animate-pulse" />
             Service d'excellence académique
           </div>
 
@@ -294,7 +295,7 @@ export function Home() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -20, opacity: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="inline-block text-[#0277BD]"
+                  className="inline-block text-[#1a6fb5]"
                 >
                   {rotatingWords[wordIndex]}
                 </motion.span>
@@ -304,7 +305,7 @@ export function Home() {
             <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
           </h1>
 
-          <p className="text-xs text-gray-700 leading-snug">
+          <p className="text-xs text-gray-800 leading-snug">
             Rédacteurs experts en mémoires, thèses, TFE & VAE — <strong>+500 travaux rédigés</strong>. France, Belgique, Suisse, Canada, Afrique.
           </p>
 
@@ -323,6 +324,7 @@ export function Home() {
               Découvrir nos services
             </Link>
           </div>
+          </div>
         </div>
       </div>
 
@@ -340,13 +342,13 @@ export function Home() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8 }}
-                className="w-full max-w-2xl space-y-5"
+                className="w-full max-w-2xl space-y-5 bg-white/85 backdrop-blur-md rounded-2xl p-8 shadow-xl"
               >
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-                  <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#1a6fb5] animate-pulse" />
                   Service d'excellence académique
                 </div>
-                <h1 className="text-3xl md:text-[2.25rem] lg:text-[2.5rem] font-display font-bold text-primary leading-tight whitespace-nowrap">
+                <h1 className="text-3xl md:text-[2rem] lg:text-[2.25rem] font-display font-bold text-primary leading-tight">
                   Rédaction de{" "}
                   <span className="inline-block relative">
                     <AnimatePresence mode="wait">
@@ -356,7 +358,7 @@ export function Home() {
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: -30, opacity: 0 }}
                         transition={{ duration: 0.4 }}
-                        className="inline-block text-secondary"
+                        className="inline-block text-[#1a6fb5]"
                       >
                         {rotatingWords[wordIndex]}
                       </motion.span>
@@ -364,7 +366,7 @@ export function Home() {
                   </span>{" "}
                   <span className="text-[#1a6fb5]">SANS PLAGIAT</span>
                 </h1>
-                <p className="text-base text-gray-700 leading-relaxed">
+                <p className="text-base text-gray-800 leading-relaxed">
                   Vous cherchez une aide à la rédaction de mémoire ? Que vous soyez en France, Belgique, Suisse, Canada ou Afrique, notre équipe de rédacteurs experts — mémoires, thèses, TFE, VAE —{" "}
                   <strong className="text-primary">+500 travaux rédigés</strong>{" "}
                   avec validation et confidentialité garanties. Délais express disponibles.
