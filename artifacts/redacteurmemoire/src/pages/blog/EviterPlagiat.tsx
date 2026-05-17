@@ -9,7 +9,7 @@ export function EviterPlagiat() {
       metaDescription="Comment éviter le plagiat dans votre mémoire ou thèse ? Paraphrase, citation, reformulation, logiciels anti-plagiat. Guide complet pour un travail 100% original."
       date="15 août 2025"
       dateISO="2025-08-15"
-      author="Babacar NDIAYE"
+      author="Rédacteur Mémoire"
       category="Conseils"
       readTime="9 min de lecture"
       keywords={["éviter plagiat", "anti-plagiat", "plagiat mémoire", "logiciel anti-plagiat", "paraphrase académique", "citation sources", "Turnitin", "Compilatio", "plagiat université", "taux de plagiat"]}

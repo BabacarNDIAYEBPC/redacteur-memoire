@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "seo:sitemap": "tsx scripts/generateSitemap.ts",
     "seo:generate": "tsx scripts/generateSeoContent.ts",
-    "seo:indexnow": "tsx scripts/pingIndexNow.ts"
+    "seo:indexnow": "tsx scripts/pingIndexNow.ts",
+    "blog:generate": "tsx scripts/generateBlogContent.ts"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",

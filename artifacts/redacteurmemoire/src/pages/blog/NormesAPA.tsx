@@ -9,7 +9,7 @@ export function NormesAPA() {
       metaDescription="Maîtrisez les normes APA 7e édition : citations dans le texte, bibliographie, références en ligne, livres, articles. Guide pratique avec exemples pour mémoire et thèse."
       date="28 septembre 2025"
       dateISO="2025-09-28"
-      author="Babacar NDIAYE"
+      author="Rédacteur Mémoire"
       category="Règles Académiques"
       readTime="10 min de lecture"
       keywords={["normes APA", "citation APA", "bibliographie APA", "référence APA", "APA 7e édition", "citer ses sources", "normes bibliographiques", "citation mémoire", "référencement bibliographique", "format APA"]}

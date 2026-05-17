@@ -26,6 +26,10 @@ author = "agent"
 task = "workflow.run"
 args = "SEO Generator"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Blog Generator"
+
 [[workflows.workflow]]
 name = "SEO Generator"
 author = "agent"
@@ -36,6 +40,17 @@ outputType = "console"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "cd artifacts/redacteurmemoire && exec node_modules/.bin/tsx scripts/generateSeoContent.ts --concurrency=8 --lang=fr"
+
+[[workflows.workflow]]
+name = "Blog Generator"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd artifacts/redacteurmemoire && exec node_modules/.bin/tsx scripts/generateBlogContent.ts --concurrency=4"
+
+[workflows.workflow.metadata]
+outputType = "console"
 
 [agent]
 stack = "PNPM_WORKSPACE"

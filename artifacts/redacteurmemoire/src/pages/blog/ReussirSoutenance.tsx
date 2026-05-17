@@ -9,7 +9,7 @@ export function ReussirSoutenance() {
       metaDescription="Tous les conseils pour réussir votre soutenance de thèse ou de mémoire : préparation du PowerPoint, gestion du stress, questions du jury, timing. Guide pratique 2026."
       date="5 septembre 2025"
       dateISO="2025-09-05"
-      author="Babacar NDIAYE"
+      author="Rédacteur Mémoire"
       category="Soutenance"
       readTime="12 min de lecture"
       keywords={["réussir soutenance", "soutenance thèse", "soutenance mémoire", "présentation orale", "jury de soutenance", "PowerPoint soutenance", "gérer stress soutenance", "questions jury", "préparer soutenance", "oral mémoire"]}

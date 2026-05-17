@@ -15,6 +15,7 @@ import {
 } from "../src/data/seoTaxonomy";
 import { enumerateSchoolCombos } from "../src/data/seoSchools";
 import { enumerateRubricCombos } from "../src/data/seoRubrics";
+import { BLOG_TOPICS } from "../src/data/blogTopics";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -138,6 +139,21 @@ const phase4: UrlEntry[] = enumerateRubricCombos().map((co) => ({
   priority: co.city ? "0.5" : "0.6",
 }));
 
+// Phase 5 — Blog programmatique (FR)
+const phase5Blog: UrlEntry[] = [
+  // 4 articles manuels existants
+  { path: "/blog/comment-structurer-memoire-master", priority: "0.6", changefreq: "monthly" },
+  { path: "/blog/normes-apa-guide-complet", priority: "0.6", changefreq: "monthly" },
+  { path: "/blog/comment-reussir-soutenance-these", priority: "0.6", changefreq: "monthly" },
+  { path: "/blog/eviter-plagiat-memoire", priority: "0.6", changefreq: "monthly" },
+  // 50 articles programmatiques
+  ...BLOG_TOPICS.map((t) => ({
+    path: `/blog/${t.slug}`,
+    priority: "0.6",
+    changefreq: "monthly",
+  })),
+];
+
 // ─── Write child sitemaps ─────────────────────────────────────────────────
 const written = [
   writeUrlset("sitemap-static.xml", staticEntries),
@@ -146,6 +162,7 @@ const written = [
   writeUrlset("sitemap-niveau.xml", phase2),
   writeUrlset("sitemap-ecoles.xml", phase3),
   writeUrlset("sitemap-rubriques.xml", phase4),
+  writeUrlset("sitemap-blog.xml", phase5Blog),
 ];
 
 // ─── Sitemap index ────────────────────────────────────────────────────────

@@ -9,7 +9,7 @@ export function StructurerMemoire() {
       metaDescription="Guide complet pour structurer votre mémoire de Master : plan type, introduction, problématique, méthodologie, résultats, conclusion. Conseils d'experts pour réussir."
       date="12 octobre 2025"
       dateISO="2025-10-12"
-      author="Babacar NDIAYE"
+      author="Rédacteur Mémoire"
       category="Méthodologie"
       readTime="8 min de lecture"
       keywords={["structurer mémoire", "plan mémoire master", "structure mémoire universitaire", "plan type mémoire", "méthodologie mémoire", "rédaction mémoire", "introduction mémoire", "problématique mémoire", "conclusion mémoire", "mémoire de fin d'études"]}

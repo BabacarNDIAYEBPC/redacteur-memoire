@@ -35,6 +35,7 @@ import { StructurerMemoire } from "./pages/blog/StructurerMemoire";
 import { NormesAPA } from "./pages/blog/NormesAPA";
 import { ReussirSoutenance } from "./pages/blog/ReussirSoutenance";
 import { EviterPlagiat } from "./pages/blog/EviterPlagiat";
+import { BlogArticleDynamic } from "./pages/blog/BlogArticleDynamic";
 import { FAQ } from "./pages/FAQ";
 import { RedactionFrance } from "./pages/geo/RedactionFrance";
 import { RedactionBelgique } from "./pages/geo/RedactionBelgique";
@@ -71,6 +72,8 @@ function Router() {
       <Route path="/blog/normes-apa-guide-complet" component={NormesAPA} />
       <Route path="/blog/comment-reussir-soutenance-these" component={ReussirSoutenance} />
       <Route path="/blog/eviter-plagiat-memoire" component={EviterPlagiat} />
+      {/* Catch-all for programmatic blog articles (must come AFTER the 4 explicit ones) */}
+      <Route path="/blog/:slug" component={BlogArticleDynamic} />
       <Route path="/contact" component={Contact} />
       
       {/* Pages spécifiques mémoires */}
