@@ -21,7 +21,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const SITE = "https://www.redacteurmemoire.com";
 const STATIC_ROUTES = [
-  "/", "/services", "/tarifs", "/a-propos", "/blog", "/contact", "/faq",
+  "/", "/services", "/tarifs", "/a-propos", "/blog", "/videos", "/contact", "/faq",
   "/memoire-dscg", "/memoire-dec", "/memoire-finance", "/memoire-marketing",
   "/memoire-psychologie", "/memoire-management", "/memoire-educateur-specialise",
   "/memoire-rh", "/tfe-infirmier", "/memoire-communication", "/rapport-de-stage",

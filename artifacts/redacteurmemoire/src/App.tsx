@@ -9,6 +9,7 @@ import { Tarifs } from "./pages/Tarifs";
 import { About } from "./pages/About";
 import { Blog } from "./pages/Blog";
 import { Contact } from "./pages/Contact";
+import Videos from "./pages/Videos";
 import NotFound from "@/pages/not-found";
 
 import { MemoireDSCG } from "./pages/memoires/MemoireDSCG";
@@ -75,6 +76,7 @@ function Router() {
       {/* Catch-all for programmatic blog articles (must come AFTER the 4 explicit ones) */}
       <Route path="/blog/:slug" component={BlogArticleDynamic} />
       <Route path="/contact" component={Contact} />
+      <Route path="/videos" component={Videos} />
       
       {/* Pages spécifiques mémoires */}
       <Route path="/memoire-dscg" component={MemoireDSCG} />
