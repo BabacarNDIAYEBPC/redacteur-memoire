@@ -146,7 +146,7 @@ export function Contact() {
             >
               <div className="h-full rounded-3xl overflow-hidden shadow-xl relative min-h-[500px]">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/handshake.png`}
+                  src={`${import.meta.env.BASE_URL}images/handshake.webp`}
                   alt="Collaboration et confiance - Rédacteur Mémoire"
                   className="w-full h-full object-cover"
                 />

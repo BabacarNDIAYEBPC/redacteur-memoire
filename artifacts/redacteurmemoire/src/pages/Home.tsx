@@ -269,7 +269,7 @@ export function Home() {
       <div className="md:hidden relative mt-14" style={{ height: "calc(100dvh - 56px)" }}>
         {/* Image */}
         <img
-          src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+          src={`${import.meta.env.BASE_URL}images/hero-photo.webp`}
           alt="Babacar NDIAYE, expert en rédaction académique"
           className="absolute inset-0 w-full h-full object-cover [object-position:10%_center]"
           width={800}
@@ -336,7 +336,7 @@ export function Home() {
       {/* ══ DESKTOP HERO ══ original full-screen layout */}
       <section className="relative min-h-screen hidden md:flex items-center overflow-hidden">
         <img
-          src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
+          src={`${import.meta.env.BASE_URL}images/hero-photo.webp`}
           alt="Rédacteur Mémoire - Service d'aide à la rédaction académique"
           className="absolute inset-0 w-full h-full object-cover object-left"
           width={1920}
@@ -737,7 +737,7 @@ export function Home() {
             className="flex justify-center mb-10"
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/portrait-fondateur.jpg`}
+              src={`${import.meta.env.BASE_URL}images/portrait-fondateur.webp`}
               alt="Rédacteur Mémoire — Auteur publié, expert en rédaction académique"
               className="w-56 h-56 md:w-64 md:h-64 rounded-full shadow-2xl object-cover border-4 border-white ring-4 ring-secondary/20"
               width={256}
@@ -830,7 +830,7 @@ export function Home() {
               className="flex gap-4 p-5 rounded-2xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all bg-white"
             >
               <img
-                src={`${import.meta.env.BASE_URL}images/livres/guide-memoire-methodologie.jpg`}
+                src={`${import.meta.env.BASE_URL}images/livres/guide-memoire-methodologie.webp`}
                 alt="Guide du mémoire : Méthodologie de la recherche — Babacar Ndiaye"
                 className="w-24 md:w-28 aspect-[2/3] object-cover rounded-md shadow-md flex-shrink-0"
                 width={112}
@@ -851,7 +851,7 @@ export function Home() {
               className="flex gap-4 p-5 rounded-2xl border border-gray-200 hover:border-secondary hover:shadow-md transition-all bg-white"
             >
               <img
-                src={`${import.meta.env.BASE_URL}images/livres/methodes-recherche-scientifique.jpg`}
+                src={`${import.meta.env.BASE_URL}images/livres/methodes-recherche-scientifique.webp`}
                 alt="Méthodes de recherche scientifique — Babacar Ndiaye"
                 className="w-24 md:w-28 aspect-[2/3] object-cover rounded-md shadow-md flex-shrink-0"
                 width={112}
@@ -1256,7 +1256,7 @@ export function Home() {
             >
               <div className="h-full rounded-3xl overflow-hidden shadow-xl relative min-h-[450px]">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/handshake.png`}
+                  src={`${import.meta.env.BASE_URL}images/handshake.webp`}
                   alt="Collaboration et confiance - Rédacteur Mémoire"
                   className="w-full h-full object-cover"
                   width={800}
