@@ -1,45 +1,273 @@
-import { useEffect } from "react";
+import { useMemo } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { applySEO } from "@/lib/seo";
-import { SERVICES_FR, COUNTRIES_FR, LEVELS_FR, SERVICE_LEVELS_FR } from "@/data/seoTaxonomy";
-import { SCHOOLS_FR, SCHOOL_CATEGORY_RULES, type SchoolCategory } from "@/data/seoSchools";
-import { RUBRICS_FR, RUBRIC_CITIES_FR } from "@/data/seoRubrics";
-import { MapPin, GraduationCap, BookOpen, FileText, Layers, Globe } from "lucide-react";
+import {
+  SERVICES_FR,
+  SERVICES_EN,
+  COUNTRIES_FR,
+  COUNTRIES_EN,
+  LEVELS_FR,
+  SERVICE_LEVELS_FR,
+} from "@/data/seoTaxonomy";
+import {
+  SCHOOLS_FR,
+  SCHOOL_CATEGORY_RULES,
+  enumerateSchoolCombos,
+  type SchoolCategory,
+} from "@/data/seoSchools";
+import { RUBRICS_FR, enumerateRubricCombos } from "@/data/seoRubrics";
+import { BLOG_TOPICS } from "@/data/blogTopics";
 
 const CATEGORY_LABELS: Record<SchoolCategory, string> = {
   commerce: "Écoles de commerce",
-  ifsi: "IFSI (Instituts de Formation en Soins Infirmiers)",
+  ifsi: "IFSI",
   iep: "IEP / Sciences Po",
   paramedicale: "Écoles paramédicales",
   iut: "IUT / BUT",
   specialisee: "Écoles spécialisées",
 };
 
+interface LinkEntry {
+  href: string;
+  label: string;
+}
+
+function Section({
+  title,
+  count,
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  count: number;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <details open={defaultOpen} className="group border-b border-gray-100 py-4">
+      <summary className="flex items-center justify-between cursor-pointer list-none">
+        <h2 className="text-lg md:text-xl font-display font-bold text-primary group-hover:text-secondary transition-colors">
+          {title}{" "}
+          <span className="text-sm font-normal text-muted-foreground">
+            ({count.toLocaleString("fr-FR")})
+          </span>
+        </h2>
+        <span className="text-secondary text-xl transform group-open:rotate-45 transition-transform">
+          +
+        </span>
+      </summary>
+      <div className="mt-4 pl-1">{children}</div>
+    </details>
+  );
+}
+
+function LinkGrid({ links, columns = 4 }: { links: LinkEntry[]; columns?: number }) {
+  const cols: Record<number, string> = {
+    2: "grid-cols-1 md:grid-cols-2",
+    3: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+    4: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
+    5: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5",
+  };
+  return (
+    <ul className={`grid ${cols[columns]} gap-x-4 gap-y-1.5 text-xs`}>
+      {links.map((l) => (
+        <li key={l.href}>
+          <Link
+            href={l.href}
+            className="text-muted-foreground hover:text-primary hover:underline transition-colors"
+          >
+            {l.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function PlanDuSite() {
-  useEffect(() => {
-    applySEO({
-      title: "Plan du site — Rédacteur Mémoire",
-      description:
-        "Plan complet du site Rédacteur Mémoire : tous nos services par ville, niveau, école et méthodologie. Accès direct à l'ensemble de nos pages d'accompagnement académique.",
-      canonical: "https://www.redacteurmemoire.com/plan-du-site",
+  applySEO(
+    "Plan du site complet — Rédacteur Mémoire",
+    "Plan complet du site Rédacteur Mémoire : accès direct aux 5 979 pages d'accompagnement académique par service, ville, niveau, école et méthodologie.",
+    "/plan-du-site",
+  );
+
+  // ─── Construction exhaustive des listes (mêmes URLs que le sitemap.xml) ───
+
+  const staticLinks: LinkEntry[] = [
+    { href: "/", label: "Accueil" },
+    { href: "/services", label: "Nos services" },
+    { href: "/tarifs", label: "Tarifs" },
+    { href: "/a-propos", label: "À propos" },
+    { href: "/temoignages", label: "Témoignages" },
+    { href: "/pourquoi-nous-choisir", label: "Pourquoi nous choisir" },
+    { href: "/glossaire", label: "Glossaire académique" },
+    { href: "/blog", label: "Blog" },
+    { href: "/videos", label: "Vidéos" },
+    { href: "/contact", label: "Contact" },
+    { href: "/statistiques-redaction-memoire", label: "Statistiques 2026" },
+  ];
+
+  const guideLinks: LinkEntry[] = [
+    { href: "/guide-memoire-master", label: "Guide mémoire de Master" },
+    { href: "/guide-tfe-infirmier", label: "Guide TFE infirmier" },
+    { href: "/guide-vae", label: "Guide VAE" },
+    { href: "/guide-soutenance", label: "Guide soutenance" },
+    { href: "/guide-these-doctorat", label: "Guide thèse doctorat" },
+  ];
+
+  // Phase 1 FR — Service × Pays × Ville (1 665 URLs attendues)
+  const phase1Fr: LinkEntry[] = useMemo(() => {
+    const out: LinkEntry[] = [];
+    for (const s of SERVICES_FR) {
+      for (const c of COUNTRIES_FR) {
+        out.push({
+          href: `/services/${s.slug}/${c.slug}`,
+          label: `${s.metaNoun} — ${c.name}`,
+        });
+        for (const city of c.cities) {
+          out.push({
+            href: `/services/${s.slug}/${c.slug}/${city.slug}`,
+            label: `${s.metaNoun} — ${city.name}`,
+          });
+        }
+      }
+    }
+    return out;
+  }, []);
+
+  // Phase 1 EN — (679 URLs attendues)
+  const phase1En: LinkEntry[] = useMemo(() => {
+    const out: LinkEntry[] = [];
+    for (const s of SERVICES_EN) {
+      for (const c of COUNTRIES_EN) {
+        out.push({
+          href: `/en/services/${s.slug}/${c.slug}`,
+          label: `${s.metaNoun} — ${c.name}`,
+        });
+        for (const city of c.cities) {
+          out.push({
+            href: `/en/services/${s.slug}/${c.slug}/${city.slug}`,
+            label: `${s.metaNoun} — ${city.name}`,
+          });
+        }
+      }
+    }
+    return out;
+  }, []);
+
+  // Phase 2 — Service × Niveau × Géo (1 332 URLs attendues)
+  const phase2: LinkEntry[] = useMemo(() => {
+    const out: LinkEntry[] = [];
+    for (const s of SERVICES_FR) {
+      const lvls = SERVICE_LEVELS_FR[s.slug];
+      if (!lvls) continue;
+      for (const level of lvls) {
+        const lvlDef = LEVELS_FR.find((l) => l.slug === level);
+        const lvlName = lvlDef?.name ?? level;
+        for (const c of COUNTRIES_FR) {
+          out.push({
+            href: `/services/${s.slug}/niveau/${level}/${c.slug}`,
+            label: `${s.metaNoun} ${lvlName} — ${c.name}`,
+          });
+          for (const city of c.cities) {
+            out.push({
+              href: `/services/${s.slug}/niveau/${level}/${c.slug}/${city.slug}`,
+              label: `${s.metaNoun} ${lvlName} — ${city.name}`,
+            });
+          }
+        }
+      }
+    }
+    return out;
+  }, []);
+
+  // Phase 3 — Écoles (455 URLs attendues)
+  const phase3: LinkEntry[] = useMemo(() => {
+    return enumerateSchoolCombos().map((co) => {
+      const service = SERVICES_FR.find((s) => s.slug === co.service);
+      const serviceNoun = service?.metaNoun ?? co.service;
+      const lvlName = co.level
+        ? LEVELS_FR.find((l) => l.slug === co.level)?.name ?? co.level
+        : null;
+      const schoolName = co.school.shortLabel ?? co.school.name;
+      return {
+        href: co.level
+          ? `/services/${co.service}/niveau/${co.level}/ecole/${co.school.slug}`
+          : `/services/${co.service}/ecole/${co.school.slug}`,
+        label: lvlName
+          ? `${serviceNoun} ${lvlName} — ${schoolName}`
+          : `${serviceNoun} — ${schoolName}`,
+      };
     });
   }, []);
 
-  const totalCities = COUNTRIES_FR.reduce((acc, c) => acc + c.cities.length, 0);
-  const schoolsByCategory = (Object.keys(CATEGORY_LABELS) as SchoolCategory[]).map(
-    (cat) => ({
-      category: cat,
-      label: CATEGORY_LABELS[cat],
-      schools: SCHOOLS_FR.filter((s) => s.category === cat),
-      rules: SCHOOL_CATEGORY_RULES[cat],
-    }),
-  );
+  // Phase 3 par catégorie pour affichage segmenté
+  const phase3ByCategory = useMemo(() => {
+    const combos = enumerateSchoolCombos();
+    const groups: Record<SchoolCategory, LinkEntry[]> = {
+      commerce: [], ifsi: [], iep: [], paramedicale: [], iut: [], specialisee: [],
+    };
+    for (const co of combos) {
+      const service = SERVICES_FR.find((s) => s.slug === co.service);
+      const serviceNoun = service?.metaNoun ?? co.service;
+      const lvlName = co.level
+        ? LEVELS_FR.find((l) => l.slug === co.level)?.name ?? co.level
+        : null;
+      const schoolName = co.school.shortLabel ?? co.school.name;
+      groups[co.school.category].push({
+        href: co.level
+          ? `/services/${co.service}/niveau/${co.level}/ecole/${co.school.slug}`
+          : `/services/${co.service}/ecole/${co.school.slug}`,
+        label: lvlName
+          ? `${serviceNoun} ${lvlName} — ${schoolName}`
+          : `${serviceNoun} — ${schoolName}`,
+      });
+    }
+    return groups;
+  }, []);
+
+  // Phase 4 — Rubriques (1 734 URLs attendues)
+  const phase4: LinkEntry[] = useMemo(() => {
+    return enumerateRubricCombos().map((co) => ({
+      href: co.city
+        ? `/rubrique/${co.rubric.slug}/${co.city.slug}`
+        : `/rubrique/${co.rubric.slug}`,
+      label: co.city
+        ? `${co.rubric.name} — ${co.city.name}`
+        : co.rubric.name,
+    }));
+  }, []);
+
+  // Phase 5 — Blog (54 URLs)
+  const phase5Blog: LinkEntry[] = useMemo(() => {
+    const manual = [
+      { href: "/blog/comment-structurer-memoire-master", label: "Comment structurer un mémoire de Master" },
+      { href: "/blog/normes-apa-guide-complet", label: "Normes APA : guide complet" },
+      { href: "/blog/comment-reussir-soutenance-these", label: "Comment réussir sa soutenance de thèse" },
+      { href: "/blog/eviter-plagiat-memoire", label: "Éviter le plagiat dans un mémoire" },
+    ];
+    const programmatic = BLOG_TOPICS.map((t) => ({
+      href: `/blog/${t.slug}`,
+      label: t.title,
+    }));
+    return [...manual, ...programmatic];
+  }, []);
+
+  const total =
+    staticLinks.length +
+    guideLinks.length +
+    phase1Fr.length +
+    phase1En.length +
+    phase2.length +
+    phase3.length +
+    phase4.length +
+    phase5Blog.length;
 
   return (
     <Layout>
-      {/* Hero compact */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-primary/5 to-white border-b border-gray-100">
+      {/* Hero */}
+      <section className="py-12 md:py-16 bg-gradient-to-br from-primary/5 to-white border-b border-gray-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-3">
             Navigation complète
@@ -47,256 +275,72 @@ export function PlanDuSite() {
           <h1 className="text-3xl md:text-5xl font-display font-bold text-primary leading-tight mb-4">
             Plan du site
           </h1>
-          <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-            Accédez à l'intégralité de nos pages d'accompagnement académique : {SERVICES_FR.length} services
-            ×{" "}
-            {totalCities} villes × {SCHOOLS_FR.length} écoles × {RUBRICS_FR.length} rubriques méthodologiques.
+          <p className="text-base text-muted-foreground max-w-3xl mx-auto">
+            Accès direct à l'intégralité de nos{" "}
+            <strong className="text-primary">{total.toLocaleString("fr-FR")} pages</strong> :
+            services par ville, par niveau, par école et rubriques méthodologiques.
+          </p>
+          <p className="text-xs text-muted-foreground mt-3">
+            Cliquez sur une section pour la déplier.
           </p>
         </div>
       </section>
 
-      <main className="py-12 md:py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <main className="py-8 md:py-12 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* ══ Pages principales ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <FileText className="w-6 h-6 text-secondary" />
-              Pages principales
-            </h2>
-            <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-2 text-sm">
-              {[
-                { name: "Accueil", path: "/" },
-                { name: "Nos services", path: "/services" },
-                { name: "Tarifs", path: "/tarifs" },
-                { name: "À propos", path: "/a-propos" },
-                { name: "Témoignages", path: "/temoignages" },
-                { name: "Pourquoi nous choisir", path: "/pourquoi-nous-choisir" },
-                { name: "Glossaire académique", path: "/glossaire" },
-                { name: "Blog", path: "/blog" },
-                { name: "Vidéos", path: "/videos" },
-                { name: "Contact", path: "/contact" },
-                { name: "Statistiques 2026", path: "/statistiques-redaction-memoire" },
-                { name: "Devis gratuit", path: "/contact" },
-              ].map((p) => (
-                <li key={p.path}>
-                  <Link href={p.path} className="text-muted-foreground hover:text-primary hover:underline transition-colors">
-                    {p.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Section title="Pages principales" count={staticLinks.length} defaultOpen>
+            <LinkGrid links={staticLinks} columns={4} />
+          </Section>
 
-          {/* ══ Guides ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <BookOpen className="w-6 h-6 text-secondary" />
-              Guides méthodologiques
-            </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm">
-              {[
-                { name: "Guide mémoire de Master", path: "/guide-memoire-master" },
-                { name: "Guide TFE infirmier", path: "/guide-tfe-infirmier" },
-                { name: "Guide VAE", path: "/guide-vae" },
-                { name: "Guide soutenance", path: "/guide-soutenance" },
-                { name: "Guide thèse doctorat", path: "/guide-these-doctorat" },
-              ].map((p) => (
-                <li key={p.path}>
-                  <Link href={p.path} className="text-muted-foreground hover:text-primary hover:underline transition-colors">
-                    {p.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Section title="Guides méthodologiques" count={guideLinks.length}>
+            <LinkGrid links={guideLinks} columns={3} />
+          </Section>
 
-          {/* ══ Services — pages catégories ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <Layers className="w-6 h-6 text-secondary" />
-              Types de services ({SERVICES_FR.length})
-            </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm">
-              {SERVICES_FR.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}/france`} className="text-muted-foreground hover:text-primary hover:underline transition-colors">
-                    {s.metaNoun}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Section title="Services par pays et ville (FR)" count={phase1Fr.length}>
+            <LinkGrid links={phase1Fr} columns={5} />
+          </Section>
 
-          {/* ══ Pays + Villes (énumération complète) ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <Globe className="w-6 h-6 text-secondary" />
-              Pays et villes ({totalCities} villes)
-            </h2>
-            <div className="space-y-8">
-              {COUNTRIES_FR.map((country) => (
-                <div key={country.slug}>
-                  <h3 className="font-display font-bold text-primary text-base mb-3 flex items-center gap-2">
-                    <span>{country.flag}</span>
-                    <Link href={`/services/memoire/${country.slug}`} className="hover:text-secondary hover:underline">
-                      {country.name}
-                    </Link>
-                    <span className="text-xs font-normal text-muted-foreground">
-                      ({country.cities.length} villes)
-                    </span>
-                  </h3>
-                  <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-1.5 text-xs pl-7">
-                    {country.cities.map((city) => (
-                      <li key={city.slug}>
-                        <Link
-                          href={`/services/memoire/${country.slug}/${city.slug}`}
-                          className="text-muted-foreground hover:text-primary hover:underline transition-colors"
-                        >
-                          Mémoire {city.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Section title="Services par pays et ville (EN)" count={phase1En.length}>
+            <LinkGrid links={phase1En} columns={5} />
+          </Section>
 
-          {/* ══ Niveaux × Services ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <GraduationCap className="w-6 h-6 text-secondary" />
-              Par niveau d'études
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {LEVELS_FR.map((level) => (
-                <div key={level.slug}>
-                  <h3 className="font-display font-bold text-primary text-base mb-3">
-                    Niveau {level.name}{" "}
-                    <span className="text-xs font-normal text-muted-foreground">
-                      ({level.typicalVolume})
-                    </span>
-                  </h3>
-                  <ul className="space-y-1.5 pl-4 text-sm">
-                    {Object.entries(SERVICE_LEVELS_FR)
-                      .filter(([, levels]) => levels.includes(level.slug))
-                      .map(([serviceSlug]) => {
-                        const service = SERVICES_FR.find((s) => s.slug === serviceSlug);
-                        if (!service) return null;
-                        return (
-                          <li key={serviceSlug}>
-                            <Link
-                              href={`/services/${service.slug}/niveau/${level.slug}/france`}
-                              className="text-muted-foreground hover:text-primary hover:underline transition-colors"
-                            >
-                              {service.metaNoun} — {level.name}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Section title="Services par niveau d'études et géographie" count={phase2.length}>
+            <LinkGrid links={phase2} columns={5} />
+          </Section>
 
-          {/* ══ Écoles (énumération complète) ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <GraduationCap className="w-6 h-6 text-secondary" />
-              Écoles et établissements ({SCHOOLS_FR.length})
-            </h2>
-            <div className="space-y-8">
-              {schoolsByCategory.map(({ category, label, schools, rules }) => {
-                if (schools.length === 0) return null;
-                // Pour construire un lien valide, on utilise le 1er service de la catégorie + un niveau si requis
-                const firstService = rules.services[0] ?? "memoire";
-                const firstLevel = rules.levels[rules.levels.length - 1] ?? null; // master si dispo
-                const buildPath = (slug: string) => {
-                  if (firstLevel) {
-                    return `/services/${firstService}/niveau/${firstLevel}/ecole/${slug}`;
-                  }
-                  return `/services/${firstService}/ecole/${slug}`;
-                };
+          <Section title="Écoles et établissements" count={phase3.length}>
+            <div className="space-y-6">
+              {(Object.keys(CATEGORY_LABELS) as SchoolCategory[]).map((cat) => {
+                const links = phase3ByCategory[cat];
+                if (links.length === 0) return null;
                 return (
-                  <div key={category}>
-                    <h3 className="font-display font-bold text-primary text-base mb-3">
-                      {label}{" "}
+                  <div key={cat}>
+                    <h3 className="font-display font-bold text-primary text-sm mb-2">
+                      {CATEGORY_LABELS[cat]}{" "}
                       <span className="text-xs font-normal text-muted-foreground">
-                        ({schools.length})
+                        ({links.length})
                       </span>
                     </h3>
-                    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1.5 text-xs pl-4">
-                      {schools.map((school) => (
-                        <li key={school.slug}>
-                          <Link
-                            href={buildPath(school.slug)}
-                            className="text-muted-foreground hover:text-primary hover:underline transition-colors"
-                          >
-                            {school.shortLabel ?? school.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                    <LinkGrid links={links} columns={4} />
                   </div>
                 );
               })}
             </div>
-          </section>
+          </Section>
 
-          {/* ══ Rubriques méthodologiques ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <BookOpen className="w-6 h-6 text-secondary" />
-              Rubriques méthodologiques ({RUBRICS_FR.length})
-            </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1.5 text-sm">
-              {RUBRICS_FR.map((r) => (
-                <li key={r.slug}>
-                  <Link
-                    href={`/rubrique/${r.slug}`}
-                    className="text-muted-foreground hover:text-primary hover:underline transition-colors"
-                  >
-                    {r.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Section title="Rubriques méthodologiques" count={phase4.length}>
+            <LinkGrid links={phase4} columns={4} />
+          </Section>
 
-          {/* ══ Rubriques × Villes (combinaisons SEO) ══ */}
-          {RUBRIC_CITIES_FR.length > 0 && (
-            <section>
-              <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-                <MapPin className="w-6 h-6 text-secondary" />
-                Rubriques par ville ({RUBRIC_CITIES_FR.length} villes)
-              </h2>
-              <p className="text-sm text-muted-foreground mb-4">
-                Chaque rubrique méthodologique est aussi disponible pour chacune de ces villes.
-              </p>
-              <ul className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-1.5 text-xs">
-                {RUBRIC_CITIES_FR.map((city) => (
-                  <li key={city.slug}>
-                    <Link
-                      href={`/rubrique/${RUBRICS_FR[0]?.slug}/${city.slug}`}
-                      className="text-muted-foreground hover:text-primary hover:underline transition-colors"
-                    >
-                      {city.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <Section title="Articles de blog" count={phase5Blog.length}>
+            <LinkGrid links={phase5Blog} columns={3} />
+          </Section>
 
-          {/* ══ Pages légales ══ */}
-          <section>
-            <h2 className="flex items-center gap-3 text-xl md:text-2xl font-display font-bold text-primary mb-6">
-              <FileText className="w-6 h-6 text-secondary" />
-              Pages légales
-            </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-2 text-sm">
+          {/* Pages légales (toujours visibles, séparées du total) */}
+          <div className="mt-12 pt-6 border-t border-gray-200">
+            <h2 className="text-base font-display font-bold text-primary mb-3">Pages légales</h2>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <li>
                 <Link href="/mentions-legales" className="text-muted-foreground hover:text-primary hover:underline">
                   Mentions légales
@@ -313,8 +357,7 @@ export function PlanDuSite() {
                 </Link>
               </li>
             </ul>
-          </section>
-
+          </div>
         </div>
       </main>
     </Layout>

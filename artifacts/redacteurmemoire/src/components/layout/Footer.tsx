@@ -242,6 +242,7 @@ export function Footer() {
             )}
           </p>
           <div className="flex gap-6">
+            <Link href="/plan-du-site" className="hover:text-white transition-colors">Plan du site</Link>
             <Link href="/mentions-legales" className="hover:text-white transition-colors">Mentions Légales</Link>
             <Link href="/cgv" className="hover:text-white transition-colors">CGV</Link>
             <Link href="/politique-de-confidentialite" className="hover:text-white transition-colors">Politique de Confidentialité</Link>

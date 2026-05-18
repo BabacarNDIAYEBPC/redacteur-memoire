@@ -19,6 +19,7 @@ import { GlossaireTerme } from "./pages/glossaire/GlossaireTerme";
 import { Blog } from "./pages/Blog";
 import { Contact } from "./pages/Contact";
 import Videos from "./pages/Videos";
+import { PlanDuSite } from "./pages/PlanDuSite";
 import NotFound from "@/pages/not-found";
 
 import { MemoireDSCG } from "./pages/memoires/MemoireDSCG";
@@ -96,6 +97,7 @@ function Router() {
       <Route path="/blog/:slug" component={BlogArticleDynamic} />
       <Route path="/contact" component={Contact} />
       <Route path="/videos" component={Videos} />
+      <Route path="/plan-du-site" component={PlanDuSite} />
       
       {/* Pages spécifiques mémoires */}
       <Route path="/memoire-dscg" component={MemoireDSCG} />
