@@ -1548,7 +1548,7 @@ export function Home() {
                   .filter((s) => ["hec-paris","essec","escp","edhec","em-lyon","audencia","skema","kedge","neoma","grenoble-em","tbs","sciences-po-paris","iep-aix","iep-bordeaux","ieseg","mbs"].includes(s.slug))
                   .map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/services/memoire/ecole/${s.slug}`} className="text-muted-foreground hover:text-primary hover:underline text-sm transition-colors">
+                      <Link href={`/services/memoire/niveau/master/ecole/${s.slug}`} className="text-muted-foreground hover:text-primary hover:underline text-sm transition-colors">
                         {s.shortLabel ?? s.name}
                       </Link>
                     </li>

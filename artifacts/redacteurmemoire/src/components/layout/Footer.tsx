@@ -36,7 +36,7 @@ function topSchoolLinks() {
   ];
   return SCHOOLS_FR
     .filter((s) => top.includes(s.slug))
-    .map((s) => ({ name: s.shortLabel ?? s.name, path: `/services/memoire/ecole/${s.slug}` }));
+    .map((s) => ({ name: s.shortLabel ?? s.name, path: `/services/memoire/niveau/master/ecole/${s.slug}` }));
 }
 
 export function Footer() {
