@@ -21,7 +21,6 @@ const memoireTypes = [
   { title: "TFE Infirmier", path: "/tfe-infirmier" },
   { title: "Mémoire Communication", path: "/memoire-communication" },
   { title: "Rapport de Stage", path: "/rapport-de-stage" },
-  { title: "Article Scientifique", path: "/article-scientifique" },
   { title: "Dossier VAE", path: "/vae" },
 ];
 
@@ -666,8 +665,8 @@ export function Home() {
                   </div>
                 </div>
 
-                {/* ══ DESKTOP : grille 3 colonnes ══ */}
-                <div className="hidden md:grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                {/* ══ DESKTOP : vidéo + masonry 2 colonnes auto-équilibré ══ */}
+                <div className="hidden md:grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-8 items-start">
                   <div className="flex flex-col items-center gap-6">
                     <div className="w-full max-w-xs rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-200 mx-auto" style={{aspectRatio: "9/16"}}>
                       <iframe
@@ -680,17 +679,18 @@ export function Home() {
                       />
                     </div>
                   </div>
-                  <div className="space-y-4">
-                    {avisLeft.map((avis, i) => (
-                      <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
-                        <AvisCard avis={avis} accent="primary" />
-                      </motion.div>
-                    ))}
-                  </div>
-                  <div className="space-y-4">
-                    {avisRight.map((avis, i) => (
-                      <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
-                        <AvisCard avis={avis} accent="secondary" />
+                  {/* Masonry : 2 colonnes qui s'équilibrent automatiquement selon la hauteur des avis */}
+                  <div className="columns-1 md:columns-2 gap-4 [column-fill:_balance]">
+                    {allAvis.map((avis, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: (i % 6) * 0.08 }}
+                        className="mb-4 break-inside-avoid"
+                      >
+                        <AvisCard avis={avis} accent={i % 2 === 0 ? "primary" : "secondary"} />
                       </motion.div>
                     ))}
                   </div>
