@@ -1025,6 +1025,133 @@ export function Home() {
         </div>
       </section>
 
+      {/* ══ Exemples de travaux réalisés ══ */}
+      <section className="py-20 md:py-24 bg-white border-t border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
+            <p className="text-sm font-bold text-secondary uppercase tracking-widest mb-3">Preuves concrètes</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary leading-tight mb-4">
+              Exemples de travaux réalisés
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto mb-3">
+              Trois extraits de travaux antérieurs (mémoires et TFE), anonymisés, disponibles en téléchargement libre. Vous pouvez juger par vous-même de la qualité rédactionnelle, de la rigueur méthodologique et de la profondeur de l'analyse.
+            </p>
+            <p className="text-sm text-muted-foreground italic max-w-2xl mx-auto">
+              ⓘ Ces travaux ont été rédigés <strong className="not-italic text-primary">avant 2020</strong> — bien avant ChatGPT et les IA génératives. <strong className="not-italic text-primary">100 % rédaction humaine.</strong>
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* Exemple 1 — Mémoire Supply Chain */}
+            <motion.a
+              href={`${import.meta.env.BASE_URL}exemples/exemple-memoire-supply-chain-vraquiers.docx`}
+              download
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              whileHover={{ y: -4 }}
+              className="block bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-secondary transition-all group"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-[#1a6fb5]/10 flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6 text-[#1a6fb5]" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider font-bold text-secondary">Mémoire Master</p>
+                  <p className="text-xs text-muted-foreground">Supply Chain · ~50 pages</p>
+                </div>
+              </div>
+              <h3 className="font-display font-bold text-primary text-lg leading-snug mb-2">
+                Les enjeux de l'approvisionnement des vraquiers maritimes
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Analyse des prix, délais et documentations (chartes-parties, Incoterms) dans le transport maritime de vrac sec.
+              </p>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#1a6fb5] group-hover:gap-3 transition-all">
+                Télécharger l'extrait (.docx)
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </motion.a>
+
+            {/* Exemple 2 — TFE Infirmier */}
+            <motion.a
+              href={`${import.meta.env.BASE_URL}exemples/exemple-tfe-infirmier.docx`}
+              download
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              whileHover={{ y: -4 }}
+              className="block bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-secondary transition-all group"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-[#1a6fb5]/10 flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6 text-[#1a6fb5]" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider font-bold text-secondary">TFE Infirmier</p>
+                  <p className="text-xs text-muted-foreground">Soins en psychiatrie · ~40 pages</p>
+                </div>
+              </div>
+              <h3 className="font-display font-bold text-primary text-lg leading-snug mb-2">
+                Neutralité professionnelle et gestion du ressenti soignant
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Analyse d'une situation de soin difficile : comment dépasser ses émotions pour préserver la qualité du soin et la déontologie infirmière.
+              </p>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#1a6fb5] group-hover:gap-3 transition-all">
+                Télécharger l'extrait (.docx)
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </motion.a>
+
+            {/* Exemple 3 — Cadre conceptuel */}
+            <motion.a
+              href={`${import.meta.env.BASE_URL}exemples/exemple-cadre-conceptuel-soins-palliatifs.docx`}
+              download
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              whileHover={{ y: -4 }}
+              className="block bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-secondary transition-all group"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-[#1a6fb5]/10 flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-6 h-6 text-[#1a6fb5]" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider font-bold text-secondary">Cadre conceptuel</p>
+                  <p className="text-xs text-muted-foreground">Soins palliatifs · ~25 pages</p>
+                </div>
+              </div>
+              <h3 className="font-display font-bold text-primary text-lg leading-snug mb-2">
+                Gestion des émotions et accompagnement du patient en fin de vie
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Cadre théorique adossé à des références scientifiques (Kant, Freud, Sillamy, Le Guay…) sur l'accueil des émotions soignantes.
+              </p>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#1a6fb5] group-hover:gap-3 transition-all">
+                Télécharger l'extrait (.docx)
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </motion.a>
+          </div>
+
+          {/* Note de bas */}
+          <p className="text-xs text-center text-muted-foreground mt-8 max-w-2xl mx-auto">
+            Tous les éléments identifiants (noms, établissements, dates précises) ont été retirés. La cession totale des droits d'auteur étant systématique, ces travaux ne peuvent être réutilisés par leurs auteurs initiaux.
+          </p>
+        </div>
+      </section>
+
       {/* Main Services Preview */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
