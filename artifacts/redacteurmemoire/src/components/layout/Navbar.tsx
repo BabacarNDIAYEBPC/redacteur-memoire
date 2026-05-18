@@ -139,6 +139,8 @@ export function Navbar() {
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
+                aria-label="Ouvrir le menu Services"
+                aria-expanded={dropdownOpen}
                 className={cn(
                   "flex items-center gap-1 text-sm font-medium transition-colors hover:text-secondary relative py-1 focus:outline-none",
                   location.includes("/memoire") || location === "/services" || location === "/vae" || location === "/rapport-de-stage" || location === "/article-scientifique"
@@ -254,6 +256,8 @@ export function Navbar() {
           <button
             className="md:hidden p-2.5 rounded-lg bg-white text-primary shadow-sm"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

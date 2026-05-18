@@ -272,6 +272,11 @@ export function Home() {
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
           alt="Babacar NDIAYE, expert en rédaction académique"
           className="absolute inset-0 w-full h-full object-cover [object-position:10%_center]"
+          width={800}
+          height={1000}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
         />
 
         {/* Dégradé : transparent en haut → blanc en bas à partir du milieu */}
@@ -334,6 +339,11 @@ export function Home() {
           src={`${import.meta.env.BASE_URL}images/hero-photo.jpg`}
           alt="Rédacteur Mémoire - Service d'aide à la rédaction académique"
           className="absolute inset-0 w-full h-full object-cover object-left"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
         />
         <div className="relative z-10 w-full">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -730,7 +740,10 @@ export function Home() {
               src={`${import.meta.env.BASE_URL}images/portrait-fondateur.jpg`}
               alt="Rédacteur Mémoire — Auteur publié, expert en rédaction académique"
               className="w-56 h-56 md:w-64 md:h-64 rounded-full shadow-2xl object-cover border-4 border-white ring-4 ring-secondary/20"
+              width={256}
+              height={256}
               loading="lazy"
+              decoding="async"
             />
           </motion.div>
 
@@ -820,7 +833,10 @@ export function Home() {
                 src={`${import.meta.env.BASE_URL}images/livres/guide-memoire-methodologie.jpg`}
                 alt="Guide du mémoire : Méthodologie de la recherche — Babacar Ndiaye"
                 className="w-24 md:w-28 aspect-[2/3] object-cover rounded-md shadow-md flex-shrink-0"
+                width={112}
+                height={168}
                 loading="lazy"
+                decoding="async"
               />
               <div className="flex flex-col justify-center min-w-0">
                 <p className="font-bold text-primary text-base leading-snug mb-1">Guide du mémoire</p>
@@ -838,7 +854,10 @@ export function Home() {
                 src={`${import.meta.env.BASE_URL}images/livres/methodes-recherche-scientifique.jpg`}
                 alt="Méthodes de recherche scientifique — Babacar Ndiaye"
                 className="w-24 md:w-28 aspect-[2/3] object-cover rounded-md shadow-md flex-shrink-0"
+                width={112}
+                height={168}
                 loading="lazy"
+                decoding="async"
               />
               <div className="flex flex-col justify-center min-w-0">
                 <p className="font-bold text-primary text-base leading-snug mb-1">Méthodes de recherche scientifique</p>
@@ -1240,6 +1259,10 @@ export function Home() {
                   src={`${import.meta.env.BASE_URL}images/handshake.png`}
                   alt="Collaboration et confiance - Rédacteur Mémoire"
                   className="w-full h-full object-cover"
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </motion.div>

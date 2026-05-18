@@ -295,8 +295,9 @@ export function Contact() {
 
                   {/* Type de prestation */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Type de prestation *</label>
+                    <label htmlFor="contact-service" className="text-xs font-semibold text-foreground uppercase tracking-wide">Type de prestation *</label>
                     <select
+                      id="contact-service"
                       {...register("service")}
                       className="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
                     >
