@@ -198,8 +198,8 @@ export default function DevisGenerator() {
               </p>
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="devis-service" className={labelCls}>Type de prestation</label>
-                  <select id="devis-service" className={inputCls} value={form.service} onChange={(e) => set("service", e.target.value)}>
+                  <label className={labelCls}>Type de prestation</label>
+                  <select className={inputCls} value={form.service} onChange={(e) => set("service", e.target.value)}>
                     {SERVICES.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </div>

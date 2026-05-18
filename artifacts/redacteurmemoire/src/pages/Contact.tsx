@@ -146,7 +146,7 @@ export function Contact() {
             >
               <div className="h-full rounded-3xl overflow-hidden shadow-xl relative min-h-[500px]">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/handshake.webp`}
+                  src={`${import.meta.env.BASE_URL}images/handshake.png`}
                   alt="Collaboration et confiance - Rédacteur Mémoire"
                   className="w-full h-full object-cover"
                 />
@@ -295,9 +295,8 @@ export function Contact() {
 
                   {/* Type de prestation */}
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-service" className="text-xs font-semibold text-foreground uppercase tracking-wide">Type de prestation *</label>
+                    <label className="text-xs font-semibold text-foreground uppercase tracking-wide">Type de prestation *</label>
                     <select
-                      id="contact-service"
                       {...register("service")}
                       className="w-full px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
                     >
