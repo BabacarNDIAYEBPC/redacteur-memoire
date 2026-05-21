@@ -2,8 +2,13 @@ import { defineConfig, type Plugin, type Connect } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import { readFileSync } from "node:fs";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { resolveRedirect } from "./src/lib/seoRedirects";
+import { getRouteMeta, rewriteHtmlMeta } from "./src/lib/seoMeta";
+
+const PUBLIC_DIR = path.resolve(import.meta.dirname, "public");
+const DIST_INDEX_HTML = path.resolve(import.meta.dirname, "dist/public/index.html");
 
 const seoRedirectsMiddleware: Connect.NextHandleFunction = (req, res, next) => {
   if (!req.url) return next();
@@ -36,6 +41,68 @@ function seoRedirectsPlugin(): Plugin {
   };
 }
 
+/**
+ * Rewrites the HTML head per route so each URL gets its own canonical, title,
+ * description and og:url. Without this, every URL declares canonical = "/" and
+ * Google rejects all 5945 programmatic pages as duplicates of the homepage.
+ *
+ *  - In DEV: uses Vite's transformIndexHtml hook (knows the current URL via ctx.path)
+ *  - In PREVIEW (production-like): a middleware reads dist/public/index.html,
+ *    rewrites it, and serves it for any HTML request (SPA fallback).
+ */
+function seoMetaRewriterPlugin(): Plugin {
+  return {
+    name: "seo-meta-rewriter",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        // Only run at request time (dev server). At BUILD time `ctx.server`
+        // is undefined and `ctx.originalUrl` is missing — running there would
+        // bake a per-build URL into dist/index.html, breaking preview/prod.
+        if (!ctx.server || !ctx.originalUrl) return html;
+        const urlPath = ctx.originalUrl.split("?")[0] || "/";
+        const meta = getRouteMeta(urlPath, PUBLIC_DIR);
+        return rewriteHtmlMeta(html, urlPath, meta);
+      },
+    },
+    configurePreviewServer(server) {
+      let cachedIndex: string | null = null;
+      const getIndex = () => {
+        if (cachedIndex === null) {
+          cachedIndex = readFileSync(DIST_INDEX_HTML, "utf-8");
+        }
+        return cachedIndex;
+      };
+
+      // Run BEFORE the static file server: intercept any request that should
+      // resolve to the SPA index.html (no file extension, no /assets/, no
+      // /api/) and serve a per-URL rewritten copy.
+      server.middlewares.use((req, res, next) => {
+        if (!req.url) return next();
+        if (req.method !== "GET" && req.method !== "HEAD") return next();
+        const urlPath = req.url.split("?")[0];
+
+        // Skip static assets, sitemaps, robots, JSON, images, fonts, etc.
+        if (/\.[a-z0-9]{2,5}$/i.test(urlPath)) return next();
+        if (urlPath.startsWith("/assets/")) return next();
+        if (urlPath.startsWith("/api/")) return next();
+
+        try {
+          const meta = getRouteMeta(urlPath, PUBLIC_DIR);
+          const rewritten = rewriteHtmlMeta(getIndex(), urlPath, meta);
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.setHeader("Cache-Control", "public, max-age=300");
+          res.end(rewritten);
+        } catch (err) {
+          // If anything fails (e.g. dist not built), fall through to default handler
+          return next();
+        }
+      });
+    },
+  };
+}
+
 const rawPort = process.env.PORT;
 const isBuild = process.argv.includes("build");
 
@@ -57,6 +124,7 @@ export default defineConfig({
   base: basePath,
   plugins: [
     seoRedirectsPlugin(),
+    seoMetaRewriterPlugin(),
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),

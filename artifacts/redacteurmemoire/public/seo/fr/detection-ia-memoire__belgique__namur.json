@@ -1,0 +1,88 @@
+{
+  "metaTitle": "Détection IA Mémoire à Namur - Rédacteur Mémoire",
+  "metaDescription": "Profitez de notre service de détection IA à 30 €/page à Namur. Humanisez votre mémoire en 3 à 7 jours ! Contactez-nous.",
+  "h1": "Détection IA et Humanisation de Mémoire à Namur",
+  "intro": [
+    "À Namur, en Belgique, Rédacteur Mémoire propose un service de détection IA pour les mémoires universitaires. Que vous soyez étudiant à l'Université de Namur ou à l'Université de Liège, notre expertise vous aide à assurer l'intégrité académique de votre travail.",
+    "Nous offrons un service de détection et d'humanisation de mémoire pour les étudiants de l'UCLouvain et d'autres établissements. Avec un volume moyen de 60 à 120 pages, nous garantissons une réponse rapide en 3 à 7 jours à un tarif de 30 € par page.",
+    "Dans un contexte académique où le système LMD est en vigueur, il est essentiel de se conformer aux exigences d'anti-plagiat telles que Compilatio ou Ouriginal. Rédacteur Mémoire est là pour vous accompagner dans cette démarche cruciale."
+  ],
+  "localContext": [
+    "L'Université de Namur (UNamur) accueille une population estudiantine d'environ 12 000 étudiants.",
+    "Henallux et la Haute École de la Province de Namur sont des établissements clés offrant des formations variées.",
+    "Les spécialités académiques dominantes à Namur incluent l'informatique, l'économie et les sciences naturelles.",
+    "Les étudiants de l'UMons et de la Solvay Brussels School peuvent bénéficier de nos services de détection IA.",
+    "La région de Namur est fortement engagée dans la lutte contre le plagiat académique.",
+    "Avec un système LMD harmonisé, les mémoires de master doivent respecter des normes strictes d'originalité."
+  ],
+  "methodology": [
+    {
+      "title": "Analyse préliminaire",
+      "body": "Nous commençons par une analyse de votre mémoire pour identifier les sections à risque de plagiat. Cette étape est essentielle pour comprendre les besoins spécifiques de votre travail."
+    },
+    {
+      "title": "Détection IA",
+      "body": "Utilisation d'outils de détection IA avancés pour évaluer le taux de similitude de votre mémoire avec d'autres travaux académiques. Cela permet de repérer les passages à retravailler."
+    },
+    {
+      "title": "Rapport de détection",
+      "body": "Un rapport détaillé vous est fourni, mettant en lumière les sections nécessitant des modifications pour éviter le plagiat. Ce rapport est un outil fondamental pour votre révision."
+    },
+    {
+      "title": "Humanisation",
+      "body": "Nous procédons ensuite à l'humanisation de votre texte, en reformulant les passages identifiés tout en respectant votre style et vos idées. Notre objectif est de préserver votre voix académique."
+    },
+    {
+      "title": "Vérification finale",
+      "body": "Une dernière vérification est effectuée pour garantir que toutes les modifications respectent les normes académiques de votre institution. Nous veillons à ce que votre mémoire soit prête pour la soumission."
+    }
+  ],
+  "tips": [
+    {
+      "title": "Relisez attentivement votre mémoire.",
+      "body": "Avant de nous soumettre votre mémoire, veillez à relire attentivement votre document pour identifier des sections qui pourraient nécessiter des précisions ou des révisions."
+    },
+    {
+      "title": "Utilisez des sources variées.",
+      "body": "Pour enrichir votre mémoire, assurez-vous d'utiliser une variété de sources académiques. Cela contribuera à diminuer le risque de plagiat et à renforcer votre argumentation."
+    },
+    {
+      "title": "Respectez les normes de citation.",
+      "body": "Faites attention aux normes de citation exigées par votre université, comme celles de l'UNamur ou de l'ULB. Cela est crucial pour éviter des problèmes de plagiat."
+    },
+    {
+      "title": "Planifiez votre temps.",
+      "body": "Commencez votre mémoire dès que possible pour éviter la précipitation à l'approche de la date de soumission. Un bon planning vous permettra de réviser sereinement."
+    },
+    {
+      "title": "Consultez des experts.",
+      "body": "N'hésitez pas à demander des conseils à des experts académiques ou à des enseignants de votre institution. Leur retour peut être précieux pour améliorer votre mémoire."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Quel est le tarif pour le service de détection IA à Namur ?",
+      "a": "Le tarif pour notre service de détection IA est de 30 € par page. Ce prix inclut la détection et l'humanisation de votre mémoire."
+    },
+    {
+      "q": "Quels établissements peuvent bénéficier de votre service à Namur ?",
+      "a": "Nos services s'adressent aux étudiants de l'Université de Namur, de l'Université de Liège, ainsi qu'à ceux de Henallux et d'autres écoles de la région."
+    },
+    {
+      "q": "Combien de temps prend le service de détection IA ?",
+      "a": "Nous réalisons la détection IA et l'humanisation de votre mémoire en 3 à 7 jours, en fonction du volume de pages que vous nous soumettez."
+    },
+    {
+      "q": "Quelles sont les normes de plagiat à respecter ?",
+      "a": "Les étudiants doivent respecter les normes de plagiat établies par leur institution, comme celles de Compilatio ou Ouriginal, pour assurer l'originalité de leur travail."
+    },
+    {
+      "q": "Comment se déroule le processus de détection IA ?",
+      "a": "Le processus commence par une analyse de votre mémoire, suivie d'une détection IA, d'un rapport, d'une humanisation et d'une vérification finale pour garantir la conformité."
+    },
+    {
+      "q": "Puis-je utiliser ce service pour mon TFE ?",
+      "a": "Oui, notre service est adapté aux mémoires de master et aux TFE. Nous nous conformons aux exigences spécifiques de chaque établissement."
+    }
+  ]
+}
