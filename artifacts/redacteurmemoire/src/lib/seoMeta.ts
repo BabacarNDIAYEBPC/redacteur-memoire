@@ -622,6 +622,17 @@ function fallbackMeta(path: string): RouteMeta | null {
     };
   }
 
+  // /glossaire/<slug>
+  m = path.match(/^\/glossaire\/([^/]+)$/);
+  if (m) {
+    const t = humanizeSlug(m[1]);
+    const cap = t.charAt(0).toUpperCase() + t.slice(1);
+    return {
+      title: `${cap} : définition académique | Glossaire Rédacteur Mémoire`,
+      description: `Définition claire et exemples du terme « ${t} » utilisé en rédaction de mémoire, thèse et travaux académiques.`,
+    };
+  }
+
   return null;
 }
 
