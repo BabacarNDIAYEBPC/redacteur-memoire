@@ -17,7 +17,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SERVICES_FR, SERVICES_EN, COUNTRIES_FR, COUNTRIES_EN, LEVELS_FR, SERVICE_LEVELS_FR, findService } from "../src/data/seoTaxonomy";
 import { SCHOOLS_FR, SCHOOL_CATEGORY_RULES, enumerateSchoolCombos } from "../src/data/seoSchools";
-import { enumerateRubricCombos } from "../src/data/seoRubrics";
+import { enumerateRubricCombos, findRubricCity } from "../src/data/seoRubrics";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = resolve(__dirname, "..", "public", "seo");
@@ -216,13 +216,38 @@ Contraintes impératives :
     ? `Niveau ciblé : ${level.name} — ${level.desc} Volume typique : ${level.typicalVolume}.`
     : "";
 
+  // Try to enrich the prompt with city-level facts (FR top-50 francophone cities).
+  // When matched, this forces unique content per city — same mechanism as rubric branch.
+  let cityFactPack = "";
+  let cityFactRequirements = "";
+  if (fr && city && !school) {
+    const cf = findRubricCity(city.slug);
+    if (cf) {
+      const unis = cf.universities?.length ? cf.universities.join(" ; ") : "";
+      const schs = cf.schools?.length ? cf.schools.join(" ; ") : "";
+      const pop = cf.studentPop ? `Population étudiante locale : ${cf.studentPop}.` : "";
+      const spe = cf.specialty ? `Spécialités académiques dominantes : ${cf.specialty}.` : "";
+      cityFactPack = `
+
+Données factuelles vérifiées sur ${cf.name} (${cf.countryName}) — à utiliser obligatoirement :
+- Universités locales : ${unis}
+${schs ? `- Écoles spécialisées : ${schs}` : ""}
+${pop}
+${spe}`;
+      cityFactRequirements = `
+- OBLIGATION FACTUELLE : cite NOMMÉMENT au moins 3 universités/écoles ci-dessus dans le contenu (intro, localContext, faqs).
+- OBLIGATION LOCALE : au moins 4 des 6 points de "localContext" doivent contenir un fait précis sur ${cf.name} (établissement nommé, spécialité, population étudiante) — pas de phrase générique du type "nos experts connaissent les universités locales".
+- INTERDICTION : ne PAS inventer d'autres noms d'établissements pour ${cf.name} ; utilise UNIQUEMENT ceux fournis ci-dessus.`;
+    }
+  }
+
   const userFr = `Rédige le contenu d'une page SEO ciblant : "${targetTitle}".
 Service : ${service.noun} (${service.metaNoun}, volume moyen ${service.averageVolume}).
 Lieu / établissement : ${locLabel}.
 ${levelLine}
 Tarif : ${priceLabel}.
 ${universitiesLine}
-${contextLine}
+${contextLine}${cityFactPack}
 
 Renvoie un JSON strict avec ces clés :
 {
@@ -230,7 +255,7 @@ Renvoie un JSON strict avec ces clés :
   "metaDescription": "max 160 chars, accroche, mentionne le tarif et un CTA",
   "h1": "titre H1 percutant, 8-12 mots, mentionne service + lieu",
   "intro": ["paragraphe 1", "paragraphe 2", "paragraphe 3"]  // 3 paragraphes de 60-100 mots chacun, riches, factuels, mentionnent ${locLabel} et au moins 1 université locale
-  "localContext": ["6 points", "courts", "spécifiques au lieu"],   // 6 phrases courtes (15-25 mots) sur l'accompagnement local
+  "localContext": ["6 points", "courts", "spécifiques au lieu"],   // 6 phrases courtes (18-30 mots) sur l'accompagnement local
   "methodology": [{"title": "...", "body": "60-100 mots détaillés"}],   // 5-6 étapes méthodologiques pour ${service.noun}, adaptées au contexte ${locLabel}
   "tips": [{"title": "court", "body": "40-70 mots concrets"}],          // 5 conseils d'expert spécifiques, pas génériques
   "faqs": [{"q": "question", "a": "réponse de 40-80 mots"}]              // 6 FAQ adaptées au lieu et au service, mentionnent prix et universités
@@ -243,7 +268,7 @@ Contraintes impératives :
 - Anti-plagiat : Compilatio (FR/CA) ou Turnitin selon le pays
 - Tarif exact : ${priceLabel}
 - Aucun nom de personne, juste « Rédacteur Mémoire »
-- JSON strict, échappement correct des guillemets`;
+- JSON strict, échappement correct des guillemets${cityFactRequirements}`;
 
   const userEn = `Write the content of an SEO page targeting: "${targetTitle}".
 Service: ${service.noun} (${service.metaNoun}, typical volume ${service.averageVolume}).
