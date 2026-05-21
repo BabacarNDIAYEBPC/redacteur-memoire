@@ -19,6 +19,15 @@ import { resolve } from "node:path";
 export interface RouteMeta {
   title: string;
   description: string;
+  // Optional rich content used to pre-render visible body HTML so Googlebot
+  // sees real content even before React hydrates. Populated from the SEO
+  // JSONs in public/seo/fr/*.json (and public/blog/*.json) when available.
+  h1?: string;
+  intro?: string[];
+  localContext?: string[];
+  methodology?: Array<{ title: string; body: string }>;
+  tips?: Array<{ title: string; body: string }>;
+  faqs?: Array<{ q: string; a: string }>;
 }
 
 // ---------------------------------------------------------------------------
@@ -290,7 +299,47 @@ function readJsonMeta(absPath: string): RouteMeta | null {
       const title = (data.metaTitle as string | undefined) || (data.title as string | undefined);
       const description = (data.metaDescription as string | undefined) || (data.excerpt as string | undefined);
       if (title && description) {
-        meta = { title, description };
+        meta = {
+          title,
+          description,
+          h1: typeof data.h1 === "string" ? data.h1 : undefined,
+          intro: Array.isArray(data.intro)
+            ? (data.intro as unknown[]).filter((s): s is string => typeof s === "string")
+            : undefined,
+          localContext: Array.isArray(data.localContext)
+            ? (data.localContext as unknown[]).filter((s): s is string => typeof s === "string")
+            : undefined,
+          methodology: Array.isArray(data.methodology)
+            ? (data.methodology as unknown[])
+                .filter(
+                  (x): x is { title: string; body: string } =>
+                    !!x &&
+                    typeof x === "object" &&
+                    typeof (x as { title?: unknown }).title === "string" &&
+                    typeof (x as { body?: unknown }).body === "string",
+                )
+            : undefined,
+          tips: Array.isArray(data.tips)
+            ? (data.tips as unknown[])
+                .filter(
+                  (x): x is { title: string; body: string } =>
+                    !!x &&
+                    typeof x === "object" &&
+                    typeof (x as { title?: unknown }).title === "string" &&
+                    typeof (x as { body?: unknown }).body === "string",
+                )
+            : undefined,
+          faqs: Array.isArray(data.faqs)
+            ? (data.faqs as unknown[])
+                .filter(
+                  (x): x is { q: string; a: string } =>
+                    !!x &&
+                    typeof x === "object" &&
+                    typeof (x as { q?: unknown }).q === "string" &&
+                    typeof (x as { a?: unknown }).a === "string",
+                )
+            : undefined,
+        };
       }
     }
   } catch {
@@ -680,6 +729,148 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+/**
+ * Build the visible HTML body that Googlebot will see before React mounts.
+ * Renders rich content from JSON when available, otherwise falls back to a
+ * substantial generic block built from title + description + internal links.
+ *
+ * IMPORTANT: this HTML is replaced when React calls `createRoot().render()`
+ * on the client, so end users never see it — only crawlers do. That's why
+ * styling is minimal: only semantics matter (h1, h2, p, ul, nav).
+ */
+function renderBodyHtml(meta: RouteMeta | null, urlPath: string): string {
+  const isHome = urlPath === "/" || urlPath === "";
+  const h1 = escapeHtml(meta?.h1 || meta?.title || "Rédacteur Mémoire");
+  const lede = meta?.description ? escapeHtml(meta.description) : "";
+
+  // Render rich JSON-backed body when available (services/cities/rubriques).
+  let rich = "";
+  if (meta?.intro && meta.intro.length > 0) {
+    rich += meta.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n");
+  }
+  if (meta?.localContext && meta.localContext.length > 0) {
+    rich += `\n<section><h2>Contexte local</h2><ul>${meta.localContext
+      .map((p) => `<li>${escapeHtml(p)}</li>`)
+      .join("")}</ul></section>`;
+  }
+  if (meta?.methodology && meta.methodology.length > 0) {
+    rich += `\n<section><h2>Notre méthodologie</h2>${meta.methodology
+      .map(
+        (s) =>
+          `<article><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.body)}</p></article>`,
+      )
+      .join("")}</section>`;
+  }
+  if (meta?.tips && meta.tips.length > 0) {
+    rich += `\n<section><h2>Conseils pratiques</h2>${meta.tips
+      .map(
+        (s) =>
+          `<article><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.body)}</p></article>`,
+      )
+      .join("")}</section>`;
+  }
+  if (meta?.faqs && meta.faqs.length > 0) {
+    rich += `\n<section><h2>Questions fréquentes</h2><dl>${meta.faqs
+      .map((f) => `<dt>${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd>`)
+      .join("")}</dl></section>`;
+  }
+
+  // Fallback for hub pages (STATIC_META) that have only title + description:
+  // build a substantial body so Google doesn't classify them as Soft 404.
+  if (!rich) {
+    rich = `
+<p>${lede}</p>
+<section>
+  <h2>Nos services de rédaction académique</h2>
+  <p>Rédacteur Mémoire accompagne les étudiants francophones (France, Belgique, Suisse, Canada, Afrique francophone) dans la rédaction de leurs travaux universitaires depuis plus de 15 ans. Notre équipe de rédacteurs diplômés (Master, Doctorat) intervient sur tous les niveaux et toutes les disciplines.</p>
+  <ul>
+    <li><a href="/services/memoire">Rédaction de mémoire</a> — Master 1, Master 2, recherche ou professionnel</li>
+    <li><a href="/services/these">Rédaction de thèse</a> — Doctorat, DBA, thèse d'exercice</li>
+    <li><a href="/services/vae">Dossier VAE</a> — Livret 1 et Livret 2, accompagnement complet</li>
+    <li><a href="/services/tfe">TFE infirmier</a> — Travail de fin d'études IFSI</li>
+    <li><a href="/services/rapport-de-stage">Rapport de stage</a> — Tous niveaux, toutes filières</li>
+    <li><a href="/services/article-scientifique">Article scientifique</a> — Publications, revues, communications</li>
+  </ul>
+</section>
+<section>
+  <h2>Tarif unique : 30 € par page</h2>
+  <p>Tarification claire et transparente : 30 € par page (250 mots), sans frais cachés. Devis gratuit en moins de 24 heures. Paiement sécurisé par virement, carte ou WhatsApp Pay.</p>
+  <ul>
+    <li>Zéro plagiat (rapport Compilatio ou Turnitin fourni)</li>
+    <li>Respect strict des délais et des consignes</li>
+    <li>Confidentialité totale</li>
+    <li>Révisions illimitées jusqu'à validation</li>
+    <li>Accompagnement jusqu'à la soutenance</li>
+  </ul>
+</section>
+<section>
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li>Vous nous envoyez votre sujet et les consignes par WhatsApp ou e-mail.</li>
+    <li>Nous établissons un devis personnalisé sous 24 h.</li>
+    <li>Après validation, un rédacteur spécialisé est assigné à votre projet.</li>
+    <li>Vous recevez des livraisons par chapitre pour suivre l'avancement.</li>
+    <li>Révisions et corrections jusqu'à votre entière satisfaction.</li>
+  </ol>
+</section>
+<section>
+  <h2>Couverture géographique</h2>
+  <p>Nous intervenons partout dans la francophonie :</p>
+  <ul>
+    <li><a href="/redaction-memoire-france">France</a> — Paris, Lyon, Marseille, Toulouse, Bordeaux, Lille…</li>
+    <li><a href="/redaction-memoire-belgique">Belgique</a> — Bruxelles, Liège, Louvain, Namur, Mons…</li>
+    <li><a href="/redaction-memoire-suisse">Suisse</a> — Genève, Lausanne, Zurich, Berne…</li>
+    <li><a href="/redaction-memoire-canada">Canada</a> — Montréal, Québec, Ottawa, Toronto…</li>
+  </ul>
+</section>
+<section>
+  <h2>Contact</h2>
+  <p>Pour un devis gratuit ou toute question, contactez-nous :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:contact@redacteurmemoire.com">contact@redacteurmemoire.com</a></li>
+    <li><a href="/contact">Formulaire de contact</a></li>
+  </ul>
+</section>`;
+  }
+
+  // Common header (site nav) + footer (sitemap-style links) on every page.
+  const header = `
+<header>
+  <nav aria-label="Navigation principale">
+    <a href="/">Accueil</a> ·
+    <a href="/services">Services</a> ·
+    <a href="/tarifs">Tarifs</a> ·
+    <a href="/blog">Blog</a> ·
+    <a href="/a-propos">À propos</a> ·
+    <a href="/contact">Contact</a>
+  </nav>
+</header>`;
+
+  const footer = `
+<footer>
+  <nav aria-label="Pied de page">
+    <a href="/services/memoire">Mémoire</a> ·
+    <a href="/services/these">Thèse</a> ·
+    <a href="/services/vae">VAE</a> ·
+    <a href="/services/tfe">TFE</a> ·
+    <a href="/services/rapport-de-stage">Rapport de stage</a> ·
+    <a href="/services/article-scientifique">Article scientifique</a> ·
+    <a href="/guide-memoire-master">Guide mémoire</a> ·
+    <a href="/guide-these-doctorat">Guide thèse</a> ·
+    <a href="/guide-vae">Guide VAE</a> ·
+    <a href="/guide-soutenance">Guide soutenance</a> ·
+    <a href="/temoignages">Témoignages</a> ·
+    <a href="/mentions-legales">Mentions légales</a>
+  </nav>
+  <p>Rédacteur Mémoire — Aide à la rédaction académique francophone — 30 €/page — WhatsApp +33 6 61 95 64 95</p>
+</footer>`;
+
+  // Wrap in a main landmark; skip the H1 on homepage if title is generic.
+  const h1Block = isHome ? "" : `<h1>${h1}</h1>`;
+  return `${header}\n<main>\n${h1Block}\n${rich}\n</main>\n${footer}`;
+}
+
 export function rewriteHtmlMeta(
   html: string,
   urlPath: string,
@@ -743,6 +934,16 @@ export function rewriteHtmlMeta(
       "",
     );
   }
+
+  // 4. Inject visible body HTML into <div id="root"></div> so Googlebot sees
+  //    real content even when JS rendering is skipped (Soft 404 protection).
+  //    React's createRoot().render() will replace this on client-side mount,
+  //    so end users never see this static markup.
+  const bodyHtml = renderBodyHtml(meta, cleanPath);
+  out = out.replace(
+    /<div id="root">[\s\S]*?<\/div>/i,
+    `<div id="root">${bodyHtml}</div>`,
+  );
 
   return out;
 }
