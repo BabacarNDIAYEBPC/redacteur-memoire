@@ -1,92 +1,88 @@
 {
-  "metaTitle": "Revue de littérature à Clermont-Ferrand - méthode",
-  "metaDescription": "Optimisez votre mémoire avec une revue de littérature à 30 €/page. Contactez Rédacteur Mémoire pour un accompagnement personnalisé.",
-  "h1": "Réalisez votre revue de littérature à Clermont-Ferrand",
+  "metaTitle": "Revue de littérature à Clermont-Ferrand - Méthode",
+  "metaDescription": "Découvrez notre méthode pour la revue de littérature à Clermont-Ferrand. Tarif : 30 € / page. Contactez-nous pour un accompagnement personnalisé.",
+  "h1": "Méthodologie de la revue de littérature à Clermont-Ferrand",
   "intro": [
-    "La revue de littérature est un recensement critique et structuré des travaux académiques existants sur un sujet donné. Elle permet d'identifier les contributions majeures et les lacunes de la recherche actuelle, ce qui est essentiel pour la formulation de problématiques pertinentes.",
-    "Dans le cadre d'un mémoire, cette section joue un rôle fondamental en fournissant un cadre théorique solide. Elle permet non seulement de situer votre recherche dans son contexte, mais aussi de démontrer la rigueur et la profondeur de votre analyse.",
-    "À Clermont-Ferrand, des institutions comme l'Université Clermont Auvergne offrent un cadre propice à l'élaboration d'une revue de littérature. Rédacteur Mémoire propose un accompagnement personnalisé pour vous guider tout au long de cette étape cruciale."
+    "La revue de littérature constitue une étape cruciale dans la rédaction d'un mémoire. Elle permet de recenser, d'analyser et de critiquer les travaux académiques existants sur un sujet donné, offrant ainsi un cadre théorique solide.",
+    "À Clermont-Ferrand, l'Université Clermont Auvergne et l'ESC Clermont Business School sont des institutions offrant des formations variées. Dans ce contexte, la revue de littérature est essentielle pour situer votre recherche par rapport aux travaux antérieurs, en particulier dans des domaines tels que la médecine et la gestion.",
+    "Rédacteur Mémoire propose un accompagnement sur mesure pour la rédaction de votre revue de littérature. Nos experts vous guident à travers chaque étape, garantissant une analyse approfondie et conforme aux normes académiques en vigueur."
   ],
   "localContext": [
-    "Rédacteur Mémoire offre un accompagnement spécialisé à Clermont-Ferrand.",
-    "Nous vous aidons à structurer votre revue de littérature efficacement.",
-    "Nos experts sont familiers avec les exigences de l'Université Clermont Auvergne.",
-    "Une approche sur mesure pour répondre à vos besoins académiques spécifiques.",
-    "Nous garantissons un contenu original, conforme aux normes anti-plagiat.",
-    "Nos tarifs sont transparents et fixes à 30 € par page."
+    "Clermont-Ferrand abrite environ 38 000 étudiants, offrant un environnement académique dynamique.",
+    "L'Université Clermont Auvergne est particulièrement réputée pour ses recherches en médecine et sciences de la terre.",
+    "L'ESC Clermont Business School propose des programmes d'excellence en gestion, ce qui enrichit le tissu académique local.",
+    "SIGMA Clermont se spécialise dans l'ingénierie, attirant des étudiants passionnés par les sciences appliquées.",
+    "Rédacteur Mémoire collabore avec des experts locaux pour fournir un accompagnement adapté aux spécificités des mémoires.",
+    "Nos tarifs compétitifs sont de 30 € par page, facilitant l'accès à un soutien académique de qualité."
   ],
   "methodology": [
     {
       "title": "Définir le sujet et les objectifs",
-      "body": "Commencez par définir clairement le sujet de votre recherche et les objectifs de votre revue. Cela permettra d’orienter votre recherche documentaire et d’identifier les thèmes clés à explorer."
+      "body": "Commencez par clarifier le sujet de votre mémoire et les objectifs de votre revue de littérature. Identifiez les questions de recherche qui guideront votre analyse des travaux existants."
     },
     {
-      "title": "Effectuer une recherche documentaire",
-      "body": "Utilisez des bases de données académiques telles que JSTOR ou Google Scholar. Ciblez les articles récents et pertinents, en notant les références complètes pour faciliter la rédaction."
+      "title": "Recherche documentaire",
+      "body": "Rassemblez des sources académiques pertinentes en consultant des bases de données en ligne, des bibliothèques universitaires et des revues spécialisées. Utilisez des mots-clés ciblés pour affiner votre recherche."
     },
     {
-      "title": "Analyser et critiquer les sources",
-      "body": "Examinez chaque source en termes de méthodologie, résultats et pertinence. Identifiez les points forts et faibles des travaux antérieurs pour établir un cadre critique solide."
+      "title": "Sélectionner les sources",
+      "body": "Évaluez la pertinence et la qualité des sources collectées. Privilégiez les études récentes et celles publiées dans des revues à comité de lecture, conformément aux recommandations méthodologiques de Hart (1998)."
     },
     {
-      "title": "Organiser les résultats",
-      "body": "Regroupez les études par thèmes ou par méthodologie. Cette structuration facilitera la rédaction et permettra de créer des liens logiques entre les différentes sources."
+      "title": "Analyser et synthétiser",
+      "body": "Rédigez des résumés critiques pour chaque source sélectionnée. Identifiez les thèmes récurrents, les divergences et les lacunes dans la littérature, en s'inspirant des travaux de Creswell (2014)."
     },
     {
-      "title": "Rédiger la revue de littérature",
-      "body": "Rédigez en intégrant les analyses critiques tout en maintenant une cohérence dans votre discours. Utilisez un style académique et veillez à citer correctement toutes les sources."
-    },
-    {
-      "title": "Réviser et finaliser",
-      "body": "Relisez votre travail pour corriger les erreurs et améliorer la fluidité du texte. Assurez-vous que la revue respecte les normes académiques et est prête pour la soumission."
+      "title": "Rédiger la revue",
+      "body": "Organisez vos analyses en sections thématiques et rédigez votre revue en veillant à respecter les normes de citation et de mise en forme exigées par votre institution. Assurez-vous d'intégrer des transitions fluides entre les différentes sections."
     }
   ],
   "tips": [
     {
-      "title": "Utilisation de logiciels de gestion de références",
-      "body": "Utilisez des outils comme Zotero ou EndNote pour gérer vos références bibliographiques. Ils vous aideront à organiser vos sources et à créer des citations formatées."
+      "title": "Planifiez votre temps",
+      "body": "Dédiez du temps à chaque étape de la rédaction de votre revue de littérature. Une bonne planification vous permettra d'éviter le stress de dernière minute et garantit un travail de qualité."
     },
     {
-      "title": "Établir un calendrier",
-      "body": "Planifiez votre temps pour chaque étape de la revue de littérature. Un calendrier vous aidera à respecter les délais et à éviter le stress de dernière minute."
+      "title": "Utilisez un logiciel de gestion bibliographique",
+      "body": "Des outils comme Zotero ou Mendeley facilitent la gestion de vos références et la création de bibliographies conformes aux normes académiques requises."
     },
     {
-      "title": "Consulter des travaux antérieurs",
-      "body": "Regardez des mémoires précédents pour comprendre les attentes académiques. Cela vous donnera des idées sur la présentation et la structuration de votre propre travail."
+      "title": "Restez critique",
+      "body": "Ne vous contentez pas de résumer les travaux existants. Analysez les forces et les faiblesses de chaque source, et positionnez votre recherche par rapport à celles-ci."
     },
     {
-      "title": "Demander des retours",
-      "body": "N'hésitez pas à solliciter des retours de vos pairs ou de votre directeur de recherche. Des critiques constructives peuvent améliorer la qualité de votre revue."
+      "title": "Consultez vos directeurs de recherche",
+      "body": "N'hésitez pas à solliciter l'avis de vos encadrants de l'Université Clermont Auvergne ou de l'ESC Clermont Business School pour affiner votre approche méthodologique."
     },
     {
-      "title": "Vérifier l'originalité",
-      "body": "Avant de soumettre votre travail, vérifiez l'originalité avec des outils comme Compilatio ou Turnitin. Cela garantit que votre travail respecte les normes de plagiat."
+      "title": "Vérifiez votre travail",
+      "body": "Assurez-vous de relire et de corriger votre revue avant de la soumettre. Utilisez des outils anti-plagiat comme Compilatio pour garantir l'originalité de votre travail."
     }
   ],
   "faqs": [
     {
       "q": "Quel est le tarif pour une revue de littérature?",
-      "a": "Le tarif pour une revue de littérature est de 30 € par page. Ce prix inclut l'accompagnement et l'expertise de Rédacteur Mémoire."
+      "a": "Le tarif est de 30 € par page, un coût compétitif pour bénéficier d'une expertise en rédaction académique."
     },
     {
-      "q": "Quel est le délai de réalisation?",
-      "a": "Le délai dépend de la longueur de votre revue et de la complexité du sujet. En général, comptez entre 2 à 4 semaines pour une qualité optimale."
+      "q": "Quel est le délai pour réaliser une revue de littérature?",
+      "a": "Le délai dépend de la complexité de votre sujet, mais nous nous engageons à vous fournir un premier jet dans un délai raisonnable, généralement de 2 à 4 semaines."
     },
     {
       "q": "Comment garantissez-vous la confidentialité?",
-      "a": "Nous prenons la confidentialité très au sérieux. Tous vos travaux et informations personnelles sont traités de manière strictement confidentielle."
+      "a": "Nous assurons la confidentialité de vos travaux et informations personnelles. Tous nos échanges sont sécurisés et respectent les normes de protection des données."
     },
     {
-      "q": "Utilisez-vous des outils anti-plagiat?",
-      "a": "Oui, nous utilisons des outils comme Compilatio ou Turnitin pour garantir l'originalité de votre contenu et éviter le plagiat."
+      "q": "Votre service utilise-t-il des outils anti-plagiat?",
+      "a": "Oui, nous utilisons Compilatio et Turnitin pour assurer l'originalité de votre revue de littérature, en conformité avec les exigences académiques."
     },
     {
-      "q": "Puis-je modifier ma commande après l'avoir passée?",
-      "a": "Oui, vous pouvez demander des modifications tant que le travail n'est pas finalisé. Nous nous adaptons à vos besoins pour vous satisfaire."
+      "q": "Comment se déroule l'accompagnement à Clermont-Ferrand?",
+      "a": "À Clermont-Ferrand, notre équipe vous accompagne de manière personnalisée, en tenant compte des spécificités de votre domaine d'étude, que ce soit en médecine ou en gestion."
     },
     {
-      "q": "Quels types de sujets pouvez-vous traiter?",
-      "a": "Nous pouvons traiter une large gamme de sujets académiques, que ce soit en sciences humaines, sociales ou techniques, en fonction de votre domaine d'études."
+      "q": "Quels types de mémoires pouvez-vous accompagner?",
+      "a": "Nous accompagnons divers types de mémoires, notamment ceux liés aux disciplines enseignées à l'Université Clermont Auvergne, comme les sciences de la terre et la médecine."
     }
   ]
 }

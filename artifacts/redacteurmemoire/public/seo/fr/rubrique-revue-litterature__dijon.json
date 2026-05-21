@@ -1,88 +1,88 @@
 {
   "metaTitle": "Revue de littérature à Dijon - méthode et accompagnement",
-  "metaDescription": "Explorez notre méthode pour la revue de littérature à Dijon à seulement 30 € / page. Contactez-nous pour un accompagnement sur mesure.",
-  "h1": "Revue de littérature à Dijon : Méthode et Accompagnement Spécialisés",
+  "metaDescription": "Rédigez votre revue de littérature à Dijon. Accompagnement à 30 €/page. Contactez-nous pour plus d'infos !",
+  "h1": "Revue de littérature à Dijon : méthode et accompagnement",
   "intro": [
-    "La revue de littérature est un recensement critique et structuré des travaux académiques existants sur un sujet précis. Elle permet d'identifier les contributions majeures, les lacunes et les opportunités de recherche, et joue un rôle fondamental dans la construction de votre mémoire.",
-    "Dans le cadre de votre mémoire, la revue de littérature justifie votre sujet et positionne votre recherche par rapport aux études antérieures. Elle démontre votre connaissance approfondie du domaine et votre capacité à analyser des sources variées, conformément aux exigences académiques.",
-    "À Dijon, Rédacteur Mémoire vous propose un accompagnement expert pour la rédaction de votre revue de littérature. Nos services sont personnalisés pour répondre à vos besoins spécifiques, avec un tarif compétitif de 30 € par page, garantissant un travail de qualité conforme aux normes académiques."
+    "La revue de littérature est un recensement critique et structuré des travaux académiques existants sur un sujet donné. C'est une étape essentielle qui permet d'analyser les recherches antérieures et de situer son propre travail dans le paysage académique.",
+    "À Dijon, avec des institutions telles que l'Université de Bourgogne et la Burgundy School of Business, les étudiants bénéficient d'un riche environnement académique. La diversité des spécialités, comme l'œnologie et le droit, offre une multitude de ressources pour élaborer une revue de littérature pertinente et fondée.",
+    "Rédacteur Mémoire propose un accompagnement personnalisé pour la rédaction de votre revue de littérature. Avec un tarif de 30 € par page, nos experts vous aident à structurer vos recherches et à garantir la qualité de vos analyses."
   ],
   "localContext": [
-    "Rédacteur Mémoire collabore avec des étudiants de l'Université de Bourgogne.",
-    "Nous offrons un soutien méthodologique sur mesure pour chaque étudiant.",
-    "Nos experts ont une connaissance approfondie des enjeux académiques locaux.",
-    "Nous garantissons la confidentialité de vos travaux de recherche.",
-    "Nous utilisons des outils anti-plagiat comme Compilatio pour assurer l'originalité.",
-    "Nos tarifs sont transparents et accessibles, à partir de 30 € par page."
+    "Dijon abrite environ 35 000 étudiants, enrichissant le tissu académique de la ville.",
+    "L'Université de Bourgogne offre des programmes en œnologie, un atout pour les recherches liées au vin et à la gastronomie.",
+    "La Burgundy School of Business (BSB) forme des leaders dans le domaine du management, offrant des ressources pour les revues de littérature en sciences sociales.",
+    "Sciences Po Dijon, avec son campus euro-orient, propose des études en droit et relations internationales, pertinentes pour divers mémoires.",
+    "Les étudiants de Dijon ont accès à des bibliothèques bien fournies, facilitant la recherche de littérature pertinente.",
+    "L'accompagnement de Rédacteur Mémoire à Dijon est adapté aux besoins spécifiques de chaque étudiant, quel que soit leur domaine d'étude."
   ],
   "methodology": [
     {
-      "title": "Définir le champ de recherche",
-      "body": "Commencez par délimiter clairement le sujet de votre mémoire. Identifiez les thèmes clés, les questions de recherche et les concepts théoriques à explorer, en vous basant sur des sources académiques reconnues."
+      "title": "Définir la problématique",
+      "body": "Avant de commencer la recherche, il est crucial de définir clairement la problématique de votre mémoire. Cela orientera votre recherche bibliographique et vous permettra de cibler les travaux académiques pertinents."
     },
     {
-      "title": "Rechercher des sources pertinentes",
-      "body": "Utilisez des bases de données académiques comme JSTOR ou Google Scholar pour recueillir des articles, livres et thèses pertinents. N'oubliez pas de vérifier la crédibilité des sources et leur pertinence par rapport à votre sujet."
+      "title": "Effectuer une recherche documentaire",
+      "body": "Utilisez des bases de données académiques comme JSTOR ou Google Scholar pour collecter des articles, livres et thèses en rapport avec votre sujet. Prenez des notes sur les principales conclusions et méthodologies des études."
     },
     {
-      "title": "Analyser et synthétiser les informations",
-      "body": "Analysez chaque source en identifiant les arguments principaux, les méthodologies utilisées et les résultats obtenus. Synthétisez ces informations pour établir des liens entre les différentes études et pour identifier les lacunes dans la recherche existante."
+      "title": "Analyser les sources",
+      "body": "Une fois vos documents rassemblés, lisez-les de manière critique. Identifiez les forces et les faiblesses de chaque étude et comment elles se rapportent à votre propre recherche."
     },
     {
-      "title": "Structurer la revue de littérature",
-      "body": "Organisez votre revue de littérature de manière logique, en regroupant les études par thèmes ou par méthodologies. Veillez à ce que chaque section soit fluide et bien articulée, facilitant ainsi la compréhension du lecteur."
+      "title": "Structurer la revue",
+      "body": "Organisez votre revue de littérature par thèmes ou chronologie. Cela facilitera la compréhension et permettra de mettre en évidence les lacunes dans la recherche existante."
     },
     {
-      "title": "Rédiger avec rigueur",
-      "body": "Rédigez votre revue de littérature en adoptant un ton académique. Utilisez des citations appropriées et respectez les normes de citation en vigueur dans votre discipline. Assurez-vous de respecter les exigences de formatage établies par votre institution."
+      "title": "Rédiger et citer",
+      "body": "Rédigez votre revue en intégrant les analyses réalisées. Assurez-vous de citer correctement toutes vos sources pour éviter le plagiat, en utilisant des outils comme Compilatio ou Turnitin."
     }
   ],
   "tips": [
     {
-      "title": "Choisissez des sources récentes",
-      "body": "Privilégiez les publications récentes pour garantir que votre revue de littérature soit à jour. Les avancées dans votre domaine peuvent changer rapidement, rendant certaines sources obsolètes."
+      "title": "Utilisez des synthèses",
+      "body": "Pour chaque source, rédigez une synthèse qui résume les points clés. Cela vous aidera à clarifier vos idées et à construire une argumentation solide."
     },
     {
-      "title": "Évitez la surcharge d'informations",
-      "body": "Ne surchargez pas votre texte avec trop de détails. Concentrez-vous sur les contributions majeures et les études les plus pertinentes pour votre sujet afin de maintenir la clarté de votre propos."
+      "title": "Restez objectif",
+      "body": "Assurez-vous de maintenir un ton neutre et critique durant votre revue. Évitez les jugements personnels et concentrez-vous sur l'évaluation des travaux académiques."
     },
     {
-      "title": "Utilisez un logiciel de gestion bibliographique",
-      "body": "Un outil comme Zotero ou Mendeley peut faciliter la gestion de vos références. Cela vous aidera à organiser vos sources et à générer des bibliographies conformes aux normes académiques."
+      "title": "Mettre à jour les références",
+      "body": "Intégrez des travaux récents dans votre revue de littérature. Cela montre que vous êtes au courant des évolutions de votre domaine d'étude."
     },
     {
-      "title": "Vérifiez la cohérence",
-      "body": "Assurez-vous que chaque partie de votre revue de littérature s'intègre harmonieusement. Les transitions entre les sections doivent être fluides pour aider le lecteur à suivre votre raisonnement."
+      "title": "Demandez des retours",
+      "body": "N'hésitez pas à faire relire votre rédaction à des pairs ou à votre directeur de mémoire. Leurs retours peuvent être précieux pour améliorer la qualité de votre travail."
     },
     {
-      "title": "Relisez et éditez",
-      "body": "Prenez le temps de relire et d'éditer votre travail. Vérifiez l'orthographe, la grammaire et la ponctuation, et assurez-vous que toutes les citations sont correctement référencées."
+      "title": "Respectez les normes",
+      "body": "Familiarisez-vous avec les normes de citation en vigueur dans votre discipline. Cela est essentiel pour la crédibilité de votre mémoire."
     }
   ],
   "faqs": [
     {
-      "q": "Quel est le coût d'une revue de littérature à Dijon ?",
-      "a": "Le tarif pour la rédaction d'une revue de littérature est de 30 € par page, garantissant un service de qualité et un accompagnement personnalisé."
+      "q": "Quel est le tarif pour une revue de littérature à Dijon ?",
+      "a": "Le tarif pour la rédaction d'une revue de littérature à Dijon est de 30 € par page. Rédacteur Mémoire propose un accompagnement sur mesure pour chaque étudiant."
     },
     {
-      "q": "Quel délai pour la rédaction d'une revue de littérature ?",
-      "a": "Le délai de rédaction dépend de la complexité de votre sujet, mais en général, nous nous engageons à livrer dans un délai de 2 à 4 semaines."
+      "q": "Combien de temps faut-il pour rédiger une revue de littérature ?",
+      "a": "Le délai dépend de la complexité du sujet et de la quantité de littérature à analyser. En général, il est conseillé de prévoir quelques semaines pour une rédaction approfondie."
     },
     {
-      "q": "Comment garantissez-vous la confidentialité de mes travaux ?",
-      "a": "Nous mettons un point d'honneur à assurer la confidentialité de toutes les informations et documents que vous nous confiez, conformément aux normes éthiques."
+      "q": "Comment garantir l'originalité de ma revue de littérature ?",
+      "a": "Pour éviter le plagiat, il est recommandé d'utiliser des outils comme Compilatio ou Turnitin. Rédacteur Mémoire veille à ce que votre travail soit original et correctement référencé."
     },
     {
-      "q": "Utilisez-vous des outils anti-plagiat ?",
-      "a": "Oui, nous utilisons des outils comme Compilatio pour garantir l'originalité de vos travaux et éviter tout risque de plagiat."
+      "q": "Puis-je recevoir de l'aide pour ma revue de littérature à Sciences Po Dijon ?",
+      "a": "Oui, Rédacteur Mémoire propose un accompagnement spécifique pour les étudiants de Sciences Po Dijon, en tenant compte des exigences académiques de cette institution."
     },
     {
-      "q": "Quelle est la longueur typique d'une revue de littérature ?",
-      "a": "La longueur d'une revue de littérature varie généralement entre 15 et 25 pages, selon les exigences de votre mémoire et la profondeur de l'analyse."
+      "q": "Quels sont les objectifs d'une revue de littérature ?",
+      "a": "L'objectif principal est d'analyser les travaux antérieurs pour situer votre recherche. Cela permet également d'identifier les lacunes à combler et de justifier votre démarche."
     },
     {
-      "q": "Peut-on obtenir un accompagnement supplémentaire ?",
-      "a": "Oui, nous proposons des services d'accompagnement supplémentaires, y compris des conseils sur la méthodologie et la structuration de votre mémoire."
+      "q": "Quels types de sources dois-je inclure dans ma revue de littérature ?",
+      "a": "Incluez des articles académiques, des thèses, et des livres pertinents. N'oubliez pas de diversifier vos sources pour enrichir votre analyse."
     }
   ]
 }

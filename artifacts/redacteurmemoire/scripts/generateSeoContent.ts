@@ -129,16 +129,40 @@ function promptFor(t) {
   // ─── Rubric branch (FR only) ────────────────────────────────────────────
   if (rubric) {
     const cityLabel = rubricCity ? ` à ${rubricCity.name}` : "";
-    const locLine = rubricCity
-      ? `Localisation : ${rubricCity.name} (${rubricCity.countryName}). Mentionne au moins une université ou école locale.`
-      : `Cible : étudiants francophones de France, Belgique, Suisse, Québec, Luxembourg, Monaco.`;
     const volLine = rubric.typicalVolume ? `Volume typique de cette section : ${rubric.typicalVolume}.` : "";
+
+    // Build a fact pack from the rubric city — these are REAL, verified facts.
+    // Forcing the model to use them is what makes each page genuinely unique
+    // (vs a thin city-name swap) and unlocks indexing by Google.
+    let factPack = "";
+    let factRequirements = "";
+    if (rubricCity) {
+      const unis = rubricCity.universities?.length ? rubricCity.universities.join(" ; ") : "";
+      const schs = rubricCity.schools?.length ? rubricCity.schools.join(" ; ") : "";
+      const pop = rubricCity.studentPop ? `Population étudiante locale : ${rubricCity.studentPop}.` : "";
+      const spe = rubricCity.specialty ? `Spécialités académiques dominantes : ${rubricCity.specialty}.` : "";
+      factPack = `Données factuelles vérifiées sur ${rubricCity.name} (${rubricCity.countryName}) — à utiliser obligatoirement :
+- Universités locales : ${unis}
+${schs ? `- Écoles spécialisées : ${schs}` : ""}
+${pop}
+${spe}`;
+      factRequirements = `
+- OBLIGATION FACTUELLE : cite NOMMÉMENT au moins 3 universités/écoles ci-dessus dans le contenu (réparties entre intro, localContext et faqs).
+- OBLIGATION LOCALE : au moins 4 des 6 points de "localContext" doivent contenir un fait précis sur ${rubricCity.name} (nom d'établissement, spécialité, population étudiante, contexte académique réel) — pas de phrase générique du type "nos experts connaissent les universités locales".
+- INTERDICTION : ne PAS inventer d'autres noms d'établissements ; utilise UNIQUEMENT ceux fournis ci-dessus.
+- Mentionne au moins une spécialité académique propre à ${rubricCity.name} parmi : ${rubricCity.specialty ?? "(à déduire des écoles listées)"}.`;
+    } else {
+      factPack = `Cible : étudiants francophones de France, Belgique, Suisse, Québec, Luxembourg, Monaco.`;
+    }
+
     const sysR = "Tu es un expert SEO et rédacteur académique pour Rédacteur Mémoire (redacteurmemoire.com). Tu produis du contenu en français, professionnel, riche et factuel sur les méthodologies, sections et normes du mémoire universitaire. JAMAIS mentionner de nom de personne, juste « Rédacteur Mémoire ». Cible : étudiants et doctorants.";
     const userR = `Rédige le contenu d'une page SEO ciblant : "${rubric.name}${cityLabel} — méthode et accompagnement".
 Section / rubrique : ${rubric.name} (catégorie : ${rubric.category}).
 Définition : ${rubric.description}
 ${volLine}
-${locLine}
+
+${factPack}
+
 Tarif unique : 30 € / page.
 
 Renvoie un JSON strict avec ces clés :
@@ -146,11 +170,11 @@ Renvoie un JSON strict avec ces clés :
   "metaTitle": "max 65 chars, optimisé SEO, mentionne la rubrique${cityLabel ? " ET la ville" : ""}",
   "metaDescription": "max 160 chars, accroche méthodologique, mentionne le tarif et un CTA",
   "h1": "titre H1 percutant, 8-12 mots, mentionne la rubrique${cityLabel ? " + la ville" : ""}",
-  "intro": ["paragraphe 1", "paragraphe 2", "paragraphe 3"]  // 3 paragraphes de 60-100 mots chacun, expliquent ${rubric.shortLabel}, son rôle dans le mémoire, et l'accompagnement proposé
-  "localContext": ["6 points courts"],   // 6 phrases courtes (15-25 mots) sur l'accompagnement${cityLabel ? cityLabel : " francophone"}
+  "intro": ["paragraphe 1", "paragraphe 2", "paragraphe 3"]  // 3 paragraphes de 60-100 mots chacun, expliquent ${rubric.shortLabel}, son rôle dans le mémoire, et l'accompagnement proposé${rubricCity ? `. Le paragraphe 2 doit ancrer ${rubric.shortLabel} dans le contexte académique de ${rubricCity.name} (cite au moins 2 établissements locaux nommément).` : ""}
+  "localContext": ["6 points courts"],   // 6 phrases courtes (18-30 mots) sur l'accompagnement${cityLabel ? cityLabel : " francophone"}
   "methodology": [{"title": "...", "body": "60-100 mots détaillés"}],   // 5-6 étapes méthodologiques pour rédiger ${rubric.shortLabel}
   "tips": [{"title": "court", "body": "40-70 mots concrets"}],          // 5 conseils d'expert spécifiques à ${rubric.shortLabel}
-  "faqs": [{"q": "question", "a": "réponse de 40-80 mots"}]              // 6 FAQ sur ${rubric.shortLabel}, le tarif, le délai, la confidentialité, l'anti-plagiat
+  "faqs": [{"q": "question", "a": "réponse de 40-80 mots"}]              // 6 FAQ sur ${rubric.shortLabel}, le tarif, le délai, la confidentialité, l'anti-plagiat${rubricCity ? `. Au moins 1 FAQ doit mentionner un établissement de ${rubricCity.name}.` : ""}
 }
 
 Contraintes impératives :
@@ -160,7 +184,7 @@ Contraintes impératives :
 - Anti-plagiat : Compilatio (FR/CA) ou Turnitin selon la filière
 - Tarif exact : 30 € par page
 - Aucun nom de personne (rédacteur, fondateur), juste « Rédacteur Mémoire »
-- JSON strict, échappement correct des guillemets`;
+- JSON strict, échappement correct des guillemets${factRequirements}`;
     return { system: sysR, user: userR };
   }
 
