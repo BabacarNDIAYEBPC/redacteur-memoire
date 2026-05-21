@@ -62,6 +62,7 @@ import { RedactionUSA } from "./pages/geo/RedactionUSA";
 import { RedactionMonaco } from "./pages/geo/RedactionMonaco";
 import { ServiceLocationPage } from "./pages/seo/ServiceLocationPage";
 import { RubricPage } from "./pages/seo/RubricPage";
+import { ServiceHubPage } from "./pages/seo/ServiceHubPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -146,6 +147,11 @@ function Router() {
       </Route>
       <Route path="/rubrique/:rubric">
         {() => <RubricPage />}
+      </Route>
+
+      {/* Service hub pages (FR) — /services/:service (single segment) */}
+      <Route path="/services/:service">
+        {() => <ServiceHubPage />}
       </Route>
 
       {/* SEO programmatic matrix — FR. ORDER MATTERS: most specific literal segments first. */}
