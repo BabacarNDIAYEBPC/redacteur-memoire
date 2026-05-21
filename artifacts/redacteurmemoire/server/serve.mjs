@@ -1,0 +1,167 @@
+/**
+ * Production HTTP server for the redacteurmemoire static site.
+ *
+ * Why not `serve: static`?
+ *   Replit's built-in static server does NOT resolve `/foo/` → `/foo/index.html`
+ *   automatically. The configured SPA rewrite (`/* → /index.html`) intercepts
+ *   every directory request, so each of the 5973 prerendered per-URL HTML files
+ *   was masked by the homepage HTML. Google saw the same canonical = "/" on
+ *   every URL and flagged them all as Soft 404 duplicates.
+ *
+ * What this server does (in order):
+ *   1. Serve the exact requested file if it exists.
+ *   2. If the path is a directory, serve `<dir>/index.html` when present.
+ *   3. If the path has no extension, try `<path>/index.html` and `<path>.html`.
+ *   4. Otherwise fall back to `index.html` (SPA fallback).
+ *
+ * Zero external dependencies. Reads from `dist/public/`.
+ */
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..", "dist", "public");
+const PORT = Number(process.env.PORT || 25893);
+const HOST = "0.0.0.0";
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".otf": "font/otf",
+  ".map": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json",
+  ".pdf": "application/pdf",
+};
+
+const SPA_FALLBACK = path.join(ROOT, "index.html");
+
+/** Returns the file stat or null if the path doesn't exist or isn't a regular file. */
+function statFile(p) {
+  try {
+    const s = fs.statSync(p);
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve a request URL pathname to a concrete file path inside ROOT.
+ * Returns null if the request escapes ROOT (path-traversal protection).
+ */
+function resolveFile(urlPath) {
+  // Decode + drop query/fragment (already stripped by caller normally)
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath);
+  } catch {
+    decoded = urlPath;
+  }
+
+  // Normalize and prevent traversal
+  const safe = path
+    .normalize(decoded)
+    .replace(/^(\.\.[/\\])+/, "")
+    .replace(/\\/g, "/");
+  const abs = path.join(ROOT, safe);
+  if (!abs.startsWith(ROOT)) return null;
+
+  // 1. Exact file
+  let st = statFile(abs);
+  if (st && st.isFile()) return abs;
+
+  // 2. Directory → index.html
+  if (st && st.isDirectory()) {
+    const idx = path.join(abs, "index.html");
+    if (statFile(idx)?.isFile()) return idx;
+  }
+
+  // 3. Extensionless URL → try /<path>/index.html, then /<path>.html
+  if (!path.extname(safe)) {
+    const idx = path.join(abs, "index.html");
+    if (statFile(idx)?.isFile()) return idx;
+    const html = `${abs}.html`;
+    if (statFile(html)?.isFile()) return html;
+  }
+
+  return null;
+}
+
+function sendFile(res, filePath, statusCode = 200, extraHeaders = {}) {
+  const ext = path.extname(filePath).toLowerCase();
+  const mime = MIME[ext] || "application/octet-stream";
+  const isImmutable = /\/assets\//.test(filePath) || ext === ".woff2" || ext === ".woff";
+  const cacheControl = isImmutable
+    ? "public, max-age=31536000, immutable"
+    : ext === ".html"
+      ? "public, max-age=300, must-revalidate"
+      : "public, max-age=3600";
+
+  const stream = fs.createReadStream(filePath);
+  res.writeHead(statusCode, {
+    "Content-Type": mime,
+    "Cache-Control": cacheControl,
+    "X-Content-Type-Options": "nosniff",
+    ...extraHeaders,
+  });
+  stream.pipe(res);
+  stream.on("error", () => {
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+  const urlPath = url.pathname || "/";
+
+  // Canonical redirect: strip trailing slash on non-root paths so we serve the
+  // canonical URL we baked into the prerendered HTML (no trailing slash).
+  if (urlPath.length > 1 && urlPath.endsWith("/")) {
+    const target = urlPath.replace(/\/+$/, "") + (url.search || "");
+    res.writeHead(308, { Location: target, "Cache-Control": "public, max-age=3600" });
+    res.end();
+    return;
+  }
+
+  // Try to resolve the requested path to an actual file.
+  const resolved = resolveFile(urlPath);
+  if (resolved) {
+    sendFile(res, resolved);
+    return;
+  }
+
+  // SPA fallback: serve the homepage index.html with 200 so the React Router
+  // can render the right component (or a NotFound page). We deliberately do
+  // NOT issue a 404 here because most "unknown" URLs are real SPA routes
+  // (filterable lists, etc.).
+  if (statFile(SPA_FALLBACK)?.isFile()) {
+    sendFile(res, SPA_FALLBACK, 200);
+    return;
+  }
+
+  res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+  res.end("404 Not Found");
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`[serve] redacteurmemoire production server listening on http://${HOST}:${PORT}`);
+  console.log(`[serve] document root: ${ROOT}`);
+});
