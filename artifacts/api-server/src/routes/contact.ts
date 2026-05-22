@@ -30,36 +30,39 @@ function createTransporter() {
 
 function emailBase(content: string): string {
   return `
-    <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #f8f9fa;">
-      <div style="background: linear-gradient(135deg, #0277BD 0%, #29D5F8 100%); padding: 32px 40px; border-radius: 16px 16px 0 0; text-align: center;">
-        <p style="color: #ffffff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; opacity: 0.85;">Rédaction académique</p>
-        <h1 style="color: #fff; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px;">Rédacteur Mémoire</h1>
-        <p style="color: rgba(255,255,255,0.7); font-size: 12px; margin: 6px 0 0;">redacteurmemoire.com · Paris, France</p>
+    <div style="font-family: Georgia, 'Times New Roman', serif; max-width: 600px; margin: 0 auto; background: #ffffff; color: #1a1a1a;">
+      <div style="padding: 36px 40px 28px; border-bottom: 1px solid #d8d8d8;">
+        <h1 style="margin: 0; font-size: 22px; font-weight: 400; letter-spacing: 0.5px; color: #1a1a1a;">Rédacteur Mémoire</h1>
+        <p style="margin: 6px 0 0; font-size: 12px; color: #6b6b6b; letter-spacing: 0.3px; font-family: Arial, sans-serif;">Rédaction académique — Paris</p>
       </div>
-      <div style="background: #fff; padding: 36px 40px; border-left: 1px solid #e8ecf0; border-right: 1px solid #e8ecf0;">
+      <div style="padding: 32px 40px;">
         ${content}
       </div>
-      <div style="background: #0277BD; padding: 20px 40px; border-radius: 0 0 16px 16px; text-align: center;">
-        <p style="color: rgba(255,255,255,0.6); font-size: 11px; margin: 0;">© ${new Date().getFullYear()} ${SITE_NAME} · 10 Rue Penthièvre, Paris 75008 · <a href="mailto:redaction@redacteurmemoire.com" style="color: #29D5F8; text-decoration: none;">redaction@redacteurmemoire.com</a></p>
+      <div style="padding: 20px 40px 28px; border-top: 1px solid #d8d8d8;">
+        <p style="margin: 0; font-size: 11px; color: #8a8a8a; line-height: 1.6; font-family: Arial, sans-serif;">
+          ${SITE_NAME} · 10 rue Penthièvre, 75008 Paris<br>
+          <a href="mailto:redaction@redacteurmemoire.com" style="color: #8a8a8a; text-decoration: underline;">redaction@redacteurmemoire.com</a> · <a href="https://www.redacteurmemoire.com" style="color: #8a8a8a; text-decoration: underline;">redacteurmemoire.com</a>
+        </p>
       </div>
     </div>`;
 }
 
 function email1_notification(data: { name: string; email: string; phone?: string; countryCode?: string; service?: string; message: string }): string {
   const phoneDisplay = data.phone
-    ? (data.countryCode ? `<strong style="color: #0277BD; background: #fef3c7; padding: 2px 8px; border-radius: 6px; font-size: 14px;">${data.countryCode}</strong> ${data.phone.replace(data.countryCode || "", "").trim()}` : data.phone)
+    ? (data.countryCode ? `<span style="color: #1a1a1a;">${data.countryCode}</span> ${data.phone.replace(data.countryCode || "", "").trim()}` : data.phone)
     : "";
+  const labelStyle = `padding: 12px 16px; border-bottom: 1px solid #ececec; font-weight: 400; width: 140px; color: #6b6b6b; font-size: 13px; vertical-align: top; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.5px;`;
+  const valueStyle = `padding: 12px 16px; border-bottom: 1px solid #ececec; font-size: 14px; color: #1a1a1a; font-family: Arial, sans-serif; line-height: 1.6;`;
   return emailBase(`
-    <div style="background: #fffbeb; border-left: 4px solid #0277BD; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
-      <p style="margin: 0; font-size: 15px; font-weight: 600; color: #0277BD;">📬 Nouvelle demande reçue</p>
-      <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280;">Reçue le ${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })}</p>
-    </div>
-    <table style="border-collapse: collapse; width: 100%; margin-bottom: 24px;">
-      <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; width: 140px; color: #0277BD; font-size: 13px;">Nom</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.name}</td></tr>
-      <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0277BD; font-size: 13px;">Email</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;"><a href="mailto:${data.email}" style="color: #0277BD;">${data.email}</a></td></tr>
-      ${data.phone ? `<tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0277BD; font-size: 13px;">Téléphone${data.countryCode ? ' (avec indicatif)' : ''}</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;"><a href="tel:${data.phone}" style="color: #0277BD; text-decoration: none;">${phoneDisplay}</a></td></tr>` : ""}
-      ${data.service ? `<tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; color: #0277BD; font-size: 13px;">Prestation</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.service}</td></tr>` : ""}
-      <tr><td style="padding: 10px 14px; border: 1px solid #e8ecf0; background: #f8f9fa; font-weight: 600; vertical-align: top; color: #0277BD; font-size: 13px;">Message</td><td style="padding: 10px 14px; border: 1px solid #e8ecf0; font-size: 14px;">${data.message.replace(/\n/g, "<br>")}</td></tr>
+    <p style="margin: 0 0 4px; font-size: 13px; color: #6b6b6b; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px;">Nouvelle demande</p>
+    <p style="margin: 0 0 28px; font-size: 13px; color: #8a8a8a; font-family: Arial, sans-serif;">Reçue le ${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })}</p>
+
+    <table style="border-collapse: collapse; width: 100%; border-top: 1px solid #ececec;">
+      <tr><td style="${labelStyle}">Nom</td><td style="${valueStyle}">${data.name}</td></tr>
+      <tr><td style="${labelStyle}">Email</td><td style="${valueStyle}"><a href="mailto:${data.email}" style="color: #1a1a1a; text-decoration: underline;">${data.email}</a></td></tr>
+      ${data.phone ? `<tr><td style="${labelStyle}">Téléphone</td><td style="${valueStyle}"><a href="tel:${data.phone}" style="color: #1a1a1a; text-decoration: none;">${phoneDisplay}</a></td></tr>` : ""}
+      ${data.service ? `<tr><td style="${labelStyle}">Prestation</td><td style="${valueStyle}">${data.service}</td></tr>` : ""}
+      <tr><td style="${labelStyle}">Message</td><td style="${valueStyle}">${data.message.replace(/\n/g, "<br>")}</td></tr>
     </table>
   `);
 }
@@ -67,31 +70,30 @@ function email1_notification(data: { name: string; email: string; phone?: string
 function email2_confirmation(name: string, service: string, wantsCallback: boolean): string {
   const firstName = name.split(" ")[0];
   const callbackLine = wantsCallback
-    ? `Notre équipe vous <strong>contactera personnellement par téléphone dans les 24h</strong> pour discuter de votre projet et répondre à toutes vos questions.`
-    : `Notre équipe va <strong>étudier votre demande et vous contactera dans les meilleurs délais</strong> pour discuter de votre projet et vous proposer un accompagnement personnalisé.`;
+    ? `Notre équipe vous contactera par téléphone dans les vingt-quatre heures afin d'échanger sur votre projet.`
+    : `Notre équipe étudie votre demande et reviendra vers vous dans les meilleurs délais avec une proposition d'accompagnement personnalisée.`;
   return emailBase(`
-    <h2 style="color: #0277BD; font-size: 22px; margin: 0 0 8px;">Bonjour ${firstName},</h2>
-    <p style="color: #6b7280; font-size: 14px; margin: 0 0 24px; font-style: italic;">Demande bien reçue ✅</p>
+    <p style="margin: 0 0 24px; font-size: 17px; color: #1a1a1a; line-height: 1.6;">Bonjour ${firstName},</p>
 
-    <p style="color: #374151; font-size: 15px; line-height: 1.7; margin: 0 0 20px;">
-      Merci pour votre confiance ! Nous avons bien reçu votre demande concernant votre <strong>${service || "projet académique"}</strong>.
+    <p style="margin: 0 0 18px; color: #1a1a1a; font-size: 15px; line-height: 1.75; font-family: Arial, sans-serif;">
+      Nous accusons réception de votre demande${service ? ` concernant <span style="color: #1a1a1a;">${service.toLowerCase()}</span>` : ""} et vous en remercions.
     </p>
 
-    <div style="background: #eff6ff; border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;">
-      <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.7;">
-        ${callbackLine}
+    <p style="margin: 0 0 28px; color: #1a1a1a; font-size: 15px; line-height: 1.75; font-family: Arial, sans-serif;">
+      ${callbackLine}
+    </p>
+
+    <div style="border-top: 1px solid #ececec; border-bottom: 1px solid #ececec; padding: 20px 0; margin-bottom: 28px;">
+      <p style="margin: 0 0 6px; font-size: 12px; color: #6b6b6b; font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.8px;">Réponse immédiate</p>
+      <p style="margin: 0; font-size: 14px; color: #1a1a1a; line-height: 1.7; font-family: Arial, sans-serif;">
+        Pour un échange plus rapide, vous pouvez nous joindre sur WhatsApp au <a href="https://wa.me/33661956495" style="color: #1a1a1a; text-decoration: underline;">+33 6 61 95 64 95</a>.
       </p>
     </div>
 
-    <div style="background: #f0fdf4; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px;">
-      <p style="margin: 0 0 8px; font-weight: 600; color: #166534; font-size: 14px;">💬 Vous préférez WhatsApp ?</p>
-      <p style="margin: 0; color: #374151; font-size: 13px;">N'hésitez pas à nous écrire directement sur <a href="https://wa.me/33661956495" style="color: #16a34a; font-weight: 600;">+33 6 61 95 64 95</a> pour un échange plus rapide.</p>
-    </div>
-
-    <div style="text-align: center; padding-top: 8px;">
-      <a href="https://wa.me/33661956495" style="display: inline-block; background: #25d366; color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-bottom: 12px;">Nous contacter sur WhatsApp</a>
-      <p style="color: #9ca3af; font-size: 12px; margin: 0;">À très vite,<br>L'équipe Rédacteur Mémoire</p>
-    </div>
+    <p style="margin: 0; color: #1a1a1a; font-size: 15px; line-height: 1.6; font-family: Arial, sans-serif;">
+      Cordialement,<br>
+      <span style="color: #6b6b6b;">L'équipe Rédacteur Mémoire</span>
+    </p>
   `);
 }
 
@@ -150,18 +152,18 @@ router.post("/contact", async (req, res) => {
 
   const transporter = createTransporter();
 
-  const callbackNote = wantsCallback ? " [📞 RAPPEL DEMANDÉ]" : "";
+  const callbackNote = wantsCallback ? " [Rappel demandé]" : "";
   sendEmail(transporter, {
     to: RECIPIENT_EMAIL,
     replyTo: email,
     from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
-    subject: `📬 [Nouvelle demande]${callbackNote} ${service || "Contact"} — ${name}`,
+    subject: `Nouvelle demande${callbackNote} — ${service || "Contact"} — ${name}`,
     html: email1_notification({ name, email, phone, countryCode, service, message: cleanMessage }),
   }).catch((err) => console.error("[SMTP] Notification email error:", err));
 
   sendEmail(transporter, {
     to: email,
-    subject: `✅ Demande bien reçue — ${SITE_NAME}`,
+    subject: `Votre demande — ${SITE_NAME}`,
     html: email2_confirmation(name, service ?? "", wantsCallback),
   }).catch((err) => console.error("[SMTP] Confirmation email error:", err));
 });
