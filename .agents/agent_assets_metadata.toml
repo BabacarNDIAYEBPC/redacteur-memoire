@@ -6,3 +6,9 @@ id = "PA3ZynCaCCy-N0su1W8zP"
 uri = "file://attached_assets/WIKIPEDIA_BROUILLON.md"
 type = "text"
 title = "Brouillon Wikipédia — Babacar Ndiaye (avec stratégie de soumission)"
+
+[[outputs]]
+id = "M8WEoiESfPw2dXCYb8Ley"
+uri = "file://export/excellence-catalane.zip"
+type = "unspecified"
+title = "excellence-catalane.zip — Projet autonome prêt à importer"
