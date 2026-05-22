@@ -32,7 +32,7 @@ function emailBase(content: string): string {
   return `
     <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #f8f9fa;">
       <div style="background: linear-gradient(135deg, #0277BD 0%, #29D5F8 100%); padding: 32px 40px; border-radius: 16px 16px 0 0; text-align: center;">
-        <p style="color: #ffffff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; opacity: 0.85;">Service académique d'excellence</p>
+        <p style="color: #ffffff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; opacity: 0.85;">Rédaction académique</p>
         <h1 style="color: #fff; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px;">Rédacteur Mémoire</h1>
         <p style="color: rgba(255,255,255,0.7); font-size: 12px; margin: 6px 0 0;">redacteurmemoire.com · Paris, France</p>
       </div>
