@@ -200,7 +200,7 @@ router.post("/contact", async (req, res) => {
     to: RECIPIENT_EMAIL,
     replyTo: email,
     from: `"${SITE_NAME} - Contact" <${process.env.SMTP_USER || "noreply@redacteurmemoire.com"}>`,
-    subject: `Nouvelle demande${callbackNote} — ${service || "Contact"} — ${name}`,
+    subject: `Nouvelle demande — Aide à la rédaction de mémoire${callbackNote}`,
     html: email1_notification({ name, email, phone, countryCode, service, message: cleanMessage }),
   }).catch((err) => console.error("[SMTP] Notification email error:", err));
 
