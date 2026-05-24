@@ -119,8 +119,51 @@ async function sendEmail(transporter: nodemailer.Transporter, options: {
   }
 }
 
+// ─── Anti-spam helpers ────────────────────────────────────────────────────────
+function looksLikeGibberish(s: string): boolean {
+  if (!s) return false;
+  const trimmed = s.trim();
+  if (trimmed.length < 3) return false;
+  const letters = trimmed.replace(/[^a-zA-ZÀ-ÿ]/g, "");
+  if (letters.length < 4) return false;
+  const vowels = (letters.match(/[aeiouyàâäéèêëîïôöùûüAEIOUYÀÂÄÉÈÊËÎÏÔÖÙÛÜ]/g) || []).length;
+  const vowelRatio = vowels / letters.length;
+  // Texte humain : ratio voyelles ~ 35-50%. < 18% = quasi sûr du charabia.
+  if (vowelRatio < 0.18) return true;
+  // Suite de 6+ consonnes d'affilée = charabia
+  if (/[^aeiouyàâäéèêëîïôöùûüAEIOUYÀÂÄÉÈÊËÎÏÔÖÙÛÜ\s\d\W]{6,}/.test(trimmed)) return true;
+  return false;
+}
+
+function silentDrop(res: import("express").Response, reason: string) {
+  console.warn(`[CONTACT/spam] dropped: ${reason}`);
+  // Réponse 200 normale pour ne pas signaler au bot qu'il a été détecté
+  res.json({ success: true, message: "Votre demande a bien été envoyée. Notre équipe vous contactera dans les meilleurs délais." });
+}
+
 router.post("/contact", async (req, res) => {
-  const parsed = SendContactMessageBody.safeParse(req.body);
+  // ─── Anti-spam: honeypot, timing, charabia ─────────────────────────────────
+  const body = req.body ?? {};
+  const honeypot = typeof body._hp === "string" ? body._hp : "";
+  const submittedAt = typeof body._ts === "number" && Number.isFinite(body._ts) ? body._ts : 0;
+  const now = Date.now();
+  const elapsedMs = now - submittedAt;
+  // _ts valide = entre maintenant - 6h et maintenant + 5s
+  const tsValid = submittedAt > 0 && submittedAt <= now + 5000 && elapsedMs <= 6 * 60 * 60 * 1000;
+
+  if (honeypot.trim().length > 0) return silentDrop(res, "honeypot filled");
+  if (!tsValid) return silentDrop(res, `_ts missing or invalid (got ${body._ts})`);
+  if (elapsedMs < 3000) return silentDrop(res, `submitted in ${elapsedMs}ms (< 3s)`);
+  if (typeof body.name === "string" && looksLikeGibberish(body.name)) return silentDrop(res, "name gibberish");
+  if (typeof body.message === "string" && looksLikeGibberish(body.message)) return silentDrop(res, "message gibberish");
+  if (typeof body.phone === "string" && body.phone.length > 0) {
+    const phoneDigits = body.phone.replace(/\D/g, "");
+    if (phoneDigits.length < 6 || phoneDigits.length > 18) return silentDrop(res, "phone length invalid");
+  }
+
+  // Strip helper fields before schema validation (they're not in the OpenAPI schema)
+  const { _hp: _h, _ts: _t, pages, ...cleanBody } = body;
+  const parsed = SendContactMessageBody.safeParse(cleanBody);
   if (!parsed.success) {
     res.status(400).json({ error: "Données invalides. Veuillez vérifier les champs." });
     return;

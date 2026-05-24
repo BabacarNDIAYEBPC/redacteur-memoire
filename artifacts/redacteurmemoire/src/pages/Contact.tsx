@@ -73,6 +73,8 @@ export function Contact() {
   }, [phoneNumber, selectedCountry, setValue]);
 
   const [isSending, setIsSending] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const renderedAtRef = useRef<number>(Date.now());
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSending(true);
@@ -86,6 +88,8 @@ export function Contact() {
           ? `[📞 DEMANDE DE RAPPEL TÉLÉPHONIQUE]\n\n${data.message}`
           : data.message,
         service: data.service || undefined,
+        _hp: honeypot,
+        _ts: renderedAtRef.current,
       };
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -200,6 +204,20 @@ export function Contact() {
                 </h3>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 relative z-10">
+                  {/* Honeypot anti-bot (invisible aux humains) */}
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: "1px", height: "1px", overflow: "hidden" }}>
+                    <label>
+                      Site web (ne pas remplir)
+                      <input
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </label>
+                  </div>
+
                   {/* Nom & Prénom */}
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
