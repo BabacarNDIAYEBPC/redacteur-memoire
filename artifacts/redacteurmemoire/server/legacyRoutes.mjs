@@ -44,8 +44,16 @@ export const GONE_PATTERNS = [
   // Old WP query-string URLs (?p=NNNN, ?author=N, ?cat=N)
   /^\/?\?(p|author|cat|page_id|m)=/i,
 
-  // Hack spam (Turkish casino / foreign domain hijack)
-  /(lidyabet|galabet|jojobet|deneme[\s-]?bonusu|bahis|giri[sş]|casino|albayrak-group|hotelalmarejesolo|bornhealthcare|revuepostures|tallahasseechapter|cigfil|eurofarmfoods)/i,
+  // WhatsApp chat plugin (old WordPress) — tracked click URLs
+  /^\/(fr|en|mn|fr-[a-z]{2})?\/?wa\/(chat|click|whatsapp)/i,
+  /\/wa\/chat-?\d*\/?\?/i,
+
+  // Hack spam — Turkish casinos & foreign domain hijack
+  /(lidyabet|galabet|jojobet|betsmove|betebet|betasus|klasbahis|casibom|betnano|oynakazan|deneme[\s-]?bonusu|bahis|giri[sş]|casino)/i,
+  /(albayrak-group|hotelalmarejesolo|bornhealthcare|revuepostures|tallahasseechapter|cigfil|eurofarmfoods|talkativetya|seoosansarr|levinltd|exploringmindandbody|bengalrowingclub|nstlaw|lovello|justin[\s-]?tv|qqq)/i,
+
+  // Random long alphanumeric hash tokens (hack patterns)
+  /\/[A-Za-z]{6,}[0-9][A-Za-z0-9]{15,}\/?$/,
 
   // Hack pattern: URL containing another full domain (e.g. /memoire-ide/lidyabet.pro)
   /\/[a-z0-9-]+\.(pro|com|net|org|it|ru|tr|info|xyz|biz|top)(\/|$)/i,

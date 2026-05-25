@@ -181,7 +181,8 @@ const server = http.createServer((req, res) => {
 
   // Legacy WordPress URLs: 301 redirect known mappings, 410 Gone for spam/system URLs.
   // Applied BEFORE file resolution so legacy patterns can't be masked by accidental files.
-  const legacy = matchLegacy(urlPath);
+  // Pass path + query so patterns can match `?p=NNN`, `?author=N`, and `/wa/chat?...`.
+  const legacy = matchLegacy(urlPath + (url.search || ""));
   if (legacy?.type === "redirect") {
     res.writeHead(301, {
       Location: legacy.target,
