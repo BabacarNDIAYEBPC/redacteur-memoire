@@ -149,8 +149,26 @@ function sendFile(res, filePath, statusCode = 200, extraHeaders = {}) {
 }
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+  const hostHeader = (req.headers.host || "").toLowerCase();
+  const url = new URL(req.url || "/", `http://${hostHeader || "localhost"}`);
   const urlPath = url.pathname || "/";
+
+  // Canonical host redirect: force apex domain (redacteurmemoire.com) to www.
+  // Google had been crawling both versions and flagging the non-www as
+  // "Alternate page with proper canonical tag", wasting crawl budget.
+  // Replit/localhost hosts are excluded so dev/preview keeps working.
+  if (
+    hostHeader === "redacteurmemoire.com" ||
+    hostHeader === "redacteurmemoire.com:443" ||
+    hostHeader === "redacteurmemoire.com:80"
+  ) {
+    res.writeHead(301, {
+      Location: `https://www.redacteurmemoire.com${req.url || "/"}`,
+      "Cache-Control": "public, max-age=86400",
+    });
+    res.end();
+    return;
+  }
 
   // Canonical redirect: strip trailing slash on non-root paths so we serve the
   // canonical URL we baked into the prerendered HTML (no trailing slash).
