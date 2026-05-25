@@ -29,16 +29,23 @@ export const GONE_PATTERNS = [
   /^\/author\//i,
   /^\/\d{4}\/\d{2}(\/|$)/, // /2023/05/...
 
-  // Old multi-lang prefixes
-  /^\/(fr|en|fr-ch|fr-ca|fr-wf|en-us|en-gb)(\/|$)/i,
+  // Old multi-lang country prefixes (WordPress hreflang variants)
+  // fr, en + all country-coded variants: ch, ca, wf, be, lu, mu, mg, mq, mf,
+  // gp, gf, yt, bl, pf, nc, re, sc, dz, rw, 2 + standalone "mn" (Mongolia)
+  /^\/(fr|en|fr-2)(\/|$)/i,
+  /^\/(fr|en)-(ch|ca|wf|be|lu|mu|mg|mq|mf|gp|gf|yt|bl|pf|nc|re|sc|dz|rw|us|gb)(\/|$)/i,
+  /^\/mn\//i,
 
   // Old WP system pages
   /^\/home\/?$/i,
   /^\/blog\/page\//i,
   /\?amp=1$/i,
 
+  // Old WP query-string URLs (?p=NNNN, ?author=N, ?cat=N)
+  /^\/?\?(p|author|cat|page_id|m)=/i,
+
   // Hack spam (Turkish casino / foreign domain hijack)
-  /(lidyabet|galabet|deneme[\s-]?bonusu|bahis|giri[sş]|casino|albayrak-group|hotelalmarejesolo|bornhealthcare|revuepostures)/i,
+  /(lidyabet|galabet|jojobet|deneme[\s-]?bonusu|bahis|giri[sş]|casino|albayrak-group|hotelalmarejesolo|bornhealthcare|revuepostures|tallahasseechapter|cigfil|eurofarmfoods)/i,
 
   // Hack pattern: URL containing another full domain (e.g. /memoire-ide/lidyabet.pro)
   /\/[a-z0-9-]+\.(pro|com|net|org|it|ru|tr|info|xyz|biz|top)(\/|$)/i,
