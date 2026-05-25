@@ -1,0 +1,224 @@
+/**
+ * Legacy URL handling for the old WordPress site.
+ *
+ * Three categories:
+ *   1. GONE_PATTERNS: regex patterns → 410 Gone (tells Google to drop the URL)
+ *      - Old WP system URLs (/wp-content/, /category/, /tag/, etc.)
+ *      - Old multi-lang prefixes (/fr/, /en/, /fr-ch/, /fr-ca/, /fr-wf/)
+ *      - Spam URLs from old WordPress hack (Turkish casinos, foreign domain hijack)
+ *
+ *   2. REDIRECT_MAP: exact URL → new URL (301 permanent)
+ *      - Old content pages that have a clear equivalent on the new site
+ *
+ *   3. REDIRECT_PREFIX_MAP: starts-with → new URL (301 permanent)
+ *      - Family of URLs that all map to the same new page
+ */
+
+export const GONE_PATTERNS = [
+  // WordPress system
+  /^\/wp-(content|admin|includes|json)(\/|$)/i,
+  /^\/feed\/?$/i,
+  /^\/comments\/feed\/?$/i,
+  /\/feed\/?$/i,
+  /^\/xmlrpc\.php/i,
+  /^\/trackback\/?$/i,
+
+  // WordPress taxonomies
+  /^\/category\//i,
+  /^\/tag\//i,
+  /^\/author\//i,
+  /^\/\d{4}\/\d{2}(\/|$)/, // /2023/05/...
+
+  // Old multi-lang prefixes
+  /^\/(fr|en|fr-ch|fr-ca|fr-wf|en-us|en-gb)(\/|$)/i,
+
+  // Old WP system pages
+  /^\/home\/?$/i,
+  /^\/blog\/page\//i,
+  /\?amp=1$/i,
+
+  // Hack spam (Turkish casino / foreign domain hijack)
+  /(lidyabet|galabet|deneme[\s-]?bonusu|bahis|giri[sş]|casino|albayrak-group|hotelalmarejesolo|bornhealthcare|revuepostures)/i,
+
+  // Hack pattern: URL containing another full domain (e.g. /memoire-ide/lidyabet.pro)
+  /\/[a-z0-9-]+\.(pro|com|net|org|it|ru|tr|info|xyz|biz|top)(\/|$)/i,
+
+  // Non-ASCII garbage in URL
+  /[\u00C0-\u024F]{2,}/,
+];
+
+export const REDIRECT_MAP = {
+  // Anciens hubs services
+  "/these": "/services/these/france",
+  "/tfe": "/tfe-infirmier",
+  "/memoires": "/services/memoire/france",
+  "/memoire-ide": "/tfe-infirmier",
+  "/services": "/services",
+
+  // Pages "qui suis-je / avis / appel d'offres"
+  "/qui-suis-je": "/a-propos",
+  "/avis-client": "/temoignages",
+  "/appel-doffres-2": "/contact",
+  "/politique-de-confidentialite-de-redacteur-memoire": "/",
+  "/nnormes-apa": "/blog/normes-apa-guide-complet",
+
+  // Thèses anciennes spécialités → hub thèse
+  "/redaction-these-doctorale": "/services/these/france",
+  "/these-en-philosophie": "/services/these/france",
+  "/these-en-marketing": "/services/these/france",
+  "/these-en-informatique": "/services/these/france",
+  "/these-en-economie": "/services/these/france",
+  "/these-en-odontologie": "/services/these/france",
+  "/these-en-psychiatrie": "/services/these/france",
+  "/these-en-rh": "/services/these/france",
+  "/these-veterinaire": "/services/these/france",
+  "/these-universitaire": "/services/these/france",
+  "/these-mastere-specialise": "/services/these/france",
+  "/these-dexercice": "/services/these/france",
+  "/these-article": "/services/these/france",
+
+  // Mémoires spécialités → pages existantes ou hub
+  "/memoire-en-marketing": "/memoire-marketing",
+  "/memoire-en-sociologie": "/services/memoire/france",
+  "/memoire-en-economie": "/services/memoire/france",
+  "/memoire-en-anglais": "/services/memoire/france",
+  "/memoire-en-litterature-francaise": "/services/memoire/france",
+  "/memoire-en-sante-publique": "/services/memoire/france",
+  "/memoire-de-droit": "/services/memoire/france",
+  "/memoire-de-geographie": "/services/memoire/france",
+  "/memoire-de-recherche": "/services/memoire/france",
+  "/memoire-de-bachelor": "/services/memoire/france",
+  "/memoire-professionnel": "/services/memoire/france",
+  "/memoire-master-2": "/services/memoire/france",
+  "/memoire-master-1-psychologie": "/memoire-psychologie",
+  "/master-2-psychologie": "/memoire-psychologie",
+  "/memoire-deducateur-specialise": "/memoire-educateur-specialise",
+  "/memoire-deass": "/services/memoire/france",
+  "/memoire-de-cadre-de-sante": "/services/memoire/france",
+  "/memoire-qcp": "/services/memoire/france",
+  "/memoire-du-023dec": "/memoire-dec",
+  "/memoire-de-cas-cliniques-de-contentieux": "/services/memoire/france",
+  "/le-memoire-en-statistique": "/services/memoire/france",
+
+  // Rédaction de mémoire
+  "/redaction-de-memoire": "/services/memoire/france",
+  "/redaction-de-memoire-exemple": "/services/memoire/france",
+  "/redaction-de-memoires-finance": "/memoire-finance",
+  "/redaction-de-memoire-en-3-jours": "/services/memoire/france",
+  "/la-redaction-rapide-dun-memoire": "/blog",
+  "/becrire-rapidement-son-memoire": "/blog",
+
+  // TFE
+  "/pdf-redaction-de-tfe": "/tfe-infirmier",
+  "/comment-rediger-un-tfe-infirmier": "/tfe-infirmier",
+  "/tfe-infirmier-soins-a-domicile": "/tfe-infirmier",
+  "/tfe-infirmier-sante-publique": "/tfe-infirmier",
+  "/correction-de-tfe-infirmier": "/tfe-infirmier",
+  "/6-etapes-pour-un-bon-tfe": "/tfe-infirmier",
+
+  // VAE
+  "/vae-petite-enfance-cap": "/services/vae",
+  "/livret-2-vae-cap-petite-enfance": "/services/vae",
+  "/livret-2-vae-educateur-specialise": "/services/vae",
+  "/le-livret-1-vae-educateur-specialise": "/services/vae",
+  "/vae-educateur-specialise": "/services/vae",
+  "/vae-bac-pro-commerce": "/services/vae",
+  "/vae-gestion-administration-bac-pro": "/services/vae",
+  "/vae-gestion-de-la-pme-bts": "/services/vae",
+  "/vae-services-et-prestations-des-secteurs-sanitaires-et-sociaux-bts": "/services/vae",
+  "/vae-opticien-lunetier-bts": "/services/vae",
+  "/vae-assistant-de-manager-bts-2": "/services/vae",
+  "/la-vae-accueil-relation-des-clients-usagers-bac-pro": "/services/vae",
+  "/comprendre-la-vae-ce-que-le-systeme-attend-reellement-de-vous": "/guide-vae",
+  "/correction-de-vae": "/services/vae",
+
+  // Rapports de stage
+  "/rapport-de-stage-12": "/services/memoire/france",
+  "/rapport-de-stage-bts": "/services/memoire/france",
+  "/rapport-de-stage-bts-quest-ce-que-cest": "/services/memoire/france",
+  "/rapport-de-stage-en-sciences-sociales": "/services/memoire/france",
+  "/rapport-de-stage-en-psychologie": "/services/memoire/france",
+  "/rapport-de-stage-en-agence-immobiliere": "/services/memoire/france",
+  "/rapport-de-stage-en-commerce": "/services/memoire/france",
+  "/rapport-de-stage-en-tourisme": "/services/memoire/france",
+  "/rapport-de-stage-en-pharmacie": "/services/memoire/france",
+  "/rapport-de-stage-meef": "/services/memoire/france",
+  "/rapport-de-stage-de-creche": "/services/memoire/france",
+  "/rapport-de-stage-infirmier": "/tfe-infirmier",
+  "/correction-de-rapport-de-stage": "/services/memoire/france",
+  "/a-quoi-sert-un-rapport-de-stage": "/blog",
+
+  // Synthèse / fiches
+  "/synthese-de-documents": "/services/memoire/france",
+  "/synthese-de-texte": "/services/memoire/france",
+  "/note-de-synthese": "/services/memoire/france",
+  "/fiche-de-synthese": "/services/memoire/france",
+  "/fiche-de-lecture": "/services/memoire/france",
+
+  // Méthodologie → blog
+  "/page-de-garde-memoire": "/blog",
+  "/la-page-de-garde-du-memoire": "/blog",
+  "/la-page-de-garde-du-memoire-licence-master-bt": "/blog",
+  "/la-page-de-remerciements-du-memoire": "/blog",
+  "/page-de-remerciements": "/blog",
+  "/etat-de-lart": "/blog",
+  "/letat-de-lart": "/blog",
+  "/etat-de-lart-du-memoire": "/blog",
+  "/etat-de-lart-du-memoire-2": "/blog",
+  "/labstract-du-memoire": "/blog",
+  "/plan-detaille-de-memoire": "/blog",
+  "/plan-thematique-memoire": "/blog",
+  "/le-pplan-dun-memoire-de-licence": "/blog",
+  "/comment-choisir-un-sujet-de-recherche": "/blog",
+  "/comment-problematiser-un-sujet-de-memoire": "/blog",
+  "/comment-elaborer-un-questionnaire-de-recherche": "/blog",
+  "/comment-faire-lanalyse-des-entretiens-de-terrains-dans-une-redaction-de-memoire": "/blog",
+  "/comment-planifier-et-organiser-efficacement-la-redaction-de-sa-these-ou-de-son-memoire": "/blog",
+  "/interpretation-des-resultats-de-recherche-dun-memoire": "/blog",
+  "/les-erreurs-courantes-a-eviter-lors-de-la-redaction-dun-memoire-ou-dune-these": "/blog",
+  "/les-outils-et-logiciels-pour-faciliter-la-redaction-dun-memoire-ou-dune-these": "/blog",
+  "/les-differents-types-de-normes-bibliographiques-dun-memoire-de-fin-detudes": "/blog",
+  "/les-differences-entre-la-redaction-dun-memoire-dune-these-et-dun-tfe": "/blog",
+  "/lutilisation-efficace-des-sources-dans-la-redaction-dun-memoire-de-master-2": "/blog",
+  "/description-des-participants-dans-une-etude-de-terrain": "/blog",
+  "/etudes-quantitatives-et-qualitatives": "/blog",
+  "/etudes-de-cas-en-philosophie-2": "/blog",
+  "/redaction-de-memoire-methode-de-lobservation": "/blog",
+  "/redaction-de-memoire-recherche-empirique": "/blog",
+  "/redaction-de-memoire-enquete-de-terrain": "/blog",
+  "/redaction-de-memoire-entretien-de-recherche": "/blog",
+  "/redaction-de-memoire-methodes": "/blog",
+  "/la-codification-des-donnees": "/blog",
+  "/les-hypotheses-de-recherche": "/blog",
+  "/la-revue-de-litterature-et-le-cadre-conceptuel": "/blog",
+  "/dissertation-en-philosophie": "/services/memoire/france",
+  "/dissertation-en-sociologie": "/services/memoire/france",
+  "/dissertation-juridique-de-droit-2": "/services/memoire/france",
+  "/presentation-de-soutenance": "/guide-soutenance",
+  "/combien-coute-la-redaction-dun-memoire": "/tarifs",
+  "/autres-documents": "/services",
+};
+
+/**
+ * Returns:
+ *   - { type: "gone" } if URL matches a 410 pattern
+ *   - { type: "redirect", target: "/new-url" } if URL has an exact 301 mapping
+ *   - null otherwise
+ */
+export function matchLegacy(urlPath) {
+  const normalized = urlPath.replace(/\/+$/, "") || "/";
+
+  // 1. Check 410 patterns first (highest priority — spam/hack URLs)
+  for (const pattern of GONE_PATTERNS) {
+    if (pattern.test(urlPath) || pattern.test(normalized)) {
+      return { type: "gone" };
+    }
+  }
+
+  // 2. Exact redirect map
+  if (REDIRECT_MAP[normalized]) {
+    return { type: "redirect", target: REDIRECT_MAP[normalized] };
+  }
+
+  return null;
+}

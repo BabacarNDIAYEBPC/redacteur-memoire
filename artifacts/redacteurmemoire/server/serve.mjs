@@ -20,6 +20,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { matchLegacy } from "./legacyRoutes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "dist", "public");
@@ -51,6 +52,25 @@ const MIME = {
 };
 
 const SPA_FALLBACK = path.join(ROOT, "index.html");
+
+/**
+ * Cached SPA fallback HTML with `<meta name="robots" content="noindex,follow">`
+ * injected so that 404 responses are not indexed by search engines.
+ */
+let cachedNoindexHtml = null;
+function getNoindexHtml() {
+  if (cachedNoindexHtml) return cachedNoindexHtml;
+  try {
+    const raw = fs.readFileSync(SPA_FALLBACK, "utf8");
+    const meta = '<meta name="robots" content="noindex,follow">';
+    cachedNoindexHtml = raw.includes("</head>")
+      ? raw.replace("</head>", `  ${meta}\n  </head>`)
+      : raw;
+    return cachedNoindexHtml;
+  } catch {
+    return null;
+  }
+}
 
 /** Returns the file stat or null if the path doesn't exist or isn't a regular file. */
 function statFile(p) {
@@ -141,6 +161,27 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Legacy WordPress URLs: 301 redirect known mappings, 410 Gone for spam/system URLs.
+  // Applied BEFORE file resolution so legacy patterns can't be masked by accidental files.
+  const legacy = matchLegacy(urlPath);
+  if (legacy?.type === "redirect") {
+    res.writeHead(301, {
+      Location: legacy.target,
+      "Cache-Control": "public, max-age=86400",
+    });
+    res.end();
+    return;
+  }
+  if (legacy?.type === "gone") {
+    res.writeHead(410, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "X-Robots-Tag": "noindex",
+      "Cache-Control": "public, max-age=86400",
+    });
+    res.end("410 Gone — Cette page a été définitivement supprimée.");
+    return;
+  }
+
   // Try to resolve the requested path to an actual file.
   const resolved = resolveFile(urlPath);
   if (resolved) {
@@ -148,12 +189,16 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // SPA fallback: serve the homepage index.html with 200 so the React Router
-  // can render the right component (or a NotFound page). We deliberately do
-  // NOT issue a 404 here because most "unknown" URLs are real SPA routes
-  // (filterable lists, etc.).
-  if (statFile(SPA_FALLBACK)?.isFile()) {
-    sendFile(res, SPA_FALLBACK, 200);
+  // No file match and no legacy rule → real 404 with noindex meta so Google
+  // drops these URLs from its index instead of treating them as soft 404.
+  const noindexHtml = getNoindexHtml();
+  if (noindexHtml) {
+    res.writeHead(404, {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Robots-Tag": "noindex",
+      "Cache-Control": "public, max-age=300, must-revalidate",
+    });
+    res.end(noindexHtml);
     return;
   }
 
