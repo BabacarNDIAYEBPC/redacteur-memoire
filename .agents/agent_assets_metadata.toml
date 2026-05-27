@@ -1,5 +1,28 @@
 uploads = []
-generated = []
+
+[[generated]]
+id = "0UPauaikUmany_OJhfzxH"
+uri = "file://seo-articles/images/article-1-cover.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "yNQc1ll0dpxKsSN5SrHUY"
+uri = "file://seo-articles/images/article-1-planning.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "OyryIboItqGSwVoXZmMXV"
+uri = "file://seo-articles/images/article-2-cover.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "0op74Vkn_qgC2uk-mKiTo"
+uri = "file://seo-articles/images/article-2-library.png"
+type = "image"
+title = "generated_image"
 
 [[outputs]]
 id = "PA3ZynCaCCy-N0su1W8zP"
