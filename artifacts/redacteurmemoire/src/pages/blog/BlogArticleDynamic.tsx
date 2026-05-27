@@ -142,7 +142,7 @@ export function BlogArticleDynamic() {
         </div>
 
         <section className="pb-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg max-w-none prose-headings:font-display prose-headings:text-primary prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-p:text-gray-700 prose-p:leading-relaxed prose-strong:text-primary prose-ul:my-4 prose-li:my-1 prose-li:text-gray-700">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg prose-headings:font-display prose-headings:text-primary prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-p:text-gray-700 prose-p:leading-relaxed prose-strong:text-primary prose-ul:my-4 prose-li:my-1 prose-li:text-gray-700">
             <p className="lead text-xl text-gray-800 font-medium leading-relaxed">{data.intro}</p>
 
             {data.sections.map((s, i) => (
