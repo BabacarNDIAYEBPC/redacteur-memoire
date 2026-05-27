@@ -12,3 +12,15 @@ id = "M8WEoiESfPw2dXCYb8Ley"
 uri = "file://export/excellence-catalane.zip"
 type = "unspecified"
 title = "excellence-catalane.zip — Projet autonome prêt à importer"
+
+[[outputs]]
+id = "J1LO0jjVwu35JbjxkUMLn"
+uri = "file://seo-articles/article-1-redaction-memoire-master-2026.md"
+type = "text"
+title = "Article 1 — Rédaction de mémoire de master 2026 (2383 mots)"
+
+[[outputs]]
+id = "MawdkXD7eZd39bhL9gDPP"
+uri = "file://seo-articles/article-2-memoire-these-tfe-difference.md"
+type = "text"
+title = "Article 2 — Mémoire vs Thèse vs TFE (2496 mots)"
