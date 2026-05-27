@@ -259,23 +259,41 @@
       .__rm_boot_spinner { width: 28px; height: 28px; border: 2px solid #ececec; border-top-color: #1a6fb5; border-radius: 50%; animation: __rm_spin .8s linear infinite; }
       @keyframes __rm_spin { to { transform: rotate(360deg); } }
     </style>
-    <div id="root">
-      <div class="__rm_boot" id="__rm_boot">
-        <div class="__rm_boot_logo">Rédacteur Mémoire</div>
-        <div class="__rm_boot_spinner"></div>
-        <div class="__rm_boot_sub">Chargement…</div>
-      </div>
+    <div id="root"></div>
+    <div class="__rm_boot" id="__rm_boot">
+      <div class="__rm_boot_logo">Rédacteur Mémoire</div>
+      <div class="__rm_boot_spinner"></div>
+      <div class="__rm_boot_sub">Chargement…</div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
       (function () {
+        var hidden = false;
         var hide = function () {
+          if (hidden) return;
+          hidden = true;
           var el = document.getElementById("__rm_boot");
           if (!el) return;
           el.classList.add("__hide");
           setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 280);
         };
-        window.addEventListener("load", function () { setTimeout(hide, 80); });
+        // Hide as soon as React has rendered content into #root
+        var checkReady = function () {
+          var root = document.getElementById("root");
+          if (root && root.children.length > 0) {
+            // Double rAF to be sure styles are applied before fade-out
+            requestAnimationFrame(function () {
+              requestAnimationFrame(hide);
+            });
+            return true;
+          }
+          return false;
+        };
+        var poll = setInterval(function () {
+          if (checkReady()) clearInterval(poll);
+        }, 30);
+        // Failsafes
+        window.addEventListener("load", function () { setTimeout(hide, 100); });
         setTimeout(hide, 6000);
       })();
     </script>
