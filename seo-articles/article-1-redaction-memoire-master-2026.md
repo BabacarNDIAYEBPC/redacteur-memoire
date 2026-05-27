@@ -100,6 +100,9 @@ Ici, la tension est claire : les cadres veulent du télétravail, mais cela pour
 
 ## Étape 3 : Construire le plan de mémoire
 
+![Plan de mémoire dessiné à la main sur cahier avec mind map et structure en chapitres](./images/article-1-planning.png)
+*Visualisez votre plan avant de rédiger : un mind map papier reste l'outil le plus efficace pour structurer ses idées.*
+
 Le plan est l'ossature du mémoire. Un plan flou produit un mémoire flou. Un plan rigoureux libère l'écriture.
 
 ### Le plan classique en trois parties

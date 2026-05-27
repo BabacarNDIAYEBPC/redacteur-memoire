@@ -1,4 +1,30 @@
+---
+title: "Mémoire, thèse ou TFE : guide comparatif 2026 pour choisir votre méthodologie"
+description: "Quelle différence entre un mémoire, une thèse, un TFE, un rapport de stage et un livret VAE ? Comparatif complet 2026 pour choisir la bonne méthode."
+slug: memoire-these-tfe-difference-guide-comparatif
+date: 2026-05-25
+author: "Rédacteur Mémoire"
+canonical_url: "https://www.redacteurmemoire.com/blog/memoire-these-tfe-difference"
+keywords:
+  - différence mémoire thèse
+  - mémoire vs thèse
+  - TFE infirmier
+  - livret VAE
+  - rapport de stage master
+  - travail de fin d'études
+tags: [memoire, these, tfe, vae, rapport-stage, methodologie, etudes]
+cover_image: ./images/article-2-cover.png
+og_image: ./images/article-2-cover.png
+og_type: article
+twitter_card: summary_large_image
+reading_time: 12
+language: fr
+---
+
 # Mémoire, thèse ou TFE : guide comparatif 2026 pour choisir votre méthodologie et réussir votre travail de fin d'études
+
+![Trois dossiers académiques de différentes couleurs côte à côte symbolisant mémoire, thèse et TFE](./images/article-2-cover.png)
+*Mémoire, thèse, TFE : trois exercices distincts qui obéissent à trois méthodologies différentes.*
 
 *Temps de lecture : 12 minutes — Pour étudiants de licence, master, doctorat et formations paramédicales*
 
@@ -49,6 +75,9 @@ Cette distinction est essentielle : un mémoire de M2 réduit à une simple synt
 - **Mémoire en droit** : analyse jurisprudentielle, plan en deux parties / deux sous-parties.
 - **Mémoire en santé publique** : revue systématique, méta-analyse, étude épidémiologique.
 - **Mémoire en éducation et MEEF** : recherche-action, ingénierie pédagogique.
+
+![Bibliothèque universitaire avec bureau de lecture en bois et lumière dorée](./images/article-2-library.png)
+*La thèse de doctorat exige une immersion bibliographique d'une autre échelle que le mémoire de master.*
 
 ## La thèse de doctorat : produire une contribution originale à la connaissance
 

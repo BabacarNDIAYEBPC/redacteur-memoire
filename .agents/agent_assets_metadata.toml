@@ -40,10 +40,34 @@ title = "excellence-catalane.zip — Projet autonome prêt à importer"
 id = "J1LO0jjVwu35JbjxkUMLn"
 uri = "file://seo-articles/article-1-redaction-memoire-master-2026.md"
 type = "text"
-title = "Article 1 — Rédaction de mémoire de master 2026 (2383 mots)"
+title = "Article 1 — Rédaction mémoire master 2026 (SEO + images)"
 
 [[outputs]]
 id = "MawdkXD7eZd39bhL9gDPP"
 uri = "file://seo-articles/article-2-memoire-these-tfe-difference.md"
 type = "text"
-title = "Article 2 — Mémoire vs Thèse vs TFE (2496 mots)"
+title = "Article 2 — Mémoire vs Thèse vs TFE (SEO + images)"
+
+[[outputs]]
+id = "wxaG_3UP5og5QkiSt-AyN"
+uri = "file://seo-articles/images/article-1-cover.png"
+type = "image"
+title = "Image 1A — Couverture article 1"
+
+[[outputs]]
+id = "rvxWx8ctaIZAInJPAITWU"
+uri = "file://seo-articles/images/article-1-planning.png"
+type = "image"
+title = "Image 1B — Plan mémoire (illustration milieu article 1)"
+
+[[outputs]]
+id = "WvxOg_mU6Hdw604A-eq3Q"
+uri = "file://seo-articles/images/article-2-cover.png"
+type = "image"
+title = "Image 2A — Couverture article 2"
+
+[[outputs]]
+id = "MTczb2CEfeOnSNlPYeiHv"
+uri = "file://seo-articles/images/article-2-library.png"
+type = "image"
+title = "Image 2B — Bibliothèque (illustration milieu article 2)"
