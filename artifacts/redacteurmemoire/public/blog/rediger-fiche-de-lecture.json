@@ -24,13 +24,13 @@
       "h2": "À quoi sert une fiche de lecture ?",
       "paragraphs": [
         "Une fiche de lecture est un document synthétique qui restitue l'essentiel d'un livre, d'un article ou d'un chapitre, et qui consigne votre analyse personnelle. Elle poursuit plusieurs objectifs :",
-        "Il existe deux grands types de fiches : la fiche de lecture descriptive (qui résume) et la fiche de lecture analytique (qui résume et critique). À l'université, c'est presque toujours la seconde qui est attendue."
+        "Il existe deux grands types de fiches : la **fiche de lecture descriptive** (qui résume) et la **fiche de lecture analytique** (qui résume et critique). À l'université, c'est presque toujours la seconde qui est attendue."
       ],
       "bullets": [
-        "Comprendre et mémoriser : reformuler avec ses propres mots oblige à comprendre réellement le texte.",
-        "Gagner du temps : une fiche bien faite évite de relire l'ouvrage entier avant un examen ou pour citer une source.",
-        "Construire une bibliographie vivante : en accumulant des fiches, vous constituez une base de connaissances mobilisable pour vos travaux.",
-        "Développer l'esprit critique : la fiche ne se contente pas de résumer, elle évalue les apports et les limites de l'œuvre."
+        "**Comprendre et mémoriser** : reformuler avec ses propres mots oblige à comprendre réellement le texte.",
+        "**Gagner du temps** : une fiche bien faite évite de relire l'ouvrage entier avant un examen ou pour citer une source.",
+        "**Construire une bibliographie vivante** : en accumulant des fiches, vous constituez une base de connaissances mobilisable pour vos travaux.",
+        "**Développer l'esprit critique** : la fiche ne se contente pas de résumer, elle évalue les apports et les limites de l'œuvre."
       ]
     },
     {
@@ -50,15 +50,15 @@
         "Voici une structure type que vous pouvez réutiliser pour chaque ouvrage :"
       ],
       "bullets": [
-        "Références bibliographiques complètes : auteur, titre, éditeur, année, pages.",
-        "Présentation de l'auteur : qui est-il, quelle est sa discipline, son courant de pensée.",
-        "Thèse principale : l'idée centrale en une ou deux phrases.",
-        "Plan de l'ouvrage : les grandes parties et leur logique.",
-        "Résumé des idées clés : synthèse reformulée, partie par partie.",
-        "Citations importantes : 2 à 5 extraits avec numéro de page.",
-        "Concepts et notions : les termes importants à retenir.",
-        "Analyse critique : apports, limites, originalité, lien avec d'autres travaux.",
-        "Utilité pour mon travail : comment cette lecture nourrit mon mémoire ou ma dissertation."
+        "**Références bibliographiques complètes** : auteur, titre, éditeur, année, pages.",
+        "**Présentation de l'auteur** : qui est-il, quelle est sa discipline, son courant de pensée.",
+        "**Thèse principale** : l'idée centrale en une ou deux phrases.",
+        "**Plan de l'ouvrage** : les grandes parties et leur logique.",
+        "**Résumé des idées clés** : synthèse reformulée, partie par partie.",
+        "**Citations importantes** : 2 à 5 extraits avec numéro de page.",
+        "**Concepts et notions** : les termes importants à retenir.",
+        "**Analyse critique** : apports, limites, originalité, lien avec d'autres travaux.",
+        "**Utilité pour mon travail** : comment cette lecture nourrit mon mémoire ou ma dissertation."
       ]
     },
     {
@@ -70,11 +70,11 @@
     {
       "h2": "Les erreurs à éviter",
       "bullets": [
-        "Recopier au lieu de reformuler : c'est du plagiat et cela ne fait pas comprendre le texte.",
-        "Oublier les numéros de page : vous serez incapable de citer correctement plus tard.",
-        "Négliger l'analyse critique : une fiche purement descriptive a peu de valeur à l'université.",
-        "Faire trop long : une fiche doit rester synthétique, généralement une à trois pages.",
-        "Ne pas distinguer ses idées de celles de l'auteur : utilisez toujours les guillemets pour les citations."
+        "**Recopier au lieu de reformuler** : c'est du plagiat et cela ne fait pas comprendre le texte.",
+        "**Oublier les numéros de page** : vous serez incapable de citer correctement plus tard.",
+        "**Négliger l'analyse critique** : une fiche purement descriptive a peu de valeur à l'université.",
+        "**Faire trop long** : une fiche doit rester synthétique, généralement une à trois pages.",
+        "**Ne pas distinguer ses idées de celles de l'auteur** : utilisez toujours les guillemets pour les citations."
       ]
     }
   ],

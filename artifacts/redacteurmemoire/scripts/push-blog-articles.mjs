@@ -207,10 +207,11 @@ function parseSection(contentLines) {
 
 function stripMd(s) {
   return s
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // liens
+    // On PRÉSERVE les liens markdown [texte](url) (rendus par BlogArticleDynamic,
+    // maillage interne SEO) ET le gras **texte** ; on retire seulement l'italique
+    // simple *texte* et le code inline `texte`.
     .replace(/`([^`]+)`/g, "$1") // code inline
-    .replace(/\*\*([^*]+)\*\*/g, "$1") // gras
-    .replace(/\*([^*]+)\*/g, "$1") // italique
+    .replace(/(\*\*[^*]+\*\*)|\*([^*]+)\*/g, (_m, bold, ital) => bold ?? ital) // garde **gras**, retire *italique*
     .replace(/\s+/g, " ")
     .trim();
 }

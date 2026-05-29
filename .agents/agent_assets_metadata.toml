@@ -54,6 +54,12 @@ uri = "file://attached_assets/generated_images/editorial_photograph_a_printed_8c
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "6xpSx3Mq5adYkYsLZpRI9"
+uri = "file://seo-articles/images/article-7-cover.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "PA3ZynCaCCy-N0su1W8zP"
 uri = "file://attached_assets/WIKIPEDIA_BROUILLON.md"

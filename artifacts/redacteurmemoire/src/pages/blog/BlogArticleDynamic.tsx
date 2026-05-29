@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRoute, Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
@@ -35,6 +35,48 @@ type BlogData = {
 
 const AUTHOR = "Rédacteur Mémoire";
 const WHATSAPP = "33661956495";
+
+// Rend le markdown inline : liens [texte](url) (internes via <Link>, externes via <a>)
+// et gras **texte**. Le reste est du texte brut. Sert au maillage interne SEO.
+function renderInline(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  let lastIndex = 0;
+  let key = 0;
+  let m: RegExpExecArray | null;
+  while ((m = regex.exec(text)) !== null) {
+    if (m.index > lastIndex) nodes.push(text.slice(lastIndex, m.index));
+    if (m[1] !== undefined && m[2] !== undefined) {
+      const label = m[1];
+      const url = m[2];
+      const linkClass =
+        "text-primary font-semibold underline underline-offset-2 decoration-secondary hover:text-secondary transition-colors";
+      // Lien interne : chemin absolu unique (pas de "//" protocol-relative)
+      if (url.startsWith("/") && !url.startsWith("//")) {
+        nodes.push(
+          <Link key={key++} href={url} className={linkClass}>
+            {label}
+          </Link>,
+        );
+      } else if (/^(https?:|mailto:|tel:)/i.test(url)) {
+        // Lien externe : protocoles sûrs uniquement (bloque javascript:, data:, etc.)
+        nodes.push(
+          <a key={key++} href={url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            {label}
+          </a>,
+        );
+      } else {
+        // URL non autorisée → on n'émet que le texte du libellé, sans lien.
+        nodes.push(label);
+      }
+    } else if (m[3] !== undefined) {
+      nodes.push(<strong key={key++}>{m[3]}</strong>);
+    }
+    lastIndex = regex.lastIndex;
+  }
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
+  return nodes;
+}
 
 export function BlogArticleDynamic() {
   const [, params] = useRoute<{ slug: string }>("/blog/:slug");
@@ -143,24 +185,24 @@ export function BlogArticleDynamic() {
 
         <section className="pb-16">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg prose-headings:font-display prose-headings:text-primary prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-p:text-gray-700 prose-p:leading-relaxed prose-strong:text-primary prose-ul:my-4 prose-li:my-1 prose-li:text-gray-700">
-            <p className="lead text-xl text-gray-800 font-medium leading-relaxed">{data.intro}</p>
+            <p className="lead text-xl text-gray-800 font-medium leading-relaxed">{renderInline(data.intro)}</p>
 
             {data.sections.map((s, i) => (
               <section key={i}>
                 <h2>{s.h2}</h2>
                 {s.paragraphs?.map((p, j) => (
-                  <p key={j}>{p}</p>
+                  <p key={j}>{renderInline(p)}</p>
                 ))}
                 {s.bullets && s.bullets.length > 0 && (
                   <ul>
-                    {s.bullets.map((b, j) => <li key={j}>{b}</li>)}
+                    {s.bullets.map((b, j) => <li key={j}>{renderInline(b)}</li>)}
                   </ul>
                 )}
               </section>
             ))}
 
             <h2>Conclusion</h2>
-            <p>{data.conclusion}</p>
+            <p>{renderInline(data.conclusion)}</p>
 
             {/* CTA WhatsApp */}
             <div className="not-prose my-10 bg-gradient-to-r from-primary to-primary/80 text-white p-8 rounded-3xl shadow-xl text-center">
