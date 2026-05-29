@@ -48,8 +48,13 @@ export const GONE_PATTERNS = [
   /^\/(fr|en|mn|fr-[a-z]{2})?\/?wa\/(chat|click|whatsapp)/i,
   /\/wa\/chat-?\d*\/?\?/i,
 
+  // Old WP WooCommerce shop pages (no equivalent on new site)
+  /^\/shop\d*\/?$/i,
+  /^\/product-tag\//i,
+  /^\/account\//i,
+
   // Hack spam — Turkish casinos & foreign domain hijack
-  /(lidyabet|galabet|jojobet|betsmove|betebet|betasus|klasbahis|casibom|betnano|oynakazan|deneme[\s-]?bonusu|bahis|giri[sş]|casino)/i,
+  /(lidyabet|galabet|jojobet|betsmove|betebet|betasus|klasbahis|casibom|betnano|oynakazan|deneme[\s-]?bonusu|bahis|giri[sş]|casino|hiltonbet|lotobet|\bbetcio\b|\bwewe\b|tak[ıi]m\d|hcasino)/i,
   /(albayrak-group|hotelalmarejesolo|bornhealthcare|revuepostures|tallahasseechapter|cigfil|eurofarmfoods|talkativetya|seoosansarr|levinltd|exploringmindandbody|bengalrowingclub|nstlaw|lovello|justin[\s-]?tv|qqq)/i,
 
   // Random long alphanumeric hash tokens (hack patterns)
@@ -68,7 +73,6 @@ export const REDIRECT_MAP = {
   "/tfe": "/tfe-infirmier",
   "/memoires": "/services/memoire/france",
   "/memoire-ide": "/tfe-infirmier",
-  "/services": "/services",
 
   // Pages "qui suis-je / avis / appel d'offres"
   "/qui-suis-je": "/a-propos",
@@ -212,6 +216,25 @@ export const REDIRECT_MAP = {
   "/presentation-de-soutenance": "/guide-soutenance",
   "/combien-coute-la-redaction-dun-memoire": "/tarifs",
   "/autres-documents": "/services",
+
+  // === Récupération anciennes pages qui rankaient (triées depuis GSC 404) ===
+  // Guides généraux rédaction mémoire → guide complet existant
+  "/comment-rediger-un-memoire": "/guide-memoire-master",
+  "/rediger-un-memoire-guide-complet-pour-reussir-votre-travail-academique": "/guide-memoire-master",
+  // Méthodologie → article de blog dédié existant
+  "/la-revue-de-litterature-un-pilier-fondamental-de-la-recherche-academique":
+    "/blog/rediger-revue-litterature",
+  "/la-soutenance-de-memoire-cles-pour-une-presentation-reussie": "/guide-soutenance",
+  "/sujet-de-these-comment-bien-le-choisir": "/blog/choisir-sujet-memoire",
+  // Rapports de stage → hub existant
+  "/quest-ce-quun-rapport-de-stage": "/rapport-de-stage",
+  "/rapport-de-stage-en-informatique": "/rapport-de-stage",
+  "/rapport-de-stage-infirmier-2": "/tfe-infirmier",
+  // VAE → hub VAE
+  "/vae-brevet-professionnel-coiffure": "/services/vae",
+  // Anciens slugs dupliqués WordPress (memoire-2 / memoires-2) → hub mémoire
+  "/memoire-2": "/services/memoire/france",
+  "/memoires-2": "/services/memoire/france",
 };
 
 /**
