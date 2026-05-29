@@ -241,6 +241,23 @@ export const REDIRECT_MAP = {
   "/comment-rediger-une-fiche-de-lecture-guide-complet": "/blog/rediger-fiche-de-lecture",
   "/la-page-de-garde-dun-memoire-de-fin-detudes-licence-master-2-bts":
     "/blog/page-de-garde-memoire",
+
+  // Anciennes pages WordPress qui rankaient (GSC "explorée non indexée") → articles équivalents
+  "/comment-conclusion-de-memoire": "/blog/rediger-conclusion-memoire",
+  "/comment-rediger-une-introduction-de-memoire-methode-complete-exemples-concrets":
+    "/blog/rediger-introduction-memoire",
+  "/revue-de-la-litterature": "/blog/rediger-revue-litterature",
+  "/la-page-de-garde-du-memoire-de-licence-master-bts": "/blog/page-de-garde-memoire",
+  "/la-problmatique-de-memoire": "/blog/formuler-problematique-memoire",
+  "/rediger-un-memoire-de-master": "/blog/redaction-memoire-master-2026-methodologie",
+  "/redaction-de-memoire-master": "/blog/redaction-memoire-master-2026-methodologie",
+  "/maitriser-le-stress-votre-guide-infaillible-pour-rediger-un-memoire-de-master-2-sans-encombre":
+    "/blog/gerer-stress-soutenance",
+  "/analyses-quantitatives": "/blog/methodologie-qualitative-quantitative-mixte",
+  "/etudes-qualitatives": "/blog/methodologie-qualitative-quantitative-mixte",
+  "/rapport-de-stage-de-licence": "/rapport-de-stage",
+  "/le-rapport-de-stage-tous-secteurs-dactivite": "/rapport-de-stage",
+  "/these-de-droit": "/blog/memoire-droit-methodologie",
 };
 
 /**
