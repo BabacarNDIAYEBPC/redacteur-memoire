@@ -90,6 +90,12 @@ uri = "file://seo-articles/images/article-12-cover.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "dsbrdi_wBKcyref0ZQR3x"
+uri = "file://seo-articles/images/article-13-cover.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "PA3ZynCaCCy-N0su1W8zP"
 uri = "file://attached_assets/WIKIPEDIA_BROUILLON.md"
