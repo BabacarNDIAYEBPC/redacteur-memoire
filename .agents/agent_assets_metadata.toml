@@ -96,6 +96,24 @@ uri = "file://seo-articles/images/article-13-cover.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "OYQvPJT2JQMjRpvjvsygo"
+uri = "file://attached_assets/generated_images/editorial_flat_lay_photograph_553a.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "vrlpZlo6CbYXe85CdyUxY"
+uri = "file://attached_assets/generated_images/editorial_flat_lay_photograph_4894.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "94hrkyeH8wZZFJFZDRQSh"
+uri = "file://attached_assets/generated_images/editorial_overhead_photograph_of_3b3f.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "PA3ZynCaCCy-N0su1W8zP"
 uri = "file://attached_assets/WIKIPEDIA_BROUILLON.md"
