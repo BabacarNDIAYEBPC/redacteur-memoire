@@ -258,6 +258,12 @@ export const REDIRECT_MAP = {
   "/rapport-de-stage-de-licence": "/rapport-de-stage",
   "/le-rapport-de-stage-tous-secteurs-dactivite": "/rapport-de-stage",
   "/these-de-droit": "/blog/memoire-droit-methodologie",
+
+  // Mots-clés porteurs (rédaction mémoire / payant / tarif / TFE) → pages services & tarifs
+  "/redaction-de-memoire-licence-et-master": "/services/memoire/france",
+  "/redaction-de-memoire-payant": "/services/memoire/france",
+  "/comment-ca-marche-la-redaction-de-memoire": "/services/memoire/france",
+  "/correction-de-these-tarif": "/tarifs",
 };
 
 /**
