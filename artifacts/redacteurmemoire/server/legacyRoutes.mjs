@@ -34,7 +34,7 @@ export const GONE_PATTERNS = [
   // gp, gf, yt, bl, pf, nc, re, sc, dz, rw, 2 + standalone "mn" (Mongolia)
   /^\/(fr|en|fr-2)(\/|$)/i,
   /^\/(fr|en)-(ch|ca|wf|be|lu|mu|mg|mq|mf|gp|gf|yt|bl|pf|nc|re|sc|dz|rw|us|gb)(\/|$)/i,
-  /^\/mn\//i,
+  /^\/mn(\/|$)/i,
 
   // Old WP system pages
   /^\/home\/?$/i,

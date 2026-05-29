@@ -170,17 +170,11 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Canonical redirect: strip trailing slash on non-root paths so we serve the
-  // canonical URL we baked into the prerendered HTML (no trailing slash).
-  if (urlPath.length > 1 && urlPath.endsWith("/")) {
-    const target = urlPath.replace(/\/+$/, "") + (url.search || "");
-    res.writeHead(308, { Location: target, "Cache-Control": "public, max-age=3600" });
-    res.end();
-    return;
-  }
-
   // Legacy WordPress URLs: 301 redirect known mappings, 410 Gone for spam/system URLs.
-  // Applied BEFORE file resolution so legacy patterns can't be masked by accidental files.
+  // Checked BEFORE the trailing-slash redirect so legacy/spam URLs return 410/301
+  // DIRECTLY instead of going through a 308 hop (308 → 410), which slows Google's
+  // deindexing. matchLegacy() normalizes trailing slashes internally, so both
+  // `/category/foo/` and `/category/foo` match the same rule.
   // Pass path + query so patterns can match `?p=NNN`, `?author=N`, and `/wa/chat?...`.
   const legacy = matchLegacy(urlPath + (url.search || ""));
   if (legacy?.type === "redirect") {
@@ -198,6 +192,15 @@ const server = http.createServer((req, res) => {
       "Cache-Control": "public, max-age=86400",
     });
     res.end("410 Gone — Cette page a été définitivement supprimée.");
+    return;
+  }
+
+  // Canonical redirect: strip trailing slash on non-root paths so we serve the
+  // canonical URL we baked into the prerendered HTML (no trailing slash).
+  if (urlPath.length > 1 && urlPath.endsWith("/")) {
+    const target = urlPath.replace(/\/+$/, "") + (url.search || "");
+    res.writeHead(308, { Location: target, "Cache-Control": "public, max-age=3600" });
+    res.end();
     return;
   }
 
