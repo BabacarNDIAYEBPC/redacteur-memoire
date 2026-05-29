@@ -72,6 +72,24 @@ uri = "file://seo-articles/images/article-9-cover.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "LSEDJFrCUbm4D7jS4wjxH"
+uri = "file://seo-articles/images/article-10-cover.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "nEZhyQpu8KPmhGdBpWY5R"
+uri = "file://seo-articles/images/article-11-cover.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "C-Tv-V_n3rX4h-7AyjCA8"
+uri = "file://seo-articles/images/article-12-cover.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "PA3ZynCaCCy-N0su1W8zP"
 uri = "file://attached_assets/WIKIPEDIA_BROUILLON.md"
