@@ -1,0 +1,99 @@
+{
+  "slug": "page-de-garde-memoire",
+  "title": "La page de garde d'un mémoire : modèle, normes et exemples (licence, master, BTS)",
+  "category": "Méthodologie",
+  "keywords": [
+    "page de garde mémoire",
+    "modèle page de garde mémoire",
+    "page de garde mémoire master",
+    "couverture de mémoire",
+    "exemple page de garde",
+    "première page mémoire"
+  ],
+  "imageUrl": "/blog/images/page-de-garde-memoire-cover.png",
+  "imageAlt": "La page de garde d'un mémoire : modèle, normes et exemples (licence, master, BTS)",
+  "publishDate": "29 mai 2026",
+  "publishDateISO": "2026-05-29",
+  "metaTitle": "La page de garde d'un mémoire : modèle, normes et exemple…",
+  "metaDescription": "Tout pour réussir la page de garde de votre mémoire : éléments obligatoires, mise en page, normes universitaires et modèle prêt à l'emploi pour licence, master et BTS.",
+  "excerpt": "Tout pour réussir la page de garde de votre mémoire : éléments obligatoires, mise en page, normes universitaires et modèle prêt à l'emploi pour licence, master et BTS.",
+  "readTime": "10 min de lecture",
+  "intro": "La page de garde, aussi appelée page de couverture ou page de titre, est la toute première page de votre mémoire. C'est elle que le jury voit en premier, avant même de lire une ligne de votre travail. Une page de garde négligée, mal alignée ou incomplète envoie d'emblée un signal de manque de rigueur. À l'inverse, une page de garde sobre, complète et bien mise en page installe immédiatement une impression de sérieux. Ce guide détaille tous les éléments à y faire figurer, les normes de présentation attendues, les variantes selon le niveau d'études, et vous propose un modèle prêt à reproduire.",
+  "sections": [
+    {
+      "h2": "À quoi sert la page de garde ?",
+      "paragraphs": [
+        "La page de garde remplit deux fonctions. D'une part, elle identifie le travail : titre, auteur, établissement, année, encadrant. D'autre part, elle donne le ton : sa sobriété et sa propreté reflètent le soin apporté à l'ensemble du mémoire. Ce n'est pas une page décorative ; c'est une carte d'identité officielle de votre travail, souvent normée par votre établissement.",
+        "Important : la page de garde n'est généralement pas numérotée, même si elle compte comme la première page du document. Vérifiez ce point dans les consignes de votre université."
+      ]
+    },
+    {
+      "h2": "Les éléments obligatoires d'une page de garde",
+      "paragraphs": [
+        "Une page de garde complète comporte, du haut vers le bas, les informations suivantes :",
+        "Certaines formations ajoutent un visuel ou une illustration en lien avec le sujet, mais en France la tradition académique reste sobre : la clarté prime sur l'esthétique."
+      ],
+      "bullets": [
+        "Le nom de l'établissement (université, école, institut) et éventuellement son logo officiel.",
+        "L'UFR, le département ou la filière concernés.",
+        "Le type de document : « Mémoire de master 2 », « Mémoire de fin d'études », « Rapport de stage »…",
+        "Le titre du mémoire, mis en valeur (taille de police supérieure, gras), accompagné le cas échéant d'un sous-titre.",
+        "Le nom et prénom de l'auteur (l'étudiant).",
+        "Le nom de l'encadrant ou directeur de mémoire, précédé de sa fonction (« Sous la direction de… »).",
+        "La discipline ou la mention du diplôme préparé.",
+        "L'année universitaire (par exemple : 2025-2026).",
+        "Le cas échéant, les membres du jury ou la date de soutenance."
+      ]
+    },
+    {
+      "h2": "Normes de mise en page",
+      "paragraphs": [
+        "La page de garde doit respecter une présentation soignée et équilibrée :",
+        "L'équilibre visuel compte autant que le contenu : aérez les blocs, évitez de tout entasser en haut de page."
+      ],
+      "bullets": [
+        "Police : la même que le reste du mémoire (Times New Roman 12, Arial 11 ou Calibri 11 sont les plus courantes), avec des tailles supérieures pour le titre.",
+        "Alignement : le plus souvent centré, avec une répartition aérée des blocs d'information (établissement en haut, titre au centre, auteur et année en bas).",
+        "Marges : identiques à celles du document (généralement 2,5 cm).",
+        "Couleur : noir uniquement, sauf pour un logo officiel.",
+        "Sobriété : pas d'effets graphiques superflus, pas de bordures fantaisistes."
+      ]
+    },
+    {
+      "h2": "Variantes selon le niveau d'études",
+      "paragraphs": [
+        "**Page de garde de mémoire de licence** — Pour une licence, la page de garde reste simple : établissement, intitulé du diplôme, titre du travail, nom de l'étudiant, encadrant et année universitaire suffisent.",
+        "**Page de garde de mémoire de master** — Au niveau master, on précise la mention et la spécialité, on mentionne systématiquement le directeur de mémoire, et l'on indique souvent la date de soutenance et la composition du jury.",
+        "**Page de garde de BTS ou de rapport de stage** — Pour un BTS ou un rapport de stage, ajoutez le nom de l'entreprise d'accueil, la période de stage et, le cas échéant, le nom du tuteur professionnel, en plus des informations académiques classiques."
+      ]
+    },
+    {
+      "h2": "Modèle de page de garde prêt à l'emploi",
+      "paragraphs": [
+        "Voici un agencement type, du haut vers le bas de la page :",
+        "Reproduisez ce schéma en respectant les consignes spécifiques de votre établissement, qui priment toujours sur les recommandations générales."
+      ],
+      "bullets": [
+        "En haut, centré : nom de l'université + UFR / département (et logo officiel si autorisé).",
+        "Un tiers sous le haut : la nature du document (« Mémoire de master 2 — mention … »).",
+        "Au centre, en gros caractères : le titre du mémoire, puis le sous-titre éventuel.",
+        "Sous le titre : « Présenté et soutenu par [Prénom NOM] ».",
+        "En dessous : « Sous la direction de [Titre Prénom NOM] ».",
+        "En bas de page, centré : l'année universitaire (ex. : 2025-2026) et, si demandé, la date de soutenance."
+      ]
+    },
+    {
+      "h2": "Les erreurs à éviter",
+      "bullets": [
+        "Oublier un élément obligatoire (encadrant, année, mention) : c'est l'erreur la plus pénalisante.",
+        "Surcharger la page d'images ou d'effets graphiques.",
+        "Numéroter la page de garde alors qu'elle ne doit pas l'être.",
+        "Utiliser une police fantaisiste différente du reste du mémoire.",
+        "Faire une faute dans le titre ou son propre nom : relisez attentivement, c'est la page la plus visible.",
+        "Ignorer le modèle imposé par l'établissement quand il existe."
+      ]
+    }
+  ],
+  "conclusion": "La page de garde ne se rédige pas, elle se compose avec soin. En y faisant figurer tous les éléments obligatoires, en respectant une mise en page sobre et équilibrée, et en suivant les consignes propres à votre établissement, vous offrez à votre mémoire une première page irréprochable. C'est un détail qui ne prend que quelques minutes, mais qui conditionne la première impression du jury — autant la réussir. Vous souhaitez un mémoire parfaitement mis en forme, de la page de garde à la bibliographie ? Notre équipe peut prendre en charge la rédaction et la mise en page complète de votre travail.",
+  "faqs": []
+}

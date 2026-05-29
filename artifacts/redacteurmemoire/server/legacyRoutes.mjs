@@ -235,6 +235,12 @@ export const REDIRECT_MAP = {
   // Anciens slugs dupliqués WordPress (memoire-2 / memoires-2) → hub mémoire
   "/memoire-2": "/services/memoire/france",
   "/memoires-2": "/services/memoire/france",
+
+  // Pages sans équivalent → nouveaux articles de blog recréés (récupération trafic)
+  "/comment-rediger-un-abstract-guide-pratique": "/blog/rediger-abstract-memoire",
+  "/comment-rediger-une-fiche-de-lecture-guide-complet": "/blog/rediger-fiche-de-lecture",
+  "/la-page-de-garde-dun-memoire-de-fin-detudes-licence-master-2-bts":
+    "/blog/page-de-garde-memoire",
 };
 
 /**
