@@ -161,3 +161,21 @@ id = "MTczb2CEfeOnSNlPYeiHv"
 uri = "file://seo-articles/images/article-2-library.png"
 type = "image"
 title = "Image 2B — Bibliothèque (illustration milieu article 2)"
+
+[[outputs]]
+id = "LRaf4g_R04rY8EODJdEiX"
+uri = "file://artifacts/redacteurmemoire/public/sitemap-static.xml"
+type = "unspecified"
+title = "Sitemap statique (80 URLs)"
+
+[[outputs]]
+id = "TnHBdwzGymAr2uYFIFX92"
+uri = "file://artifacts/redacteurmemoire/public/sitemap.xml"
+type = "unspecified"
+title = "Index sitemap général"
+
+[[outputs]]
+id = "GOnkbGALfDraqUbBSJm1i"
+uri = "file://artifacts/redacteurmemoire/public/sitemap-flat.xml"
+type = "unspecified"
+title = "Sitemap plat (6013 URLs)"
