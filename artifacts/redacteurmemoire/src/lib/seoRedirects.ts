@@ -27,6 +27,21 @@ export const SPA_KNOWN_ROUTES: Set<string> = new Set([
   "/rapport-de-stage",
   "/article-scientifique",
   "/vae",
+  // Guides expert (pages de fond) — doivent court-circuiter les PREFIX_PATTERNS
+  "/vae-educateur-specialise",
+  "/vae-moniteur-educateur",
+  "/vae-petite-enfance",
+  "/vae-aide-soignant",
+  "/memoire-fle",
+  "/tfe-infirmier-exemple",
+  "/tfe-infirmier-sujet",
+  "/tfe-infirmier-problematique",
+  "/tfe-infirmier-cadre-conceptuel",
+  "/tfe-infirmier-soutenance",
+  "/rapport-de-stage-3eme",
+  "/rapport-de-stage-bts",
+  "/rapport-de-stage-master",
+  "/rapport-de-stage-bac-pro",
 ]);
 
 // ---------------------------------------------------------------------------
@@ -53,7 +68,6 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/7373-2/": "/",
 
   // --- Services mémoire (page service générique) ---
-  "/memoire-fle/": "/services/memoire",
   "/memoire-en-econometrie/": "/services/memoire",
   "/memoire-informatique/": "/services/memoire",
   "/memoire-de-geographie/": "/services/memoire",

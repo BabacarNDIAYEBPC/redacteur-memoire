@@ -140,7 +140,7 @@ export const REDIRECT_MAP = {
   "/livret-2-vae-cap-petite-enfance": "/services/vae",
   "/livret-2-vae-educateur-specialise": "/services/vae",
   "/le-livret-1-vae-educateur-specialise": "/services/vae",
-  "/vae-educateur-specialise": "/services/vae",
+  // Note: /vae-educateur-specialise est désormais une page guide (GuideExpertTemplate)
   "/vae-bac-pro-commerce": "/services/vae",
   "/vae-gestion-administration-bac-pro": "/services/vae",
   "/vae-gestion-de-la-pme-bts": "/services/vae",
@@ -153,7 +153,7 @@ export const REDIRECT_MAP = {
 
   // Rapports de stage
   "/rapport-de-stage-12": "/services/memoire/france",
-  "/rapport-de-stage-bts": "/services/memoire/france",
+  // Note: /rapport-de-stage-bts est désormais une page guide (GuideExpertTemplate)
   "/rapport-de-stage-bts-quest-ce-que-cest": "/services/memoire/france",
   "/rapport-de-stage-en-sciences-sociales": "/services/memoire/france",
   "/rapport-de-stage-en-psychologie": "/services/memoire/france",

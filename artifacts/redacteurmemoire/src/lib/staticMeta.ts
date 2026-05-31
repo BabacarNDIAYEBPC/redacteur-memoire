@@ -483,4 +483,62 @@ export const STATIC_META: Record<string, RouteMeta> = {
     title: "Éviter le plagiat dans votre mémoire : guide pratique",
     description: "Comment éviter le plagiat involontaire : paraphrase, citation, gestion des sources. Tests Compilatio et Turnitin expliqués.",
   },
+
+  // Guides expert (pages de fond — composants GuideExpertTemplate, pas de JSON)
+  "/vae-educateur-specialise": {
+    title: "VAE Éducateur Spécialisé (DEES) : livret 2 et méthode | Rédacteur Mémoire",
+    description: "VAE Éducateur Spécialisé (DEES) : recevabilité du livret 1, rédaction du livret 2, choix des situations, domaines de compétences (DC) et entretien avec le jury.",
+  },
+  "/vae-moniteur-educateur": {
+    title: "VAE Moniteur Éducateur (DEME) : réussir le livret 2 | Rédacteur Mémoire",
+    description: "VAE Moniteur Éducateur (DEME) : fonctions du ME, recevabilité, choix des situations professionnelles, blocs de compétences et préparation de l'entretien avec le jury.",
+  },
+  "/vae-petite-enfance": {
+    title: "VAE Petite Enfance : CAP AEPE, EJE et auxiliaire | Rédacteur Mémoire",
+    description: "VAE petite enfance : CAP AEPE, diplôme d'EJE et auxiliaire de puériculture. Recevabilité, preuves d'expérience, rédaction du livret 2 et préparation de l'entretien.",
+  },
+  "/vae-aide-soignant": {
+    title: "VAE Aide-Soignant (DEAS) : livret 2 et blocs | Rédacteur Mémoire",
+    description: "VAE Aide-Soignant (DEAS) : réforme par blocs de compétences, recevabilité, situations de soins, posture professionnelle, rédaction du livret 2 et entretien avec le jury.",
+  },
+  "/memoire-fle": {
+    title: "Mémoire FLE : méthodologie, problématique, exemples | Rédacteur Mémoire",
+    description: "Mémoire de Master FLE : choisir un terrain, formuler une problématique, construire le cadre théorique en didactique des langues, recueillir et analyser les données.",
+  },
+  "/tfe-infirmier-exemple": {
+    title: "Exemple de TFE infirmier : structure commentée | Rédacteur Mémoire",
+    description: "Exemple de TFE infirmier expliqué partie par partie : situation d'appel, question de départ, cadre conceptuel, méthode et analyse. Trame commentée et bonnes pratiques.",
+  },
+  "/tfe-infirmier-sujet": {
+    title: "Sujet de TFE infirmier : idées et comment choisir | Rédacteur Mémoire",
+    description: "Trouver un sujet de TFE infirmier : familles de thèmes (douleur, fin de vie, urgences, relation soignant-soigné), critères de choix et test de faisabilité.",
+  },
+  "/tfe-infirmier-problematique": {
+    title: "Problématique TFE infirmier : méthode complète | Rédacteur Mémoire",
+    description: "Construire la problématique d'un TFE infirmier : de la situation d'appel à la question de recherche, méthode de l'entonnoir, question de départ et hypothèse.",
+  },
+  "/tfe-infirmier-cadre-conceptuel": {
+    title: "Cadre conceptuel TFE infirmier : concepts et théories | Rédacteur Mémoire",
+    description: "Construire le cadre conceptuel d'un TFE infirmier : concepts (caring, relation d'aide, douleur), théoriciens (Watson, Hesbeen) et articulation concepts/terrain.",
+  },
+  "/tfe-infirmier-soutenance": {
+    title: "Soutenance TFE infirmier : oral, jury et questions | Rédacteur Mémoire",
+    description: "Réussir la soutenance de son TFE infirmier : déroulé de l'oral, durée, support de présentation, posture, questions types du jury et barème d'évaluation.",
+  },
+  "/rapport-de-stage-3eme": {
+    title: "Rapport de stage 3ème : structure et exemple | Rédacteur Mémoire",
+    description: "Rapport de stage de 3ème : structure attendue, présentation de l'entreprise, métier observé, exemple de plan et conseils concrets pour réussir votre stage d'observation.",
+  },
+  "/rapport-de-stage-bts": {
+    title: "Rapport de stage BTS : méthodologie et attendus | Rédacteur Mémoire",
+    description: "Rapport de stage BTS : structure attendue, analyse des missions, lien avec le référentiel, préparation de l'épreuve orale et erreurs à éviter. Méthode complète et exemples.",
+  },
+  "/rapport-de-stage-master": {
+    title: "Rapport de stage Master : analyse réflexive | Rédacteur Mémoire",
+    description: "Rapport de stage Master : passer du descriptif à l'analyse réflexive, construire une problématique professionnelle, articuler théorie et pratique. Méthode pour M1 et M2.",
+  },
+  "/rapport-de-stage-bac-pro": {
+    title: "Rapport de stage Bac Pro : PFMP et structure | Rédacteur Mémoire",
+    description: "Rapport de stage Bac Pro : comprendre la PFMP, décrire les activités professionnelles, mobiliser les compétences du référentiel et réussir l'oral. Méthode et exemple de plan.",
+  },
 };

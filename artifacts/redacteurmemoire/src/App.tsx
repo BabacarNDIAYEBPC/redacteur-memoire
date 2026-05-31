@@ -64,6 +64,22 @@ import { ServiceLocationPage } from "./pages/seo/ServiceLocationPage";
 import { RubricPage } from "./pages/seo/RubricPage";
 import { ServiceHubPage } from "./pages/seo/ServiceHubPage";
 
+// Guides experts (pages de fond éditoriales)
+import { VaeEducateurSpecialise } from "./pages/guides/VaeEducateurSpecialise";
+import { VaeMoniteurEducateur } from "./pages/guides/VaeMoniteurEducateur";
+import { VaePetiteEnfance } from "./pages/guides/VaePetiteEnfance";
+import { VaeAideSoignant } from "./pages/guides/VaeAideSoignant";
+import { MemoireFLE } from "./pages/guides/MemoireFLE";
+import { TfeInfirmierExemple } from "./pages/guides/TfeInfirmierExemple";
+import { TfeInfirmierSujet } from "./pages/guides/TfeInfirmierSujet";
+import { TfeInfirmierProblematique } from "./pages/guides/TfeInfirmierProblematique";
+import { TfeInfirmierCadreConceptuel } from "./pages/guides/TfeInfirmierCadreConceptuel";
+import { TfeInfirmierSoutenance } from "./pages/guides/TfeInfirmierSoutenance";
+import { RapportStage3eme } from "./pages/guides/RapportStage3eme";
+import { RapportStageBTS } from "./pages/guides/RapportStageBTS";
+import { RapportStageMaster } from "./pages/guides/RapportStageMaster";
+import { RapportStageBacPro } from "./pages/guides/RapportStageBacPro";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -117,6 +133,22 @@ function Router() {
       <Route path="/powerpoint-soutenance" component={PowerpointSoutenance} />
       <Route path="/pitch-soutenance" component={PitchSoutenance} />
       <Route path="/coaching-soutenance" component={CoachingSoutenance} />
+      {/* Guides experts — pages de fond (architecture éditoriale) */}
+      <Route path="/vae-educateur-specialise" component={VaeEducateurSpecialise} />
+      <Route path="/vae-moniteur-educateur" component={VaeMoniteurEducateur} />
+      <Route path="/vae-petite-enfance" component={VaePetiteEnfance} />
+      <Route path="/vae-aide-soignant" component={VaeAideSoignant} />
+      <Route path="/memoire-fle" component={MemoireFLE} />
+      <Route path="/tfe-infirmier-exemple" component={TfeInfirmierExemple} />
+      <Route path="/tfe-infirmier-sujet" component={TfeInfirmierSujet} />
+      <Route path="/tfe-infirmier-problematique" component={TfeInfirmierProblematique} />
+      <Route path="/tfe-infirmier-cadre-conceptuel" component={TfeInfirmierCadreConceptuel} />
+      <Route path="/tfe-infirmier-soutenance" component={TfeInfirmierSoutenance} />
+      <Route path="/rapport-de-stage-3eme" component={RapportStage3eme} />
+      <Route path="/rapport-de-stage-bts" component={RapportStageBTS} />
+      <Route path="/rapport-de-stage-master" component={RapportStageMaster} />
+      <Route path="/rapport-de-stage-bac-pro" component={RapportStageBacPro} />
+
       <Route path="/mentions-legales" component={MentionsLegales} />
       <Route path="/cgv" component={CGV} />
       <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />

@@ -30,6 +30,12 @@ const STATIC_ROUTES = [
   "/coaching-soutenance", "/mentions-legales", "/cgv", "/politique-de-confidentialite",
   // Pillar guides (priorité 0.9 dans sitemap-static.xml — voir gestion manuelle)
   "/guide-memoire-master", "/guide-tfe-infirmier", "/guide-vae", "/guide-soutenance", "/guide-these-doctorat",
+  // Guides experts — pages de fond éditoriales (VAE, TFE infirmier, rapport de stage)
+  "/vae-educateur-specialise", "/vae-moniteur-educateur", "/vae-petite-enfance",
+  "/vae-aide-soignant", "/memoire-fle",
+  "/tfe-infirmier-exemple", "/tfe-infirmier-sujet", "/tfe-infirmier-problematique",
+  "/tfe-infirmier-cadre-conceptuel", "/tfe-infirmier-soutenance",
+  "/rapport-de-stage-3eme", "/rapport-de-stage-bts", "/rapport-de-stage-master", "/rapport-de-stage-bac-pro",
   // Données originales (E-E-A-T pour moteurs IA)
   "/statistiques-redaction-memoire",
 ];
