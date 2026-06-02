@@ -271,6 +271,18 @@ export const REDIRECT_MAP = {
   "/rapport-de-stage-fle": "/rapport-de-stage",
   "/conditions-dutilisation": "/cgv",
   "/memoire-de-philosophie": "/services/memoire",
+
+  // Redirects 301 legacy GSC 404 (2026-06-02) — batch 2
+  "/memoire-en-econometrie": "/services/memoire",
+  "/memoire-informatique": "/services/memoire",
+  "/these-en-anglais": "/services/these",
+  "/these-en-pharmacie": "/services/these",
+  "/vae-negociation-et-digitalisation-de-la-relation-client-bts": "/vae",
+  "/vae-assistant-de-manager-bts": "/services/vae",
+  "/dissertation-en-sciences-sociales": "/services/memoire",
+  "/discours": "/services/memoire",
+  "/etudes-de-cas-en-philosophie": "/services/memoire",
+  "/redaction-de-these": "/services/these",
 };
 
 /**
