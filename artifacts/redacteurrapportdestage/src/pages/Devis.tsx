@@ -3,10 +3,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
-import { Send, Phone, Mail, Check, GraduationCap, Clock, FileText } from "lucide-react";
+import { Send, Phone, Mail } from "lucide-react";
 
 const devisSchema = z.object({
-  name: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
+  firstName: z.string().min(2, "Le prénom doit contenir au moins 2 caractères"),
+  lastName: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
   email: z.string().email("Email invalide"),
   phone: z.string().min(6, "Le téléphone est obligatoire"),
   niveau: z.string().min(1, "Sélectionnez un niveau"),
@@ -40,7 +41,7 @@ export function Devis() {
     setIsSending(true);
     try {
       const fullData = {
-        name: data.name,
+        name: `${data.firstName} ${data.lastName}`,
         email: data.email,
         phone: data.phone,
         niveau: data.niveau,
@@ -107,12 +108,13 @@ export function Devis() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="text-xs font-semibold uppercase tracking-wide text-text-muted">Prénom *</label>
-                    <input {...register("name")} className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm ${errors.name ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary`} placeholder="Jean" />
-                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
+                    <input {...register("firstName")} className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm ${errors.firstName ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary`} placeholder="Jean" />
+                    {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName.message}</p>}
                   </div>
                   <div>
                     <label className="text-xs font-semibold uppercase tracking-wide text-text-muted">Nom *</label>
-                    <input className="w-full px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-secondary" placeholder="Dupont" />
+                    <input {...register("lastName")} className={`w-full px-3 py-2.5 rounded-xl bg-white border text-sm ${errors.lastName ? 'border-red-500' : 'border-gray-200'} focus:outline-none focus:border-secondary`} placeholder="Dupont" />
+                    {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName.message}</p>}
                   </div>
                 </div>
 

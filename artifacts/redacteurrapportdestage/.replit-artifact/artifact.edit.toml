@@ -10,15 +10,15 @@ name = "react-vite"
 version = "1.0.0"
 
 [[services]]
-localPort = 0
+localPort = 3001
 name = "web"
 paths = ["/redacteurrapportdestage/"]
 
 [services.development]
-run = "pnpm --filter @workspace/redacteurrapportdestage run dev"
+run = "PORT=3001 BASE_PATH=/redacteurrapportdestage/ pnpm --filter @workspace/redacteurrapportdestage run dev"
 
 [services.env]
-PORT = "0"
+PORT = "3001"
 BASE_PATH = "/redacteurrapportdestage/"
 
 [services.production]

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, FileText, Pen, Shield, Clock, Award, BookOpen, Phone, Mail, Send, GraduationCap } from "lucide-react";
+import { ArrowRight, Check, FileText, Pen, Shield, Clock, Award, BookOpen, Phone, Send, GraduationCap } from "lucide-react";
 
 export function Home() {
   useEffect(() => {
@@ -31,17 +31,13 @@ export function Home() {
                 Rapport de stage BTS, Licence, Master ou Doctorat — confiez la rédaction à des professionnels de l'académique. Confidentialité, délais courts et qualité garantie.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/devis">
-                  <a className="inline-flex items-center gap-2 px-8 py-4 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors shadow-lg">
-                    <Send className="w-5 h-5" />
-                    Demander un devis
-                  </a>
+                <Link href="/devis" className="inline-flex items-center gap-2 px-8 py-4 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors shadow-lg">
+                  <Send className="w-5 h-5" />
+                  Demander un devis
                 </Link>
-                <Link href="/services">
-                  <a className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">
-                    Voir nos services
-                    <ArrowRight className="w-5 h-5" />
-                  </a>
+                <Link href="/services" className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">
+                  Voir nos services
+                  <ArrowRight className="w-5 h-5" />
                 </Link>
               </div>
               <div className="flex flex-wrap gap-6 mt-8 text-sm text-white/60">
@@ -122,11 +118,9 @@ export function Home() {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">Prêt à déléguer votre rapport de stage ?</h2>
           <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">Demandez un devis gratuit et personnalisé. Réponse sous 24h par email ou téléphone.</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/devis">
-              <a className="inline-flex items-center gap-2 px-8 py-4 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors">
-                <Send className="w-5 h-5" />
-                Devis gratuit
-              </a>
+            <Link href="/devis" className="inline-flex items-center gap-2 px-8 py-4 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors">
+              <Send className="w-5 h-5" />
+              Devis gratuit
             </Link>
             <a href="tel:+33661956495" className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">
               <Phone className="w-5 h-5" />
@@ -157,11 +151,9 @@ export function Home() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/faq">
-              <a className="inline-flex items-center gap-2 text-secondary font-semibold hover:text-secondary-light transition-colors">
-                Voir toutes les questions
-                <ArrowRight className="w-4 h-4" />
-              </a>
+            <Link href="/faq" className="inline-flex items-center gap-2 text-secondary font-semibold hover:text-secondary-light transition-colors">
+              Voir toutes les questions
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

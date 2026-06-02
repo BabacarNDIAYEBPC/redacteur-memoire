@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/redacteurrapportdestage/"
+title = "Rédacteur Rapport de Stage"
+version = "1.0.0"
+id = "artifacts/redacteurrapportdestage"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 3001
+name = "web"
+paths = ["/redacteurrapportdestage/"]
+
+[services.development]
+run = "PORT=3001 BASE_PATH=/redacteurrapportdestage/ pnpm --filter @workspace/redacteurrapportdestage run dev"
+
+[services.env]
+PORT = "3001"
+BASE_PATH = "/redacteurrapportdestage/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/redacteurrapportdestage", "run", "build"]
+run = ["pnpm", "--filter", "@workspace/redacteurrapportdestage", "run", "serve"]
+

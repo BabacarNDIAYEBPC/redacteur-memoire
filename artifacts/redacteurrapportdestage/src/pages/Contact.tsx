@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, Send, WhatsApp } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { Link } from "wouter";
 
 export function Contact() {
@@ -77,11 +77,9 @@ export function Contact() {
               <div className="bg-primary rounded-2xl p-8 text-white sticky top-24">
                 <h3 className="font-display font-bold text-2xl mb-4 text-secondary">Besoin d'un devis ?</h3>
                 <p className="text-white/80 text-sm mb-6">Demandez un devis gratuit et personnalisé. Réponse sous 24h.</p>
-                <Link href="/devis">
-                  <a className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors w-full justify-center">
-                    <Send className="w-4 h-4" />
-                    Devis gratuit
-                  </a>
+                <Link href="/devis" className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors w-full justify-center">
+                  <Send className="w-4 h-4" />
+                  Devis gratuit
                 </Link>
               </div>
             </motion.div>

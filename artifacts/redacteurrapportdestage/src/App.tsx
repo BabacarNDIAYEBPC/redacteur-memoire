@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Link, Router as WouterRouter } from "wouter";
 import { Home } from "./pages/Home";
 import { Layout } from "./components/Layout";
 
@@ -35,6 +35,17 @@ function App() {
             <Route path="/cgv" component={CGV} />
             <Route path="/mentions-legales" component={MentionsLegales} />
             <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
+            <Route path="/:rest*">
+              <div className="min-h-screen flex items-center justify-center bg-background">
+                <div className="text-center">
+                  <h1 className="font-display text-6xl font-bold text-primary mb-4">404</h1>
+                  <p className="text-text-muted mb-6">Cette page n'existe pas.</p>
+                  <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors">
+                    Retour à l'accueil
+                  </Link>
+                </div>
+              </div>
+            </Route>
           </Switch>
         </Suspense>
       </Layout>

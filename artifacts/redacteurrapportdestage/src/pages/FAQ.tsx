@@ -46,13 +46,15 @@ export function FAQ() {
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                  aria-expanded={openIndex === i}
+                  aria-controls={`faq-answer-${i}`}
                   className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
                 >
                   <span className="font-display font-bold text-primary pr-4">{faq.q}</span>
                   <ChevronDown className={`w-5 h-5 text-secondary flex-shrink-0 transition-transform ${openIndex === i ? "rotate-180" : ""}`} />
                 </button>
                 {openIndex === i && (
-                  <div className="px-5 pb-5 text-text-muted text-sm leading-relaxed">
+                  <div id={`faq-answer-${i}`} className="px-5 pb-5 text-text-muted text-sm leading-relaxed">
                     {faq.a}
                   </div>
                 )}
@@ -62,11 +64,9 @@ export function FAQ() {
 
           <div className="mt-12 text-center">
             <p className="text-text-muted mb-4">Vous ne trouvez pas votre réponse ?</p>
-            <Link href="/contact">
-              <a className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors">
-                <Send className="w-4 h-4" />
-                Contactez-nous
-              </a>
+            <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-light transition-colors">
+              <Send className="w-4 h-4" />
+              Contactez-nous
             </Link>
           </div>
         </div>
