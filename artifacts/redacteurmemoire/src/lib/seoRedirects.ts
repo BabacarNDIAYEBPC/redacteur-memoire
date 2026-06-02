@@ -301,7 +301,7 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/en/services/capstone-project/united-kingdom/cambridge/": "/en",
 
   // --- Synthèse, dissertation, étude de cas (pas de service dédié) ---
-  "/synthese-de-texte/": "/services/memoire",
+  "/synthese-de-texte/": "/services/memoire/france",
   "/synthese-de-documents/": "/services/memoire",
   "/synthese-en-histoire/": "/services/memoire",
   "/synthese-de-tpe/": "/services/memoire",
@@ -478,13 +478,18 @@ function resolveStatic(path: string): Decision {
   }
 
   // Old WP blog pagination: /blog/page/14/, /blog/page/3/?amp=1
-  if (/^\/blog\/page\/\d+\/?$/.test(path)) {
+  if (/^\/blog\/page\/\d+/.test(path)) {
     return { status: 301, target: "/blog" };
   }
 
   // WP chat URLs
   if (/^\/(fr-[a-z]+|mn)?\/?wa\/chat-/.test(path)) {
     return { status: 301, target: "/contact" };
+  }
+
+  // WP embed URLs (/la-problematique-de-memoire/embed/) → 410
+  if (/\/embed\/$/.test(path)) {
+    return { status: 410 };
   }
 
   // Tag / category WP taxonomy pages → plan du site
