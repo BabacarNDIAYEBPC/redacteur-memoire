@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { Home } from "./pages/Home";
 import { Layout } from "./components/Layout";
 
@@ -22,22 +22,23 @@ function PageLoader() {
 
 function App() {
   return (
-    <Layout>
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/devis" element={<Devis />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/a-propos" element={<APropos />} />
-          <Route path="/cgv" element={<CGV />} />
-          <Route path="/mentions-legales" element={<MentionsLegales />} />
-          <Route path="/politique-de-confidentialite" element={<PolitiqueConfidentialite />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Suspense>
-    </Layout>
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+      <Layout>
+        <Suspense fallback={<PageLoader />}>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/services" component={Services} />
+            <Route path="/devis" component={Devis} />
+            <Route path="/contact" component={Contact} />
+            <Route path="/faq" component={FAQ} />
+            <Route path="/a-propos" component={APropos} />
+            <Route path="/cgv" component={CGV} />
+            <Route path="/mentions-legales" component={MentionsLegales} />
+            <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
+          </Switch>
+        </Suspense>
+      </Layout>
+    </WouterRouter>
   );
 }
 

@@ -30,6 +30,10 @@ args = "SEO Generator"
 task = "workflow.run"
 args = "Blog Generator"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "artifacts/redacteurrapportdestage: web"
+
 [[workflows.workflow]]
 name = "SEO Generator"
 author = "agent"
@@ -51,6 +55,18 @@ args = "cd artifacts/redacteurmemoire && exec node_modules/.bin/tsx scripts/gene
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow]]
+name = "artifacts/redacteurrapportdestage: web"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @workspace/redacteurrapportdestage run dev"
+waitForPort = 3001
+
+[workflows.workflow.metadata]
+outputType = "webview"
 
 [agent]
 stack = "PNPM_WORKSPACE"
