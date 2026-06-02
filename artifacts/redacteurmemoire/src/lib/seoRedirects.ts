@@ -292,16 +292,6 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/rapport-de-stage-fle/": "/rapport-de-stage",
   "/conditions-dutilisation/": "/cgv",
   "/memoire-de-philosophie/": "/services/memoire",
-  "/memoire-en-econometrie/": "/services/memoire",
-  "/memoire-informatique/": "/services/memoire",
-  "/these-en-anglais/": "/services/these",
-  "/these-en-pharmacie/": "/services/these",
-  "/vae-negociation-et-digitalisation-de-la-relation-client-bts/": "/vae",
-  "/vae-assistant-de-manager-bts/": "/vae",
-  "/dissertation-en-sciences-sociales/": "/services/memoire",
-  "/discours/": "/services/memoire",
-  "/etudes-de-cas-en-philosophie/": "/services/memoire",
-  "/redaction-de-these/": "/services/these",
 
   // --- Synthèse, dissertation, étude de cas (pas de service dédié) ---
   "/synthese-de-texte/": "/services/memoire",
