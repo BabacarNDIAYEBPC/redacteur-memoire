@@ -286,6 +286,13 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/lapport-du-compte-rendu-dans-le-management/": "/memoire-management",
   "/qui-est-en-charge-de-la-redaction-dun-compte-rendu/": "/services/memoire",
 
+  // --- Anciennes pages manquantes du rapport 404 Google Search Console ---
+  "/comment-elaborer-le-guide-dentretien/": "/blog/entretien-semi-directif-memoire",
+  "/la-problematique-de-memoire/": "/blog/formuler-problematique-memoire",
+  "/rapport-de-stage-fle/": "/rapport-de-stage",
+  "/conditions-dutilisation/": "/cgv",
+  "/memoire-de-philosophie/": "/services/memoire",
+
   // --- Synthèse, dissertation, étude de cas (pas de service dédié) ---
   "/synthese-de-texte/": "/services/memoire",
   "/synthese-de-documents/": "/services/memoire",

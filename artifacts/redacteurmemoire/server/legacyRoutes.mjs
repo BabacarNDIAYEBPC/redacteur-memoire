@@ -264,6 +264,13 @@ export const REDIRECT_MAP = {
   "/redaction-de-memoire-payant": "/services/memoire/france",
   "/comment-ca-marche-la-redaction-de-memoire": "/services/memoire/france",
   "/correction-de-these-tarif": "/tarifs",
+
+  // Redirects 301 legacy GSC 404 (2026-06-02)
+  "/comment-elaborer-le-guide-dentretien": "/blog/entretien-semi-directif-memoire",
+  "/la-problematique-de-memoire": "/blog/formuler-problematique-memoire",
+  "/rapport-de-stage-fle": "/rapport-de-stage",
+  "/conditions-dutilisation": "/cgv",
+  "/memoire-de-philosophie": "/services/memoire",
 };
 
 /**

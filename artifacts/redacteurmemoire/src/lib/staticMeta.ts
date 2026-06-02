@@ -484,61 +484,227 @@ export const STATIC_META: Record<string, RouteMeta> = {
     description: "Comment éviter le plagiat involontaire : paraphrase, citation, gestion des sources. Tests Compilatio et Turnitin expliqués.",
   },
 
-  // Guides expert (pages de fond — composants GuideExpertTemplate, pas de JSON)
   "/vae-educateur-specialise": {
-    title: "VAE Éducateur Spécialisé (DEES) : livret 2 et méthode | Rédacteur Mémoire",
-    description: "VAE Éducateur Spécialisé (DEES) : recevabilité du livret 1, rédaction du livret 2, choix des situations, domaines de compétences (DC) et entretien avec le jury.",
-  },
+      title: "VAE Éducateur Spécialisé (DEES) : livret 2, méthode et exemples | Rédacteur Mémoire",
+      description: "La VAE du Diplôme d'État d'Éducateur Spécialisé permet de valider trois années d'expérience auprès de publics fragilisés. Ce guide détaille la recevabilité, la rédaction du livret 2 et l'entretien avec le jury.",
+      h1: "VAE Éducateur Spécialisé (DEES) : livret 2, méthode et exemples",
+      intro: [
+        "La VAE du Diplôme d'État d'Éducateur Spécialisé permet de valider trois années d'expérience auprès de publics fragilisés. Ce guide détaille la recevabilité, la rédaction du livret 2 et l'entretien avec le jury.",
+      ],
+      faqs: [
+        { q: "Combien de temps faut-il pour faire une VAE d'éducateur spécialisé ?", a: "En moyenne, comptez entre douze et dix-huit mois entre la recevabilité et le passage devant le jury, dont six mois à un an pour rédiger le livret 2 en parallèle d'une activité professionnelle." },
+      { q: "Quelle expérience est exigée pour la recevabilité ?", a: "Il faut justifier d'au moins un an d'expérience (1607 heures), salariée, non salariée ou bénévole, en rapport direct avec les activités d'un éducateur spécialisé." },
+      { q: "Combien de situations professionnelles décrire dans le livret 2 ?", a: "Il n'existe pas de nombre figé, mais on retient généralement quelques situations significatives (souvent trois à cinq) permettant de couvrir l'ensemble des domaines de compétences." },
+      { q: "Que se passe-t-il en cas de validation partielle ?", a: "Vous conservez le bénéfice des domaines de compétences validés et disposez d'un délai pour compléter les domaines manquants, par une nouvelle expérience ou un complément de formation." },
+      { q: "Peut-on se faire aider pour rédiger le livret 2 ?", a: "Oui, l'accompagnement est même recommandé. Un accompagnateur ou un rédacteur vous aide à structurer et formuler votre expérience, à condition de respecter fidèlement votre vécu professionnel." }
+      ],
+    },
+
   "/vae-moniteur-educateur": {
-    title: "VAE Moniteur Éducateur (DEME) : réussir le livret 2 | Rédacteur Mémoire",
-    description: "VAE Moniteur Éducateur (DEME) : fonctions du ME, recevabilité, choix des situations professionnelles, blocs de compétences et préparation de l'entretien avec le jury.",
-  },
+      title: "VAE Moniteur Éducateur (DEME) : réussir son livret 2 | Rédacteur Mémoire",
+      description: "La VAE du Diplôme d'État de Moniteur Éducateur valorise une expérience d'accompagnement au quotidien. Ce guide explique les fonctions du ME, la rédaction du livret 2 et l'entretien.",
+      h1: "VAE Moniteur Éducateur (DEME) : réussir son livret 2",
+      intro: [
+        "La VAE du Diplôme d'État de Moniteur Éducateur valorise une expérience d'accompagnement au quotidien. Ce guide explique les fonctions du ME, la rédaction du livret 2 et l'entretien.",
+      ],
+      faqs: [
+        { q: "Quelle est la différence entre la VAE de ME et celle d'éducateur spécialisé ?", a: "Le DEME (niveau 4) est centré sur l'accompagnement au quotidien et la participation au projet, tandis que le DEES (niveau 6) met l'accent sur la conception et la conduite de projets éducatifs." },
+      { q: "Combien d'heures d'expérience faut-il pour être recevable ?", a: "Il faut justifier d'au moins un an d'expérience, soit 1607 heures, en rapport direct avec les fonctions de moniteur éducateur, salariées, non salariées ou bénévoles." },
+      { q: "Combien de situations décrire dans le livret 2 du DEME ?", a: "Il n'y a pas de nombre figé, mais quelques situations significatives (souvent trois à cinq) suffisent si elles permettent de couvrir l'ensemble des domaines de compétences." },
+      { q: "Que faire en cas de validation partielle ?", a: "Vous conservez les domaines de compétences validés et disposez d'un délai pour compléter ceux qui manquent, par une nouvelle expérience ou un complément de formation." },
+      { q: "Peut-on être accompagné pour rédiger le livret 2 ?", a: "Oui. Un accompagnement aide à structurer et formuler votre expérience. Il doit toujours rester fidèle à votre vécu réel, car le jury vérifie que vous êtes bien l'auteur du dossier." }
+      ],
+    },
+
   "/vae-petite-enfance": {
-    title: "VAE Petite Enfance : CAP AEPE, EJE et auxiliaire | Rédacteur Mémoire",
-    description: "VAE petite enfance : CAP AEPE, diplôme d'EJE et auxiliaire de puériculture. Recevabilité, preuves d'expérience, rédaction du livret 2 et préparation de l'entretien.",
-  },
+      title: "VAE Petite Enfance : CAP AEPE, EJE et auxiliaire de puériculture | Rédacteur Mémoire",
+      description: "Plusieurs diplômes de la petite enfance sont accessibles par la VAE. Ce guide compare le CAP AEPE, le DEEJE et le diplôme d'auxiliaire de puériculture, et détaille la rédaction du livret 2.",
+      h1: "VAE Petite Enfance : CAP AEPE, EJE et auxiliaire de puériculture",
+      intro: [
+        "Plusieurs diplômes de la petite enfance sont accessibles par la VAE. Ce guide compare le CAP AEPE, le DEEJE et le diplôme d'auxiliaire de puériculture, et détaille la rédaction du livret 2.",
+      ],
+      faqs: [
+        { q: "Quel diplôme petite enfance choisir en VAE ?", a: "Le CAP AEPE convient aux fonctions d'accueil et de soin du quotidien, le DEEJE aux fonctions d'encadrement et de conception de projet, et le DEAP aux missions soignantes auprès du jeune enfant. Le choix dépend de votre expérience réelle." },
+      { q: "L'expérience de garde à domicile compte-t-elle pour la VAE ?", a: "Oui, la garde d'enfants à domicile ou l'activité d'assistante maternelle agréée peut être prise en compte, à condition de fournir des justificatifs (attestations d'emploi, agrément, bulletins)." },
+      { q: "Faut-il passer les épreuves générales du CAP AEPE ?", a: "La VAE valide la partie professionnelle. Les unités d'enseignement général peuvent être exigées selon votre situation, sauf dispense au titre d'un diplôme déjà obtenu. Vérifiez ce point dès le départ." },
+      { q: "Combien de temps prend une VAE petite enfance ?", a: "Comptez en moyenne douze à dix-huit mois entre la recevabilité et le jury, dont plusieurs mois pour rédiger le livret 2 en parallèle d'une activité professionnelle." },
+      { q: "Peut-on se faire aider pour le livret 2 ?", a: "Oui, un accompagnement aide à structurer et formuler votre expérience. Il doit rester fidèle à votre vécu, car le jury vérifie en entretien que vous êtes l'auteur du dossier." }
+      ],
+    },
+
   "/vae-aide-soignant": {
-    title: "VAE Aide-Soignant (DEAS) : livret 2 et blocs | Rédacteur Mémoire",
-    description: "VAE Aide-Soignant (DEAS) : réforme par blocs de compétences, recevabilité, situations de soins, posture professionnelle, rédaction du livret 2 et entretien avec le jury.",
-  },
+      title: "VAE Aide-Soignant (DEAS) : livret 2 et blocs de compétences | Rédacteur Mémoire",
+      description: "La VAE du Diplôme d'État d'Aide-Soignant permet de valider une expérience de soins. Ce guide détaille la réforme par blocs, les situations à décrire et la rédaction du livret 2.",
+      h1: "VAE Aide-Soignant (DEAS) : livret 2 et blocs de compétences",
+      intro: [
+        "La VAE du Diplôme d'État d'Aide-Soignant permet de valider une expérience de soins. Ce guide détaille la réforme par blocs, les situations à décrire et la rédaction du livret 2.",
+      ],
+      faqs: [
+        { q: "Qui peut prétendre à la VAE aide-soignant ?", a: "Toute personne justifiant d'au moins un an d'expérience (1607 heures) comportant une réelle dimension de soin et d'accompagnement : agents en EHPAD, auxiliaires de vie, agents hospitaliers exerçant des soins, intervenants à domicile." },
+      { q: "Qu'est-ce que la validation par blocs change ?", a: "Le diplôme rénové est découpé en blocs de compétences. Le jury peut valider tout ou partie des blocs ; vous conservez les blocs acquis et complétez les autres ultérieurement." },
+      { q: "Un poste d'agent de service compte-t-il pour la recevabilité ?", a: "Cela dépend du contenu réel du poste. Une activité centrée uniquement sur le ménage peut être jugée insuffisante ; il faut démontrer un accompagnement direct et des soins à la personne." },
+      { q: "Combien de situations décrire dans le livret 2 ?", a: "Il n'y a pas de nombre figé, mais quelques situations variées suffisent si elles permettent de couvrir l'ensemble des blocs de compétences du diplôme." },
+      { q: "Peut-on être accompagné pour rédiger le livret 2 ?", a: "Oui, l'accompagnement aide à structurer et formuler votre expérience de soin. Il doit rester fidèle à votre vécu, car le jury vérifie en entretien que vous êtes l'auteur du dossier." }
+      ],
+    },
+
   "/memoire-fle": {
-    title: "Mémoire FLE : méthodologie, problématique, exemples | Rédacteur Mémoire",
-    description: "Mémoire de Master FLE : choisir un terrain, formuler une problématique, construire le cadre théorique en didactique des langues, recueillir et analyser les données.",
-  },
+      title: "Mémoire FLE : méthodologie, problématique et exemples | Rédacteur Mémoire",
+      description: "Le mémoire de Master FLE articule didactique des langues et travail de terrain. Ce guide détaille la problématique, le cadre théorique, le recueil de données et l'analyse.",
+      h1: "Mémoire FLE : méthodologie, problématique et exemples",
+      intro: [
+        "Le mémoire de Master FLE articule didactique des langues et travail de terrain. Ce guide détaille la problématique, le cadre théorique, le recueil de données et l'analyse.",
+      ],
+      faqs: [
+        { q: "Quelle est la longueur d'un mémoire de Master FLE ?", a: "Elle varie selon les universités, généralement entre 60 et 100 pages hors annexes. Vérifiez toujours les consignes précises de votre formation et de votre directeur de mémoire." },
+      { q: "Peut-on faire un mémoire FLE à partir de son stage ?", a: "Oui, le stage est un terrain fréquent et pratique. Il faut toutefois adopter une posture de chercheur, distincte de celle de praticien, pour analyser le terrain avec recul plutôt que de le décrire." },
+      { q: "Faut-il une démarche qualitative ou quantitative ?", a: "La plupart des mémoires FLE sont qualitatifs ou mixtes, car ils cherchent à comprendre des phénomènes d'enseignement-apprentissage. Le choix dépend de votre problématique et de votre terrain." },
+      { q: "Quels auteurs mobiliser dans le cadre théorique ?", a: "Cela dépend du sujet, mais on s'appuie souvent sur le CECRL et l'approche actionnelle, les travaux sur l'acquisition des langues, la perspective interculturelle et la sociolinguistique du plurilinguisme." },
+      { q: "Comment gérer l'éthique du recueil de données ?", a: "Informez les participants, recueillez leur consentement, anonymisez les données et protégez-les. Pour les mineurs, l'autorisation des responsables légaux est requise. Précisez ces précautions dans la méthodologie." }
+      ],
+    },
+
   "/tfe-infirmier-exemple": {
-    title: "Exemple de TFE infirmier : structure commentée | Rédacteur Mémoire",
-    description: "Exemple de TFE infirmier expliqué partie par partie : situation d'appel, question de départ, cadre conceptuel, méthode et analyse. Trame commentée et bonnes pratiques.",
-  },
+      title: "Exemple de TFE infirmier : structure commentée et bonnes pratiques | Rédacteur Mémoire",
+      description: "Plutôt que de recopier un travail existant, mieux vaut comprendre la logique d'un TFE réussi. Cette trame commentée détaille chaque partie attendue par les IFSI, avec des extraits-types à adapter à votre propre situation de soins.",
+      h1: "Exemple de TFE infirmier : structure commentée et bonnes pratiques",
+      intro: [
+        "Plutôt que de recopier un travail existant, mieux vaut comprendre la logique d'un TFE réussi. Cette trame commentée détaille chaque partie attendue par les IFSI, avec des extraits-types à adapter à votre propre situation de soins.",
+      ],
+      faqs: [
+        { q: "Puis-je télécharger un exemple de TFE infirmier complet et gratuit ?", a: "Des TFE complets circulent en ligne, mais les utiliser est risqué : les IFSI passent les travaux dans des logiciels anti-plagiat qui détectent les copies. Mieux vaut s'inspirer de la structure et rédiger un travail original à partir de votre propre situation de stage." },
+      { q: "Combien de pages doit faire un TFE infirmier ?", a: "La fourchette habituelle se situe entre 40 et 80 pages, annexes incluses. Chaque IFSI fixe ses propres bornes dans sa charte de présentation. La densité du raisonnement compte davantage que le nombre de pages." },
+      { q: "Quelle est la partie la plus importante d'un TFE ?", a: "L'analyse des données est généralement la plus valorisée car elle démontre votre capacité réflexive. Elle doit croiser les propos recueillis avec le cadre conceptuel, et non se contenter de résumer les entretiens." },
+      { q: "Quelle différence entre situation d'appel et problématique ?", a: "La situation d'appel est le récit factuel d'une scène vécue en stage. La problématique est le raisonnement qui transforme cette scène en question de recherche, en passant par les étonnements et la question de départ." },
+      { q: "Dois-je interroger des patients pour mon enquête ?", a: "Non, l'enquête de TFE se mène presque toujours auprès de professionnels (infirmiers, cadres), pas de patients, pour des raisons éthiques et réglementaires. L'entretien semi-directif auprès de quelques IDE est l'outil le plus fréquent." }
+      ],
+    },
+
   "/tfe-infirmier-sujet": {
-    title: "Sujet de TFE infirmier : idées et comment choisir | Rédacteur Mémoire",
-    description: "Trouver un sujet de TFE infirmier : familles de thèmes (douleur, fin de vie, urgences, relation soignant-soigné), critères de choix et test de faisabilité.",
-  },
+      title: "Sujet de TFE infirmier : idées, thèmes et comment choisir | Rédacteur Mémoire",
+      description: "Le choix du sujet conditionne la réussite de tout le TFE. Cette page présente les grandes familles de thèmes infirmiers, les critères pour évaluer un sujet et une méthode pratique pour passer d'une idée vague à une question travaillable.",
+      h1: "Sujet de TFE infirmier : idées, thèmes et comment choisir",
+      intro: [
+        "Le choix du sujet conditionne la réussite de tout le TFE. Cette page présente les grandes familles de thèmes infirmiers, les critères pour évaluer un sujet et une méthode pratique pour passer d'une idée vague à une question travaillable.",
+      ],
+      faqs: [
+        { q: "Quels sont les sujets de TFE infirmier les plus faciles ?", a: "Aucun sujet n'est « facile » dans l'absolu, mais les sujets ancrés dans une situation vécue, bien documentés et explorables auprès de professionnels sont les plus accessibles. Les thèmes liés à la relation soignant-soigné offrent souvent un bon équilibre." },
+      { q: "Puis-je changer de sujet en cours de TFE ?", a: "Oui, tant que vous n'avez pas trop avancé. Mieux vaut changer tôt si vous constatez que votre sujet est inexploitable plutôt que de vous obstiner. Au-delà du cadre conceptuel rédigé, un changement devient coûteux en temps." },
+      { q: "Le sujet doit-il être original ?", a: "L'originalité n'est pas un critère du TFE. Ce qui compte, c'est la singularité de votre cheminement à partir de votre situation. Un thème classique comme le refus de soin peut donner un excellent travail s'il est bien problématisé." },
+      { q: "Combien de concepts mon sujet doit-il mobiliser ?", a: "En général deux à quatre concepts clés. En dessous, le cadre conceptuel manque de matière ; au-delà, vous risquez la dispersion. Le sujet doit permettre d'identifier clairement ces concepts dès le départ." },
+      { q: "Mon sujet peut-il porter sur un soin technique ?", a: "Un soin technique peut être un point de départ, mais le sujet doit s'orienter vers une dimension réflexive : la relation, la posture, l'éthique ou les représentations. Un TFE purement technique ne répond pas aux attentes des sciences infirmières." }
+      ],
+    },
+
   "/tfe-infirmier-problematique": {
-    title: "Problématique TFE infirmier : méthode complète | Rédacteur Mémoire",
-    description: "Construire la problématique d'un TFE infirmier : de la situation d'appel à la question de recherche, méthode de l'entonnoir, question de départ et hypothèse.",
-  },
+      title: "Problématique de TFE infirmier : de la situation d'appel à la question de recherche | Rédacteur Mémoire",
+      description: "La problématique est le pivot du TFE : elle relie une scène clinique vécue à une véritable question de recherche. Cette page détaille la méthode de l'entonnoir, la distinction entre question de départ et question de recherche, et la formulation de l'hypothèse.",
+      h1: "Problématique de TFE infirmier : de la situation d'appel à la question de recherche",
+      intro: [
+        "La problématique est le pivot du TFE : elle relie une scène clinique vécue à une véritable question de recherche. Cette page détaille la méthode de l'entonnoir, la distinction entre question de départ et question de recherche, et la formulation de l'hypothèse.",
+      ],
+      faqs: [
+        { q: "Quelle différence entre question de départ et question de recherche ?", a: "La question de départ est provisoire et oriente le cadre conceptuel. La question de recherche est sa version affinée, enrichie par les concepts explorés. Elle est plus précise et théoriquement outillée." },
+      { q: "Mon TFE doit-il obligatoirement comporter une hypothèse ?", a: "Pas toujours. Les démarches qualitatives exploratoires se limitent souvent à une question de recherche. Certaines IFSI demandent néanmoins une hypothèse. Vérifiez la charte de votre institut et les attentes de votre guidant." },
+      { q: "Comment savoir si ma problématique est trop large ?", a: "Si vous identifiez plus de quatre concepts ou si votre question pourrait s'appliquer à n'importe quel service, elle est trop large. Resserrez en précisant le contexte, la population ou la dimension étudiée." },
+      { q: "Peut-on formuler la question de recherche avant le cadre conceptuel ?", a: "On formule d'abord une question de départ, puis on construit le cadre conceptuel, et c'est seulement après que la question de recherche se précise. L'ordre inverse mène souvent à une question déconnectée de la théorie." },
+      { q: "Combien de temps consacrer à la problématique ?", a: "C'est l'investissement le plus rentable du TFE. Comptez plusieurs semaines d'allers-retours. Une problématique solide accélère ensuite la rédaction du cadre conceptuel, de la méthode et de l'analyse." }
+      ],
+    },
+
   "/tfe-infirmier-cadre-conceptuel": {
-    title: "Cadre conceptuel TFE infirmier : concepts et théories | Rédacteur Mémoire",
-    description: "Construire le cadre conceptuel d'un TFE infirmier : concepts (caring, relation d'aide, douleur), théoriciens (Watson, Hesbeen) et articulation concepts/terrain.",
-  },
+      title: "Cadre conceptuel d'un TFE infirmier : concepts et théories de soins | Rédacteur Mémoire",
+      description: "Le cadre conceptuel est le socle théorique du TFE. Cette page explique comment sélectionner ses concepts, mobiliser les grands théoriciens des sciences infirmières et articuler la théorie avec la situation de terrain.",
+      h1: "Cadre conceptuel d'un TFE infirmier : concepts et théories de soins",
+      intro: [
+        "Le cadre conceptuel est le socle théorique du TFE. Cette page explique comment sélectionner ses concepts, mobiliser les grands théoriciens des sciences infirmières et articuler la théorie avec la situation de terrain.",
+      ],
+      faqs: [
+        { q: "Quelle différence entre cadre conceptuel et cadre théorique ?", a: "Les termes sont souvent employés comme synonymes en TFE infirmier. Le cadre conceptuel insiste sur la définition des concepts mobilisés, le cadre théorique sur les théories qui les sous-tendent. Dans la pratique, la plupart des IFSI les confondent." },
+      { q: "Combien de concepts faut-il dans un TFE infirmier ?", a: "Deux à quatre concepts est l'idéal. Moins, le cadre manque de profondeur ; plus, il se disperse. Le nombre dépend de votre question de départ : retenez les concepts qui y répondent directement." },
+      { q: "Quels auteurs citer dans un cadre conceptuel infirmier ?", a: "Les théoriciens des sciences infirmières (Watson, Hesbeen, Henderson, Collière) et des auteurs spécifiques à vos concepts (Rogers pour la relation d'aide, des références en éthique ou en psychologie). Privilégiez des sources fiables et récentes, correctement citées." },
+      { q: "Comment éviter que le cadre conceptuel ressemble à un cours ?", a: "En reliant systématiquement chaque concept à votre situation d'appel et en orientant tout le développement vers votre question. Évitez d'empiler les définitions : construisez un raisonnement qui mène à l'enquête." },
+      { q: "Le cadre conceptuel doit-il aboutir à une hypothèse ?", a: "Il aboutit toujours à une question de recherche affinée, et parfois à une hypothèse selon les attentes de votre IFSI. Dans tous les cas, il doit faire le pont vers la méthodologie d'enquête." }
+      ],
+    },
+
   "/tfe-infirmier-soutenance": {
-    title: "Soutenance TFE infirmier : oral, jury et questions | Rédacteur Mémoire",
-    description: "Réussir la soutenance de son TFE infirmier : déroulé de l'oral, durée, support de présentation, posture, questions types du jury et barème d'évaluation.",
-  },
+      title: "Soutenance de TFE infirmier : préparation, oral et questions du jury | Rédacteur Mémoire",
+      description: "La soutenance valide votre Travail de Fin d'Études et conditionne une partie de la note finale. Cette page détaille le déroulé de l'oral, la construction du support, la posture attendue, les questions types du jury et les critères d'évaluation.",
+      h1: "Soutenance de TFE infirmier : préparation, oral et questions du jury",
+      intro: [
+        "La soutenance valide votre Travail de Fin d'Études et conditionne une partie de la note finale. Cette page détaille le déroulé de l'oral, la construction du support, la posture attendue, les questions types du jury et les critères d'évaluation.",
+      ],
+      faqs: [
+        { q: "Combien de temps dure une soutenance de TFE infirmier ?", a: "Environ 30 minutes au total : 10 à 15 minutes d'exposé puis 15 à 20 minutes d'échange avec le jury. Les durées exactes varient selon les IFSI, vérifiez la charte de votre institut." },
+      { q: "Faut-il un diaporama pour la soutenance ?", a: "La plupart des IFSI l'autorisent et le recommandent, mais ce n'est pas toujours obligatoire. S'il est utilisé, il doit rester sobre (une dizaine de diapositives) et soutenir votre propos sans être lu mot à mot." },
+      { q: "Que faire si je ne sais pas répondre à une question du jury ?", a: "Restez honnête : reconnaissez que vous n'avez pas exploré ce point, proposez une piste de réflexion ou reformulez la question. Le jury préfère une honnêteté argumentée à un bluff. Avouer une limite est valorisé." },
+      { q: "Le jury peut-il poser des questions sur des points non traités ?", a: "Oui, le jury peut élargir le questionnement pour tester votre culture professionnelle et votre capacité de réflexion. Préparez-vous à discuter des prolongements possibles de votre travail et de ses limites." },
+      { q: "Comment gérer le stress le jour de la soutenance ?", a: "Préparez une introduction quasi apprise par cœur, entraînez-vous à blanc plusieurs fois, respirez profondément et acceptez les silences pour réfléchir. Un entraînement chronométré devant un proche réduit fortement l'appréhension." }
+      ],
+    },
+
   "/rapport-de-stage-3eme": {
-    title: "Rapport de stage 3ème : structure et exemple | Rédacteur Mémoire",
-    description: "Rapport de stage de 3ème : structure attendue, présentation de l'entreprise, métier observé, exemple de plan et conseils concrets pour réussir votre stage d'observation.",
-  },
+      title: "Rapport de stage 3ème : structure, exemple et conseils | Rédacteur Mémoire",
+      description: "Le stage d'observation de 3ème est le premier contact des collégiens avec le monde professionnel. Ce guide détaille la structure attendue du rapport, les rubriques à renseigner et la méthode pour rédiger un document clair et personnel.",
+      h1: "Rapport de stage 3ème : structure, exemple et conseils",
+      intro: [
+        "Le stage d'observation de 3ème est le premier contact des collégiens avec le monde professionnel. Ce guide détaille la structure attendue du rapport, les rubriques à renseigner et la méthode pour rédiger un document clair et personnel.",
+      ],
+      faqs: [
+        { q: "Combien de pages doit faire un rapport de stage de 3ème ?", a: "En général entre dix et vingt pages, annexes comprises. La qualité du contenu prime sur la quantité : mieux vaut un rapport de douze pages bien structuré qu'un document gonflé de copier-collés." },
+      { q: "Faut-il une page de garde et des remerciements ?", a: "Oui, ce sont des rubriques attendues. La page de garde identifie l'élève et l'entreprise ; les remerciements, en quelques lignes, témoignent de la politesse envers l'équipe d'accueil." },
+      { q: "Comment présenter l'entreprise sans copier son site Internet ?", a: "On recueille les informations factuelles (secteur, taille, histoire) puis on les reformule avec ses propres mots. Ajouter un organigramme et quelques observations personnelles évite tout soupçon de copier-coller." },
+      { q: "Que mettre dans la conclusion du rapport ?", a: "Un bilan personnel : ce que l'on a appris, ce qui a plu ou déplu, et l'effet du stage sur le projet d'orientation. L'honnêteté, même quand le métier ne correspond pas, est valorisée par le jury." },
+      { q: "Y a-t-il un oral à la fin du stage de 3ème ?", a: "Très souvent, oui. Une soutenance de cinq à dix minutes devant des professeurs accompagne le rapport. Il faut préparer quelques idées fortes et s'entraîner à parler sans lire son texte." }
+      ],
+    },
+
   "/rapport-de-stage-bts": {
-    title: "Rapport de stage BTS : méthodologie et attendus | Rédacteur Mémoire",
-    description: "Rapport de stage BTS : structure attendue, analyse des missions, lien avec le référentiel, préparation de l'épreuve orale et erreurs à éviter. Méthode complète et exemples.",
-  },
+      title: "Rapport de stage BTS : méthodologie et attendus | Rédacteur Mémoire",
+      description: "Le rapport de stage de BTS est une épreuve à part entière, évaluée à l'écrit et à l'oral. Ce guide détaille la méthodologie attendue, l'analyse des missions, le lien avec le référentiel et la préparation de la soutenance.",
+      h1: "Rapport de stage BTS : méthodologie et attendus",
+      intro: [
+        "Le rapport de stage de BTS est une épreuve à part entière, évaluée à l'écrit et à l'oral. Ce guide détaille la méthodologie attendue, l'analyse des missions, le lien avec le référentiel et la préparation de la soutenance.",
+      ],
+      faqs: [
+        { q: "Combien de pages doit faire un rapport de stage de BTS ?", a: "En général entre trente et cinquante pages hors annexes, mais le volume varie selon la spécialité et les consignes de l'établissement. La partie analyse des missions doit constituer le cœur du document." },
+      { q: "Pourquoi relier les missions au référentiel ?", a: "Le BTS est un diplôme certifié sur la base de blocs de compétences. Rattacher chaque mission au référentiel prouve au jury que les activités attendues ont été couvertes et que le candidat comprend la logique de certification." },
+      { q: "Quelle est la différence entre décrire et analyser une mission ?", a: "Décrire, c'est raconter ce qui a été fait. Analyser, c'est expliquer pourquoi, comment, avec quels résultats et quelles compétences mobilisées, puis prendre du recul. C'est l'analyse qui fait la valeur du rapport de BTS." },
+      { q: "Comment se déroule l'épreuve orale ?", a: "Le candidat présente un exposé synthétique appuyé sur un diaporama, puis répond aux questions d'un jury composé d'un enseignant et souvent d'un professionnel. La durée et le format varient selon la spécialité, généralement de vingt à quarante minutes." },
+      { q: "Faut-il citer ses sources dans un rapport de BTS ?", a: "Oui. Toute donnée chiffrée, analyse de marché ou information reprise d'une source externe doit être référencée. L'absence de citation expose à un soupçon de plagiat, lourdement sanctionné." }
+      ],
+    },
+
   "/rapport-de-stage-master": {
-    title: "Rapport de stage Master : analyse réflexive | Rédacteur Mémoire",
-    description: "Rapport de stage Master : passer du descriptif à l'analyse réflexive, construire une problématique professionnelle, articuler théorie et pratique. Méthode pour M1 et M2.",
-  },
+      title: "Rapport de stage Master : du descriptif à l'analyse réflexive | Rédacteur Mémoire",
+      description: "En Master, le rapport de stage devient un travail d'analyse à part entière, souvent articulé autour d'une problématique professionnelle. Ce guide explique comment dépasser la description pour produire une réflexion argumentée, du M1 au M2.",
+      h1: "Rapport de stage Master : du descriptif à l'analyse réflexive",
+      intro: [
+        "En Master, le rapport de stage devient un travail d'analyse à part entière, souvent articulé autour d'une problématique professionnelle. Ce guide explique comment dépasser la description pour produire une réflexion argumentée, du M1 au M2.",
+      ],
+      faqs: [
+        { q: "Quelle différence entre un rapport de stage de BTS et de Master ?", a: "Le rapport de BTS analyse des missions au regard d'un référentiel de compétences. Le rapport de Master construit une problématique professionnelle, mobilise un cadre théorique et propose une analyse réflexive plus poussée, proche d'un mémoire." },
+      { q: "Faut-il une problématique dans un rapport de stage de Master ?", a: "Le plus souvent, oui, surtout en M2. La problématique transforme le compte rendu en travail analytique. Elle doit émerger d'une situation observée pendant le stage et présenter un intérêt à la fois professionnel et théorique." },
+      { q: "Comment articuler théorie et pratique ?", a: "En utilisant les concepts académiques comme grille de lecture des situations observées, puis en confrontant la pratique de l'entreprise aux modèles théoriques. Il s'agit de faire dialoguer les deux, pas de les juxtaposer." },
+      { q: "Quelle est la longueur d'un rapport de stage de Master ?", a: "Généralement entre cinquante et quatre-vingts pages selon les exigences de la formation et le format (rapport analytique ou mémoire professionnel). La qualité de l'analyse prime toujours sur le volume." },
+      { q: "Les préconisations sont-elles obligatoires ?", a: "Elles sont fortement attendues, surtout en M2. Elles montrent que l'étudiant sait dépasser l'analyse pour proposer des solutions opérationnelles, réalistes et justifiées par rapport au contexte de l'organisation." }
+      ],
+    },
+
   "/rapport-de-stage-bac-pro": {
-    title: "Rapport de stage Bac Pro : PFMP et structure | Rédacteur Mémoire",
-    description: "Rapport de stage Bac Pro : comprendre la PFMP, décrire les activités professionnelles, mobiliser les compétences du référentiel et réussir l'oral. Méthode et exemple de plan.",
-  },
+      title: "Rapport de stage Bac Pro : PFMP, structure et exemple | Rédacteur Mémoire",
+      description: "En Bac Pro, le rapport de stage s'appuie sur les périodes de formation en milieu professionnel (PFMP) et sur le référentiel d'activités. Ce guide détaille la structure attendue, l'analyse des activités et la préparation de l'oral.",
+      h1: "Rapport de stage Bac Pro : PFMP, structure et exemple",
+      intro: [
+        "En Bac Pro, le rapport de stage s'appuie sur les périodes de formation en milieu professionnel (PFMP) et sur le référentiel d'activités. Ce guide détaille la structure attendue, l'analyse des activités et la préparation de l'oral.",
+      ],
+      faqs: [
+        { q: "Qu'est-ce que la PFMP en Bac Pro ?", a: "La Période de Formation en Milieu Professionnel est l'équivalent du stage en Bac Pro. Répartie sur les trois années du cursus, elle totalise environ vingt-deux semaines et est obligatoire pour obtenir le diplôme." },
+      { q: "Combien de pages doit faire le rapport de stage de Bac Pro ?", a: "En général entre quinze et trente pages, annexes comprises. Le volume varie selon la spécialité et les consignes de l'établissement ; la précision des activités décrites prime sur la longueur." },
+      { q: "Que sont les fiches d'activités ?", a: "Ce sont des fiches standardisées qui décrivent une situation professionnelle : contexte, tâches réalisées, outils, résultats et compétences mobilisées. Elles structurent le dossier et facilitent l'évaluation par le jury." },
+      { q: "Comment relier les activités au référentiel ?", a: "En identifiant, pour chaque activité, les compétences du référentiel d'activités professionnelles qu'elle mobilise. Un tableau de correspondance montre au jury que les compétences attendues ont bien été couvertes pendant la PFMP." },
+      { q: "Y a-t-il un oral pour le rapport de Bac Pro ?", a: "Le plus souvent, oui. Une présentation orale d'une dizaine de minutes suivie de questions accompagne le dossier. Il faut sélectionner deux ou trois activités phares, préparer un support visuel et s'entraîner à parler sans lire." }
+      ],
+    },
 };
