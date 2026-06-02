@@ -692,6 +692,62 @@ export const STATIC_META: Record<string, RouteMeta> = {
       ],
     },
 
+  "/la-problematique-de-memoire": {
+    title: "La problématique de mémoire : définition, méthode et exemples",
+    description: "Comment formuler une problématique de mémoire solide ? Définition, étapes, exemples par discipline et erreurs à éviter pour un mémoire de Master ou une thèse.",
+    h1: "La problématique de mémoire : définition, méthode et exemples",
+    intro: [
+      "La problématique est la colonne vertébrale de tout mémoire académique. Elle se distingue du simple sujet par sa nature interrogative, délimitée et justifiée. Ce guide détaille sa définition exacte, les étapes pour la construire pas à pas, des exemples concrets par discipline et les erreurs les plus fréquentes à éviter.",
+    ],
+    faqs: [
+      { q: "Quelle est la différence entre une problématique et un sujet de mémoire ?", a: "Le sujet est un domaine ou un thème général. La problématique est une question de recherche précise construite sur ce sujet, formulée de façon interrogative, délimitée et justifiée par un enjeu théorique ou pratique." },
+      { q: "Combien de temps faut-il pour construire une bonne problématique ?", a: "En général deux à quatre semaines de travail régulier : une à deux semaines de lecture de la littérature, puis une à deux semaines pour tester et affiner la formulation avec votre directeur de recherche." },
+      { q: "La problématique doit-elle être formulée en une seule phrase ?", a: "Idéalement oui pour la lisibilité. L'essentiel est qu'elle soit explicite, repérable et mémorisable à la fin de l'introduction du mémoire." },
+    ],
+  },
+
+  "/comment-elaborer-le-guide-dentretien": {
+    title: "Comment élaborer un guide d'entretien pour un mémoire",
+    description: "Construire un guide d'entretien solide pour un mémoire qualitatif : types d'entretiens, structure en 5 parties, formulation des questions et analyse des données.",
+    h1: "Comment élaborer un guide d'entretien pour un mémoire de recherche",
+    intro: [
+      "Le guide d'entretien est l'outil central de la recherche qualitative. Ce guide explique comment le structurer en cinq parties, formuler des questions ouvertes efficaces, conduire les entretiens et exploiter les données recueillies dans un mémoire de Master.",
+    ],
+    faqs: [
+      { q: "Combien de questions doit contenir un guide d'entretien ?", a: "Pour un entretien d'une heure, prévoyez cinq à huit thèmes principaux avec deux à trois questions ouvertes et autant de relances possibles par thème." },
+      { q: "Faut-il enregistrer les entretiens ?", a: "Oui, l'enregistrement audio est fortement conseillé avec l'accord explicite de l'interlocuteur. Il permet une transcription fidèle et décharge le chercheur de la prise de notes exhaustive." },
+      { q: "Le guide d'entretien doit-il être joint en annexe du mémoire ?", a: "Oui, c'est une exigence méthodologique quasi universelle dans les mémoires qualitatifs. Il est placé en annexe avec le formulaire de consentement et des extraits de transcription anonymisés." },
+    ],
+  },
+
+  "/redaction-de-these": {
+    title: "Rédaction de thèse : guide complet de la méthodologie au dépôt",
+    description: "Rédiger une thèse de doctorat : choisir le directeur, structurer la thèse, mener la revue de littérature, rédiger chapitre par chapitre et préparer la soutenance.",
+    h1: "Rédaction de thèse : guide complet de la méthodologie au dépôt",
+    intro: [
+      "Rédiger une thèse de doctorat est un projet de longue haleine qui exige méthode, rigueur et organisation. Ce guide couvre toutes les étapes : du choix du directeur de thèse et du laboratoire jusqu'à la soutenance publique et le dépôt de la version définitive.",
+    ],
+    faqs: [
+      { q: "Combien de temps dure une thèse de doctorat en France ?", a: "Les thèses financées par contrat doctoral durent trois ans. Les thèses CIFRE ou menées en parallèle d'une activité professionnelle durent souvent quatre à six ans. La durée moyenne toutes disciplines confondues est d'environ quatre ans." },
+      { q: "Quelle est la longueur habituelle d'une thèse de doctorat ?", a: "En sciences exactes, 100 à 150 pages pour une thèse sur articles. En sciences humaines et sociales, 300 à 600 pages hors annexes. En droit ou en histoire, certaines thèses dépassent 800 pages." },
+      { q: "Peut-on être accompagné pour la rédaction d'une thèse ?", a: "Oui, un rédacteur académique peut intervenir sur la structuration des chapitres, la révision linguistique et la mise en forme bibliographique, à condition que le doctorant reste l'auteur intellectuel de son travail." },
+    ],
+  },
+
+  "/quels-sont-les-differents-types-de-memoires": {
+    title: "Les différents types de mémoires académiques en France",
+    description: "Mémoire de Master, thèse de doctorat, TFE infirmier, VAE, rapport de stage : découvrez les différents types de mémoires académiques et leurs exigences spécifiques.",
+    h1: "Les différents types de mémoires académiques en France",
+    intro: [
+      "Mémoire de Master, thèse de doctorat, TFE infirmier, dossier de VAE, rapport de stage : chaque travail académique a ses propres règles, sa propre structure et ses propres exigences. Ce guide vous aide à les distinguer et à comprendre ce que votre formation exige.",
+    ],
+    faqs: [
+      { q: "Quelle est la différence entre un mémoire et une thèse ?", a: "Un mémoire est un travail de fin d'études de niveau Master (Bac+5). Une thèse de doctorat est un travail de recherche original de niveau Bac+8 exigeant une contribution nouvelle au savoir. En volume, une thèse est deux à cinq fois plus longue qu'un mémoire." },
+      { q: "Quelle est la différence entre un TFE et un mémoire de Master ?", a: "Le TFE part d'une situation clinique ou professionnelle vécue en stage. Le mémoire de Master universitaire construit une problématique de recherche à partir de la littérature académique. Leurs points de départ et conventions diffèrent." },
+      { q: "Quelle est la longueur normale d'un mémoire de Master 2 ?", a: "De 60 à 80 pages pour les mémoires professionnels, jusqu'à 120 à 150 pages pour les mémoires de recherche. Les consignes de votre université prévalent toujours sur toute recommandation générale." },
+    ],
+  },
+
   "/rapport-de-stage-bac-pro": {
       title: "Rapport de stage Bac Pro : PFMP, structure et exemple | Rédacteur Mémoire",
       description: "En Bac Pro, le rapport de stage s'appuie sur les périodes de formation en milieu professionnel (PFMP) et sur le référentiel d'activités. Ce guide détaille la structure attendue, l'analyse des activités et la préparation de l'oral.",

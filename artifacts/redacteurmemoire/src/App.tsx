@@ -79,6 +79,10 @@ import { RapportStage3eme } from "./pages/guides/RapportStage3eme";
 import { RapportStageBTS } from "./pages/guides/RapportStageBTS";
 import { RapportStageMaster } from "./pages/guides/RapportStageMaster";
 import { RapportStageBacPro } from "./pages/guides/RapportStageBacPro";
+import { LaProblematiqueDuMemoire } from "./pages/guides/LaProblematiqueDuMemoire";
+import { GuideEntretien } from "./pages/guides/GuideEntretien";
+import { RedactionDeThese } from "./pages/guides/RedactionDeThese";
+import { TypesDeMemoires } from "./pages/guides/TypesDeMemoires";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -148,6 +152,10 @@ function Router() {
       <Route path="/rapport-de-stage-bts" component={RapportStageBTS} />
       <Route path="/rapport-de-stage-master" component={RapportStageMaster} />
       <Route path="/rapport-de-stage-bac-pro" component={RapportStageBacPro} />
+      <Route path="/la-problematique-de-memoire" component={LaProblematiqueDuMemoire} />
+      <Route path="/comment-elaborer-le-guide-dentretien" component={GuideEntretien} />
+      <Route path="/redaction-de-these" component={RedactionDeThese} />
+      <Route path="/quels-sont-les-differents-types-de-memoires" component={TypesDeMemoires} />
 
       <Route path="/mentions-legales" component={MentionsLegales} />
       <Route path="/cgv" component={CGV} />

@@ -42,6 +42,10 @@ export const SPA_KNOWN_ROUTES: Set<string> = new Set([
   "/rapport-de-stage-bts",
   "/rapport-de-stage-master",
   "/rapport-de-stage-bac-pro",
+  "/la-problematique-de-memoire",
+  "/comment-elaborer-le-guide-dentretien",
+  "/redaction-de-these",
+  "/quels-sont-les-differents-types-de-memoires",
 ]);
 
 // ---------------------------------------------------------------------------
@@ -287,11 +291,14 @@ export const STATIC_REDIRECTS: Record<string, string> = {
   "/qui-est-en-charge-de-la-redaction-dun-compte-rendu/": "/services/memoire",
 
   // --- Anciennes pages manquantes du rapport 404 Google Search Console ---
-  "/comment-elaborer-le-guide-dentretien/": "/blog/entretien-semi-directif-memoire",
-  "/la-problematique-de-memoire/": "/blog/formuler-problematique-memoire",
+  // Note: /comment-elaborer-le-guide-dentretien et /la-problematique-de-memoire
+  // sont maintenant de vraies pages guides — retirées des redirects.
   "/rapport-de-stage-fle/": "/rapport-de-stage",
   "/conditions-dutilisation/": "/cgv",
   "/memoire-de-philosophie/": "/services/memoire",
+  "/redaction-de-these/": "/redaction-de-these",
+  "/quels-sont-les-differents-types-de-memoires/": "/quels-sont-les-differents-types-de-memoires",
+  "/en/services/capstone-project/united-kingdom/cambridge/": "/en",
 
   // --- Synthèse, dissertation, étude de cas (pas de service dédié) ---
   "/synthese-de-texte/": "/services/memoire",
