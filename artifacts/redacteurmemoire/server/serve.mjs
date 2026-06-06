@@ -20,6 +20,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import zlib from "node:zlib";
 import { matchLegacy } from "./legacyRoutes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -124,7 +125,7 @@ function resolveFile(urlPath) {
   return null;
 }
 
-function sendFile(res, filePath, statusCode = 200, extraHeaders = {}) {
+function sendFile(res, filePath, statusCode = 200, extraHeaders = {}, req = null) {
   const ext = path.extname(filePath).toLowerCase();
   const mime = MIME[ext] || "application/octet-stream";
   const isImmutable = /\/assets\//.test(filePath) || ext === ".woff2" || ext === ".woff";
@@ -134,13 +135,38 @@ function sendFile(res, filePath, statusCode = 200, extraHeaders = {}) {
       ? "public, max-age=300, must-revalidate"
       : "public, max-age=3600";
 
-  const stream = fs.createReadStream(filePath);
-  res.writeHead(statusCode, {
+  const headers = {
     "Content-Type": mime,
     "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
     ...extraHeaders,
-  });
+  };
+
+  // Check if client accepts gzip compression
+  const acceptEncoding = req?.headers?.["accept-encoding"] || "";
+  const compressible = ext === ".html" || ext === ".css" || ext === ".js" || ext === ".json" || ext === ".xml" || ext === ".txt" || ext === ".svg";
+  const shouldGzip = compressible && acceptEncoding.includes("gzip");
+
+  if (shouldGzip) {
+    headers["Content-Encoding"] = "gzip";
+    headers["Vary"] = "Accept-Encoding";
+    res.writeHead(statusCode, headers);
+    const readStream = fs.createReadStream(filePath);
+    const gzipStream = zlib.createGzip({ level: 6 });
+    readStream.pipe(gzipStream).pipe(res);
+    readStream.on("error", () => {
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    gzipStream.on("error", () => {
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    return;
+  }
+
+  const stream = fs.createReadStream(filePath);
+  res.writeHead(statusCode, headers);
   stream.pipe(res);
   stream.on("error", () => {
     if (!res.headersSent) res.writeHead(500);
@@ -207,7 +233,7 @@ const server = http.createServer((req, res) => {
   // Try to resolve the requested path to an actual file.
   const resolved = resolveFile(urlPath);
   if (resolved) {
-    sendFile(res, resolved);
+    sendFile(res, resolved, 200, {}, req);
     return;
   }
 

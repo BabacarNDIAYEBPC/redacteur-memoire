@@ -138,9 +138,9 @@ export function Chatbot() {
     if (!isOpen) {
       const t = setTimeout(() => setHasNewMsg(true), 8000);
       return () => clearTimeout(t);
-    } else {
-      setHasNewMsg(false);
     }
+    setHasNewMsg(false);
+    return undefined;
   }, [isOpen]);
 
   const sendMessage = (text: string) => {

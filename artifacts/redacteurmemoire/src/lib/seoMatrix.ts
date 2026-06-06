@@ -103,6 +103,7 @@ export function buildAlternateLangPath(m: MatrixUrlParts): string | null {
   const targetLang: Lang = m.lang === "fr" ? "en" : "fr";
   const svcMap = m.lang === "fr" ? SERVICE_FR_TO_EN : SERVICE_EN_TO_FR;
   const ctyMap = m.lang === "fr" ? COUNTRY_FR_TO_EN : COUNTRY_EN_TO_FR;
+  if (!m.service) return null;
   const targetService = svcMap[m.service];
   if (!targetService) return null;
   if (!m.country) return null;
@@ -166,6 +167,11 @@ export function buildContentKey(m: MatrixUrlParts): string {
 export function fallbackContent(r: ResolvedMatrix): PageContent {
   const { lang, service, country, city, level, school, rubric, rubricCity } = r;
 
+  // Guard: service is required for all non-rubric paths
+  if (!service && !rubric) {
+    return { metaTitle: "", metaDescription: "", h1: "", intro: [], localContext: [], methodology: [], tips: [], faqs: [] };
+  }
+
   // ─── Rubric branch ──────────────────────────────────────────────────────
   if (rubric) {
     const cityLabel = rubricCity ? ` à ${rubricCity.name}` : "";
@@ -212,7 +218,7 @@ export function fallbackContent(r: ResolvedMatrix): PageContent {
     };
   }
 
-  if (school) {
+  if (school && service) {
     const loc = `${school.shortLabel}`;
     const cityLabel = school.city;
     const levelLabel = level ? ` ${level.name}` : "";
@@ -245,8 +251,8 @@ export function fallbackContent(r: ResolvedMatrix): PageContent {
     };
   }
 
-  if (!country) {
-    // Should not happen since resolveMatrix requires either school or country.
+  if (!country || !service) {
+    // Should not happen since resolveMatrix requires either school or country, and a valid service.
     return { metaTitle: "", metaDescription: "", h1: "", intro: [], localContext: [], methodology: [], tips: [], faqs: [] };
   }
 

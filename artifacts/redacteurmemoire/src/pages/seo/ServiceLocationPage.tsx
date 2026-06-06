@@ -42,7 +42,7 @@ export function ServiceLocationPage({ lang }: Props) {
 
   const [content, setContent] = useState<PageContent | null>(null);
   useEffect(() => {
-    if (!resolved) return;
+    if (!resolved || !resolved.service) return;
     let cancelled = false;
     setContent(null);
     loadPreGeneratedContent({
@@ -56,9 +56,9 @@ export function ServiceLocationPage({ lang }: Props) {
       if (!cancelled) setContent(c ?? fallbackContent(resolved));
     });
     return () => { cancelled = true; };
-  }, [resolved?.service.slug, resolved?.country?.slug, resolved?.city?.slug, resolved?.level?.slug, resolved?.school?.slug, resolved?.lang]);
+  }, [resolved?.service?.slug, resolved?.country?.slug, resolved?.city?.slug, resolved?.level?.slug, resolved?.school?.slug, resolved?.lang]);
 
-  if (!resolved || !content) {
+  if (!resolved || !resolved.service || !content) {
     if (!resolved) return <NotFound />;
     return <Layout><div className="min-h-[60vh]" /></Layout>;
   }
@@ -67,6 +67,7 @@ export function ServiceLocationPage({ lang }: Props) {
 
 function Rendered({ r, c }: { r: ResolvedMatrix; c: PageContent }) {
   const { lang, service, country, city, level, school } = r;
+  if (!service) return null;
   const canonicalPath = buildMatrixPath({ lang, service: service.slug, country: country?.slug, city: city?.slug, level: level?.slug, school: school?.slug });
   const altPath = buildAlternateLangPath({ lang, service: service.slug, country: country?.slug, city: city?.slug });
   const tr = (frText: string, enText: string) => (lang === "fr" ? frText : enText);
