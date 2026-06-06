@@ -1075,10 +1075,15 @@ export function rewriteHtmlMeta(
   let out = html;
 
   // 1. Always rewrite canonical and og:url to the current URL
-  out = out.replace(
-    /<link rel="canonical" href="[^"]*"\s*\/?>/i,
-    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
-  );
+  // If canonical tag exists, replace it; otherwise insert it after <head>
+  if (/<link rel="canonical"/.test(out)) {
+    out = out.replace(
+      /<link rel="canonical" href="[^"]*"\s*\/?>/i,
+      `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    );
+  } else {
+    out = out.replace(/<head>/i, `<head>\n    <link rel="canonical" href="${escapeHtml(canonical)}" />`);
+  }
   out = out.replace(
     /<meta property="og:url" content="[^"]*"\s*\/?>/i,
     `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
@@ -1114,11 +1119,21 @@ export function rewriteHtmlMeta(
   // 3. For non-home URLs, strip the hreflang alternates that all point to "/"
   //    (Google was rejecting our pages because they all declared themselves as
   //     alternates of the homepage.)
+  //    Then inject self-referencing hreflang for the current page.
+  const pageLang = /^\/(en\/|en$)/i.test(cleanPath) ? "en" : "fr";
   if (!isHome) {
     out = out.replace(
       /\s*<link rel="alternate" hreflang="[^"]+" href="https:\/\/www\.redacteurmemoire\.com\/"\s*\/?>/gi,
       "",
     );
+    // Inject self-referencing hreflang for the current page
+    const selfHreflang = `<link rel="alternate" hreflang="${pageLang}" href="${escapeHtml(canonical)}" />`;
+    if (!out.includes(`hreflang="${pageLang}" href="${escapeHtml(canonical)}"`)) {
+      out = out.replace(
+        /<link rel="canonical" href="[^"]*"\s*\/?>/i,
+        (m) => `${m}\n    ${selfHreflang}`,
+      );
+    }
   }
 
   // 4. Inject visible body HTML into <div id="root"></div> so Googlebot sees
