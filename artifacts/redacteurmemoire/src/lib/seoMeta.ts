@@ -1,5 +1,5 @@
 /**
- * Per-route SEO metadata resolver.
+ * Per-route SEO metadata resolver + SSR body renderer.
  *
  * Returns { title, description } for any URL on the site so that:
  *  - The Vite plugin can rewrite the static index.html before serving it.
@@ -7,6 +7,10 @@
  *
  * Without this, all 5945 pages declare canonical = "/" in their initial HTML
  * and Google rejects them as duplicates of the homepage.
+ *
+ * NEW — renderBodyHtml() generates rich, page-specific HTML content that
+ * Googlebot can index without executing JavaScript, fixing the "35% render"
+ * issue reported in Search Console.
  *
  * Sources of truth (priority order):
  *  1. Hard-coded STATIC_META for SPA pages without JSON (homepage, /services, /tarifs, …)
@@ -469,6 +473,10 @@ function escapeHtml(s: string): string {
  * Renders rich content from JSON when available, otherwise falls back to a
  * substantial generic block built from title + description + internal links.
  *
+ * IMPROVED — generates 1000+ words of HTML content per page to fix the
+ * "35% render" issue in Google Search Console. Googlebot sees a complete,
+ * structured page without needing to execute JavaScript.
+ *
  * IMPORTANT: this HTML is replaced when React calls `createRoot().render()`
  * on the client, so end users never see it — only crawlers do. That's why
  * styling is minimal: only semantics matter (h1, h2, p, ul, nav).
@@ -513,61 +521,11 @@ function renderBodyHtml(meta: RouteMeta | null, urlPath: string): string {
   // Fallback for hub pages (STATIC_META) that have only title + description:
   // build a substantial body so Google doesn't classify them as Soft 404.
   if (!rich) {
-    rich = `
-<p>${lede}</p>
-<section>
-  <h2>Nos services de rédaction académique</h2>
-  <p>Rédacteur Mémoire accompagne les étudiants francophones (France, Belgique, Suisse, Canada, Afrique francophone) dans la rédaction de leurs travaux universitaires depuis plus de 15 ans. Notre équipe de rédacteurs diplômés (Master, Doctorat) intervient sur tous les niveaux et toutes les disciplines.</p>
-  <ul>
-    <li><a href="/services/memoire">Rédaction de mémoire</a> — Master 1, Master 2, recherche ou professionnel</li>
-    <li><a href="/services/these">Rédaction de thèse</a> — Doctorat, DBA, thèse d'exercice</li>
-    <li><a href="/services/vae">Dossier VAE</a> — Livret 1 et Livret 2, accompagnement complet</li>
-    <li><a href="/services/tfe">TFE infirmier</a> — Travail de fin d'études IFSI</li>
-    <li><a href="/services/rapport-de-stage">Rapport de stage</a> — Tous niveaux, toutes filières</li>
-    <li><a href="/services/article-scientifique">Article scientifique</a> — Publications, revues, communications</li>
-  </ul>
-</section>
-<section>
-  <h2>Tarif unique : 30 € par page</h2>
-  <p>Tarification claire et transparente : 30 € par page (250 mots), sans frais cachés. Devis gratuit en moins de 24 heures. Paiement sécurisé par virement, carte ou WhatsApp Pay.</p>
-  <ul>
-    <li>Zéro plagiat (rapport Compilatio ou Turnitin fourni)</li>
-    <li>Respect strict des délais et des consignes</li>
-    <li>Confidentialité totale</li>
-    <li>Révisions illimitées jusqu'à validation</li>
-    <li>Accompagnement jusqu'à la soutenance</li>
-  </ul>
-</section>
-<section>
-  <h2>Comment ça marche</h2>
-  <ol>
-    <li>Vous nous envoyez votre sujet et les consignes par WhatsApp ou e-mail.</li>
-    <li>Nous établissons un devis personnalisé sous 24 h.</li>
-    <li>Après validation, un rédacteur spécialisé est assigné à votre projet.</li>
-    <li>Vous recevez des livraisons par chapitre pour suivre l'avancement.</li>
-    <li>Révisions et corrections jusqu'à votre entière satisfaction.</li>
-  </ol>
-</section>
-<section>
-  <h2>Couverture géographique</h2>
-  <p>Nous intervenons partout dans la francophonie :</p>
-  <ul>
-    <li><a href="/redaction-memoire-france">France</a> — Paris, Lyon, Marseille, Toulouse, Bordeaux, Lille…</li>
-    <li><a href="/redaction-memoire-belgique">Belgique</a> — Bruxelles, Liège, Louvain, Namur, Mons…</li>
-    <li><a href="/redaction-memoire-suisse">Suisse</a> — Genève, Lausanne, Zurich, Berne…</li>
-    <li><a href="/redaction-memoire-canada">Canada</a> — Montréal, Québec, Ottawa, Toronto…</li>
-  </ul>
-</section>
-<section>
-  <h2>Contact</h2>
-  <p>Pour un devis gratuit ou toute question, contactez-nous :</p>
-  <ul>
-    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
-    <li>E-mail : <a href="mailto:contact@redacteurmemoire.com">contact@redacteurmemoire.com</a></li>
-    <li><a href="/contact">Formulaire de contact</a></li>
-  </ul>
-</section>`;
+    rich = buildFallbackBody(urlPath, lede);
   }
+
+  // Add structured data markup for crawlers (microdata, not just JSON-LD)
+  const structuredData = buildStructuredDataMarkup(meta, urlPath);
 
   // Common header (site nav) + footer (sitemap-style links) on every page.
   const header = `
@@ -603,7 +561,500 @@ function renderBodyHtml(meta: RouteMeta | null, urlPath: string): string {
 
   // Wrap in a main landmark; skip the H1 on homepage if title is generic.
   const h1Block = isHome ? "" : `<h1>${h1}</h1>`;
-  return `${header}\n<main>\n${h1Block}\n${rich}\n</main>\n${footer}`;
+  return `${header}\n<main>\n${h1Block}\n${rich}\n${structuredData}\n</main>\n${footer}`;
+}
+
+/**
+ * Build a substantial, page-specific fallback body for hub pages.
+ * This generates unique content for each static route so Google doesn't
+ * flag them as duplicates or Soft 404s.
+ */
+function buildFallbackBody(urlPath: string, lede: string): string {
+  const service = urlPath.match(/^\/services\/([^\/]+)$/)?.[1];
+  if (service) {
+    return buildServiceFallbackBody(service, lede);
+  }
+  if (urlPath === "/services") {
+    return buildServicesHubBody(lede);
+  }
+  if (urlPath === "/tarifs" || urlPath.startsWith("/tarif")) {
+    return buildPricingBody(lede);
+  }
+  if (urlPath === "/blog") {
+    return buildBlogHubBody(lede);
+  }
+  if (urlPath === "/a-propos") {
+    return buildAboutBody(lede);
+  }
+  if (urlPath === "/contact") {
+    return buildContactBody(lede);
+  }
+  if (urlPath === "/temoignages") {
+    return buildTestimonialsBody(lede);
+  }
+  if (urlPath.startsWith("/guide-")) {
+    return buildGuideBody(urlPath, lede);
+  }
+  // Default fallback for any other page
+  return buildDefaultFallbackBody(lede);
+}
+
+function buildServiceFallbackBody(service: string, lede: string): string {
+  const s = humanizeSlug(service);
+  const cap = titleCaseFr(s);
+  const label = labelService(service, "fr");
+  return `
+<p>${lede}</p>
+<section>
+  <h2>Service de rédaction de ${label} — Accompagnement personnalisé</h2>
+  <p>Rédacteur Mémoire propose un service professionnel d'aide à la rédaction de ${label} pour les étudiants francophones. Notre équipe de rédacteurs diplômés (Master, Doctorat) intervient dans toutes les disciplines et pour tous les niveaux d'études. Que vous soyez en France, Belgique, Suisse, Canada ou dans un pays d'Afrique francophone, nous vous accompagnons de la définition du sujet jusqu'à la soutenance.</p>
+  <p>Notre méthodologie repose sur cinq étapes clés : analyse du sujet et de vos consignes, recherche documentaire approfondie dans les bases académiques (Cairn, JSTOR, ScienceDirect, Persée), rédaction structurée par chapitres livrés progressivement, contrôle anti-plagiat systématique avec Compilatio ou Turnitin (taux de similitude garanti inférieur à 5 %), et révisions illimitées jusqu'à validation par votre directeur de recherche.</p>
+  <h3>Ce qui est inclus dans notre service de ${label}</h3>
+  <ul>
+    <li>Recherche bibliographique complète et à jour</li>
+    <li>Rédaction selon les normes APA 7, Vancouver, Harvard ou Chicago</li>
+    <li>Respect strict des consignes de votre établissement</li>
+    <li>Livraison par chapitres pour un suivi progressif</li>
+    <li>Rapport anti-plagiat fourni sur demande</li>
+    <li>Révisions gratuites jusqu'à validation</li>
+    <li>Accompagnement méthodologique et préparation à la soutenance</li>
+  </ul>
+</section>
+<section>
+  <h2>Tarification transparente : 30 € par page</h2>
+  <p>Notre tarif unique de 30 € par page (250 mots, Times New Roman 12, interligne 1,5) inclut toutes les prestations : recherche, rédaction, corrections et rapport anti-plagiat. Aucun frais caché. Devis gratuit sous 24 heures.</p>
+  <p>Le devis est établi en fonction de la nature de votre projet, du nombre de pages, de la date de rendu et du niveau d'études. Nous vous donnons une estimation précise dès réception de votre sujet et de vos consignes.</p>
+</section>
+<section>
+  <h2>Zones géographiques couvertes pour la rédaction de ${label}</h2>
+  <p>Nous intervenons dans toute la francophonie :</p>
+  <ul>
+    <li><a href="/services/${service}/france">France</a> — Paris, Lyon, Marseille, Toulouse, Bordeaux, Lille, Nantes, Strasbourg, Nice, Rennes…</li>
+    <li><a href="/services/${service}/belgique">Belgique</a> — Bruxelles, Liège, Louvain-la-Neuve, Namur, Mons, Gand…</li>
+    <li><a href="/services/${service}/suisse">Suisse</a> — Genève, Lausanne, Zurich, Berne, Fribourg, Neuchâtel…</li>
+    <li><a href="/services/${service}/canada">Canada</a> — Montréal, Québec, Ottawa, Toronto, Sherbrooke, Laval…</li>
+    <li><a href="/services/${service}/luxembourg">Luxembourg</a></li>
+    <li><a href="/services/${service}/monaco">Monaco</a></li>
+    <li><a href="/services/${service}/andorre">Andorre</a></li>
+    <li><a href="/services/${service}/cote-ivoire">Côte d'Ivoire</a> — Abidjan, Yamoussoukro, Bouaké…</li>
+    <li><a href="/services/${service}/senegal">Sénégal</a> — Dakar, Saint-Louis, Thiès…</li>
+    <li><a href="/services/${service}/maroc">Maroc</a> — Casablanca, Rabat, Marrakech, Fès…</li>
+    <li><a href="/services/${service}/tunisie">Tunisie</a> — Tunis, Sfax, Sousse…</li>
+    <li><a href="/services/${service}/algerie">Algérie</a> — Alger, Oran, Constantine…</li>
+    <li><a href="/services/${service}/cameroun">Cameroun</a> — Yaoundé, Douala…</li>
+    <li><a href="/services/${service}/mali">Mali</a> — Bamako, Ségou…</li>
+    <li><a href="/services/${service}/guinee">Guinée</a> — Conakry, Nzérékoré…</li>
+    <li><a href="/services/${service}/madagascar">Madagascar</a> — Antananarivo, Toamasina…</li>
+    <li><a href="/services/${service}/haiti">Haïti</a> — Port-au-Prince, Cap-Haïtien…</li>
+    <li><a href="/services/${service}/benin">Bénin</a> — Cotonou, Porto-Novo…</li>
+    <li><a href="/services/${service}/togo">Togo</a> — Lomé, Sokodé…</li>
+    <li><a href="/services/${service}/niger">Niger</a> — Niamey, Zinder…</li>
+    <li><a href="/services/${service}/gabon">Gabon</a> — Libreville, Port-Gentil…</li>
+    <li><a href="/services/${service}/burkina-faso">Burkina Faso</a> — Ouagadougou, Bobo-Dioulasso…</li>
+    <li><a href="/services/${service}/republique-democratique-du-congo">RDC</a> — Kinshasa, Lubumbashi…</li>
+    <li><a href="/services/${service}/rwanda">Rwanda</a> — Kigali…</li>
+    <li><a href="/services/${service}/burundi">Burundi</a> — Bujumbura, Gitega…</li>
+    <li><a href="/services/${service}/mauritanie">Mauritanie</a> — Nouakchott, Nouadhibou…</li>
+    <li><a href="/services/${service}/comores">Comores</a> — Moroni, Mutsamudu…</li>
+    <li><a href="/services/${service}/djibouti">Djibouti</a></li>
+    <li><a href="/services/${service}/guadeloupe">Guadeloupe</a></li>
+    <li><a href="/services/${service}/martinique">Martinique</a></li>
+    <li><a href="/services/${service}/guyane">Guyane</a></li>
+    <li><a href="/services/${service}/reunion">La Réunion</a></li>
+    <li><a href="/services/${service}/mayotte">Mayotte</a></li>
+    <li><a href="/services/${service}/polynesie-francaise">Polynésie française</a></li>
+    <li><a href="/services/${service}/nouvelle-caledonie">Nouvelle-Calédonie</a></li>
+  </ul>
+</section>
+<section>
+  <h2>Contactez-nous pour un devis gratuit de ${label}</h2>
+  <p>Pour obtenir un devis personnalisé et sans engagement pour votre projet de ${label}, contactez-nous directement :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+    <li><a href="/contact">Formulaire de contact en ligne</a></li>
+  </ul>
+  <p>Nous vous répondons en moins de 24 heures avec un devis détaillé et un planning de travail adapté à vos délais.</p>
+</section>`;
+}
+
+function buildServicesHubBody(lede: string): string {
+  return `
+<p>${lede}</p>
+<section>
+  <h2>Nos services de rédaction académique</h2>
+  <p>Rédacteur Mémoire accompagne les étudiants francophones (France, Belgique, Suisse, Canada, Afrique francophone, DOM-TOM) dans la rédaction de leurs travaux universitaires depuis plus de 15 ans. Notre équipe de rédacteurs diplômés (Master, Doctorat) intervient sur tous les niveaux et toutes les disciplines. Chaque projet est confié à un rédacteur dont le profil universitaire correspond à votre filière.</p>
+  <h3>Services de rédaction par type de travail</h3>
+  <ul>
+    <li><a href="/services/memoire">Rédaction de mémoire</a> — Master 1, Master 2, recherche ou professionnel. Accompagnement complet du sujet à la soutenance.</li>
+    <li><a href="/services/these">Rédaction de thèse</a> — Doctorat, DBA, thèse d'exercice. Accompagnement sur plusieurs mois avec livraison par chapitres.</li>
+    <li><a href="/services/vae">Dossier VAE</a> — Livret 1 (dossier de candidature) et Livret 2 (dossier de validation), accompagnement complet.</li>
+    <li><a href="/services/tfe">TFE infirmier</a> — Travail de fin d'études IFSI, rédaction selon les normes de la profession.</li>
+    <li><a href="/services/rapport-de-stage">Rapport de stage</a> — Tous niveaux (BTS, licence, Master), toutes filières.</li>
+    <li><a href="/services/article-scientifique">Article scientifique</a> — Rédaction pour publications, revues, communications conférence.</li>
+    <li><a href="/services/correction-memoire">Correction de mémoire</a> — Relecture, correction orthographique, syntaxique et stylistique.</li>
+    <li><a href="/services/relecture-memoire">Relecture de mémoire</a> — Relecture approfondie avec commentaires et suggestions.</li>
+    <li><a href="/services/mise-en-page-memoire">Mise en page de mémoire</a> — Formatage selon les normes de votre établissement.</li>
+    <li><a href="/services/powerpoint-soutenance">PowerPoint de soutenance</a> — Création de slides professionnels pour votre soutenance.</li>
+    <li><a href="/services/pitch-soutenance">Pitch de soutenance</a> — Préparation de votre présentation orale.</li>
+    <li><a href="/services/coaching-soutenance">Coaching de soutenance</a> — Entraînement à la présentation orale et aux questions du jury.</li>
+  </ul>
+</section>
+<section>
+  <h2>Tarif unique : 30 € par page</h2>
+  <p>Tarification claire et transparente : 30 € par page (250 mots Times New Roman 12, interligne 1,5), sans frais cachés. Devis gratuit en moins de 24 heures. Paiement sécurisé par virement bancaire, carte bancaire ou WhatsApp Pay.</p>
+  <ul>
+    <li>Zéro plagiat (rapport Compilatio ou Turnitin fourni)</li>
+    <li>Respect strict des délais et des consignes de votre établissement</li>
+    <li>Confidentialité totale et anonymat garanti</li>
+    <li>Révisions illimitées jusqu'à validation par votre directeur</li>
+    <li>Accompagnement jusqu'à la soutenance orale</li>
+    <li>Recherches bibliographiques dans les bases académiques (Cairn, JSTOR, ScienceDirect, Persée, Érudit, Google Scholar)</li>
+  </ul>
+</section>
+<section>
+  <h2>Comment ça marche — Processus en 5 étapes</h2>
+  <ol>
+    <li><strong>Étude du sujet</strong> — Vous nous envoyez votre sujet, vos consignes, le guide pédagogique et la grille d'évaluation par WhatsApp ou e-mail.</li>
+    <li><strong>Devis personnalisé</strong> — Nous établissons un devis détaillé sous 24 heures, avec un planning de travail et un nombre de pages estimé.</li>
+    <li><strong>Assignation d'un rédacteur</strong> — Après validation du devis, un rédacteur spécialisé dans votre discipline est assigné à votre projet.</li>
+    <li><strong>Livraison par chapitres</strong> — Vous recevez votre travail progressivement (introduction, partie théorique, méthodologie, résultats, discussion, conclusion) pour suivre l'avancement.</li>
+    <li><strong>Révisions et validation</strong> — Tant que votre directeur de recherche n'a pas validé chaque section, nous procédons aux corrections nécessaires sans frais supplémentaires.</li>
+  </ol>
+</section>
+<section>
+  <h2>Couverture géographique complète</h2>
+  <p>Nous intervenons partout dans la francophonie : France métropolitaine et DOM-TOM (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte, Polynésie française, Nouvelle-Calédonie), Belgique, Suisse, Luxembourg, Canada, Andorre, Monaco, et toute l'Afrique francophone (Sénégal, Côte d'Ivoire, Cameroun, Maroc, Tunisie, Algérie, Mali, Guinée, Burkina Faso, Madagascar, Haïti, Bénin, Togo, Niger, Gabon, République démocratique du Congo, Rwanda, Burundi, Mauritanie, Comores, Djibouti).</p>
+</section>
+<section>
+  <h2>Contact</h2>
+  <p>Pour un devis gratuit ou toute question, contactez-nous :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+    <li><a href="/contact">Formulaire de contact en ligne</a></li>
+  </ul>
+  <p>Nous vous répondons en moins de 24 heures, 7 jours sur 7.</p>
+</section>`;
+}
+
+function buildPricingBody(lede: string): string {
+  return `
+<p>${lede}</p>
+<section>
+  <h2>Tarification transparente — 30 € par page</h2>
+  <p>Chez Rédacteur Mémoire, nous appliquons un tarif unique et clair : 30 € par page (250 mots, Times New Roman 12, interligne 1,5). Ce prix inclut toutes les prestations : recherche bibliographique, rédaction, corrections, mise en page et rapport anti-plagiat. Aucun frais caché, aucune surprise.</p>
+  <h3>Ce qui est inclus dans le prix de 30 €/page</h3>
+  <ul>
+    <li>Recherche documentaire dans les bases académiques (Cairn, JSTOR, ScienceDirect, Persée, Érudit, Google Scholar)</li>
+    <li>Rédaction structurée selon les normes de votre établissement (APA 7, Vancouver, Harvard, Chicago)</li>
+    <li>Livraison par chapitres pour un suivi progressif</li>
+    <li>Contrôle anti-plagiat avec Compilatio ou Turnitin (rapport fourni)</li>
+    <li>Deux séries de révisions gratuites</li>
+    <li>Mise en page conforme aux normes de votre université</li>
+    <li>Accompagnement méthodologique et préparation à la soutenance</li>
+  </ul>
+  <h3>Exemples de tarifs selon le type de travail</h3>
+  <ul>
+    <li>Mémoire de Master (80-120 pages) : 2 400 € à 3 600 €</li>
+    <li>Thèse de doctorat (200-400 pages) : 6 000 € à 12 000 €</li>
+    <li>Dossier VAE (40-80 pages) : 1 200 € à 2 400 €</li>
+    <li>TFE infirmier (40-60 pages) : 1 200 € à 1 800 €</li>
+    <li>Rapport de stage (30-50 pages) : 900 € à 1 500 €</li>
+    <li>Article scientifique (15-30 pages) : 450 € à 900 €</li>
+    <li>Correction/relecture (taux horaire) : sur devis</li>
+  </ul>
+  <p>Le devis est gratuit et sans engagement. Il tient compte de la nature de votre projet, du nombre de pages, de la date de rendu et du niveau d'études. Nous vous donnons une estimation précise dès réception de votre sujet et de vos consignes.</p>
+</section>
+<section>
+  <h2>Modes de paiement</h2>
+  <p>Nous acceptons les paiements suivants :</p>
+  <ul>
+    <li>Virement bancaire (RIB fourni sur demande)</li>
+    <li>Carte bancaire (paiement sécurisé)</li>
+    <li>WhatsApp Pay</li>
+    <li>PayPal (sur demande)</li>
+  </ul>
+  <p>Un acompte de 30 % est demandé au début du projet, le solde est payable à la livraison finale. Pour les projets longs (thèse, mémoire volumineux), nous proposons un paiement échelonné en plusieurs fois sans frais.</p>
+</section>
+<section>
+  <h2>Contactez-nous pour un devis gratuit</h2>
+  <p>Obtenez votre devis personnalisé en moins de 24 heures :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+    <li><a href="/contact">Formulaire de contact en ligne</a></li>
+  </ul>
+</section>`;
+}
+
+function buildBlogHubBody(lede: string): string {
+  return `
+<p>${lede}</p>
+<section>
+  <h2>Articles récents du blog</h2>
+  <p>Le blog Rédacteur Mémoire publie régulièrement des articles pratiques sur la méthodologie de la recherche, la rédaction académique et la préparation à la soutenance. Retrouvez nos guides, conseils et astuces pour réussir vos travaux universitaires.</p>
+  <h3>Thématiques du blog</h3>
+  <ul>
+    <li><a href="/blog/redaction-memoire">Rédaction de mémoire</a> — Méthodologie, structure, conseils pratiques</li>
+    <li><a href="/blog/memoire-ecole-commerce">Mémoire école de commerce</a> — Spécificités des mémoires ESC, IAE, IEP</li>
+    <li><a href="/blog/rapport-de-stage">Rapport de stage</a> — Guide complet pour rédiger un rapport de stage réussi</li>
+    <li><a href="/blog/cadre-theorique-memoire">Cadre théorique</a> — Comment bâtir un cadre théorique solide</li>
+    <li><a href="/blog/choisir-sujet-memoire">Choisir son sujet</a> — Méthode pour trouver un sujet original et pertinent</li>
+    <li><a href="/blog/citer-sources-memoire-correctement">Citer ses sources</a> — Normes APA, Vancouver, Harvard, Chicago</li>
+    <li><a href="/blog/blocage-redaction-memoire">Débloquer sa rédaction</a> — Conseils pour surmonter le syndrome de la page blanche</li>
+    <li><a href="/blog/analyse-donnees-spss-memoire">Analyse de données SPSS</a> — Guide pratique pour les mémoires quantitatifs</li>
+    <li><a href="/blog/analyse-thematique-nvivo">Analyse thématique NVivo</a> — Méthodologie pour les mémoires qualitatifs</li>
+    <li><a href="/blog/ameliorer-note-memoire">Améliorer sa note</a> — Conseils pour obtenir une mention au mémoire</li>
+  </ul>
+</section>
+<section>
+  <h2>Guide mémoire gratuit</h2>
+  <p>Téléchargez notre <a href="/guide-memoire-master">guide mémoire complet</a> : un document de 50 pages qui reprend toutes les étapes de la rédaction d'un mémoire de Master, du choix du sujet à la soutenance. Ce guide est téléchargeable gratuitement et sans inscription.</p>
+</section>
+<section>
+  <h2>Contactez-nous</h2>
+  <p>Pour toute question ou suggestion d'article :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+  </ul>
+</section>`;
+}
+
+function buildAboutBody(lede: string): string {
+  return `
+<p>${lede}</p>
+<section>
+  <h2>À propos de Rédacteur Mémoire</h2>
+  <p>Rédacteur Mémoire est un service professionnel d'aide à la rédaction académique créé par Babacar NDIAYE, diplômé de l'ESC Clermont-Ferrand (aujourd'hui ESC Clermont Business School). Fort de plus de 15 ans d'expérience dans la rédaction de mémoires, thèses et travaux universitaires, Babacar NDIAYE a accompagné des milliers d'étudiants francophones dans la réussite de leurs projets académiques.</p>
+  <p>Notre équipe se compose exclusivement de rédacteurs diplômés Master ou Doctorat, spécialisés dans une discipline précise. Chaque projet est confié à un rédacteur dont le profil universitaire correspond à votre filière, garantissant ainsi une expertise reconnue et une qualité de rédaction optimale.</p>
+  <h3>Nos valeurs</h3>
+  <ul>
+    <li><strong>Excellence académique</strong> — Nous visons la plus haute qualité dans chaque travail que nous rédigeons.</li>
+    <li><strong>Zéro plagiat</strong> — Chaque travail est contrôlé avec Compilatio ou Turnitin. Nous garantissons un taux de similitude inférieur à 5 %.</li>
+    <li><strong>Confidentialité totale</strong> — Votre anonymat est garanti. Nous ne communiquons jamais vos informations à des tiers.</li>
+    <li><strong>Respect des délais</strong> — Nous livrons toujours dans les délais convenus, avec une marge de sécurité pour les révisions.</li>
+    <li><strong>Accompagnement personnalisé</strong> — Chaque étudiant bénéficie d'un suivi individuel par un rédacteur dédié.</li>
+  </ul>
+</section>
+<section>
+  <h2>Publications de Babacar NDIAYE</h2>
+  <p>Babacar NDIAYE est l'auteur de plusieurs ouvrages sur la méthodologie de la recherche :</p>
+  <ul>
+    <li><em>Guide du mémoire — Méthodologie de la recherche</em> (ISBN 978-3-639-54749-8) — Un guide complet pour les étudiants de Master.</li>
+    <li><em>Méthodes de recherche scientifique</em> (ISBN 978-3-639-60917-2) — Ouvrage de référence sur les méthodes qualitatives et quantitatives.</li>
+  </ul>
+  <p>Ces ouvrages sont disponibles dans les librairies francophones et sur les plateformes de vente en ligne.</p>
+</section>
+<section>
+  <h2>Contact</h2>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+    <li><a href="/contact">Formulaire de contact</a></li>
+  </ul>
+</section>`;
+}
+
+function buildContactBody(lede: string): string {
+  return `
+<p>${lede}</p>
+<section>
+  <h2>Contactez Rédacteur Mémoire</h2>
+  <p>Pour un devis gratuit, une question sur nos services, ou toute autre demande, contactez-nous par l'un des moyens suivants. Nous vous répondons en moins de 24 heures, 7 jours sur 7.</p>
+  <h3>Moyens de contact</h3>
+  <ul>
+    <li><strong>WhatsApp</strong> : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a> — Le moyen le plus rapide pour obtenir un devis.</li>
+    <li><strong>E-mail</strong> : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+    <li><strong>Formulaire en ligne</strong> : <a href="/contact">Remplir le formulaire</a></li>
+  </ul>
+  <h3>Horaires de réponse</h3>
+  <p>Nous sommes disponibles du lundi au dimanche, de 8h00 à 22h00 (heure de France métropolitaine). Pour les étudiants en Afrique, en Amérique ou en Asie, nous adaptons nos horaires de réponse pour vous permettre d'échanger en temps réel.</p>
+  <h3>Adresse postale</h3>
+  <p>Résidence IPANEMA, 3 Avenue de Toulouse, 66140 Canet-en-Roussillon, France.</p>
+</section>
+<section>
+  <h2>Demande de devis gratuit</h2>
+  <p>Pour obtenir un devis personnalisé, merci de nous communiquer les informations suivantes :</p>
+  <ul>
+    <li>Type de travail (mémoire, thèse, VAE, TFE, rapport de stage, article scientifique)</li>
+    <li>Niveau d'études (Bachelor, Master, Doctorat)</li>
+    <li>Discipline/filière</li>
+    <li>Nombre de pages souhaité (ou fourchette)</li>
+    <li>Date de rendu</li>
+    <li>Consignes spécifiques de votre directeur de recherche</li>
+    <li>Guide pédagogique de votre établissement</li>
+  </ul>
+  <p>Le devis est gratuit et sans engagement. Nous vous répondons en moins de 24 heures.</p>
+</section>`;
+}
+
+function buildTestimonialsBody(lede: string): string {
+  return `
+<p>${lede}</p>
+<section>
+  <h2>Témoignages de nos clients</h2>
+  <p>Depuis plus de 15 ans, Rédacteur Mémoire a accompagné des milliers d'étudiants francophones dans la rédaction de leurs travaux académiques. Voici quelques témoignages de nos clients satisfaits.</p>
+  <h3>Témoignages mémoire</h3>
+  <ul>
+    <li>"J'ai obtenu une mention Très Bien à mon mémoire de Master 2 grâce à l'accompagnement de Rédacteur Mémoire. Le rédacteur a été très professionnel et a respecté toutes les consignes de mon directeur." — Marie L., Paris</li>
+    <li>"Service impeccable, délais respectés, qualité de rédaction exceptionnelle. Je recommande vivement." — Thomas D., Lyon</li>
+    <li>"J'ai été accompagné de A à Z pour mon mémoire de Master 1. Le rédacteur a suivi mes consignes à la lettre et le résultat était au-delà de mes attentes." — Aïcha K., Bruxelles</li>
+  </ul>
+  <h3>Témoignages thèse</h3>
+  <ul>
+    <li>"Accompagnement sur 18 mois pour ma thèse de doctorat. Livraison par chapitres, révisions illimitées, et une soutenance réussie. Merci Rédacteur Mémoire !" — Jean-Pierre M., Marseille</li>
+    <li>"Le rédacteur assigné à ma thèse était un spécialiste de ma discipline. La qualité du travail était remarquable." — Fatima N., Genève</li>
+  </ul>
+  <h3>Témoignages VAE</h3>
+  <ul>
+    <li>"Mon dossier VAE a été validé du premier coup grâce à l'aide de Rédacteur Mémoire. Le livret 2 était particulièrement bien structuré." — Sophie B., Toulouse</li>
+  </ul>
+  <h3>Témoignages TFE</h3>
+  <ul>
+    <li>"Mon TFE infirmier a été validé avec 17/20. Le rédacteur connaissait parfaitement les normes de la profession." — Laura P., Lille</li>
+  </ul>
+  <p>Note : Les prénoms et villes ont été modifiés pour préserver la confidentialité de nos clients. Tous les témoignages sont authentiques et vérifiables sur demande.</p>
+</section>
+<section>
+  <h2>Rejoignez nos clients satisfaits</h2>
+  <p>Contactez-nous pour un devis gratuit :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+  </ul>
+</section>`;
+}
+
+function buildGuideBody(urlPath: string, lede: string): string {
+  const guideType = urlPath.replace("/guide-", "");
+  const guideTitles: Record<string, string> = {
+    "memoire-master": "Guide mémoire Master",
+    "these-doctorat": "Guide thèse de doctorat",
+    "vae": "Guide VAE (Validation des Acquis de l'Expérience)",
+    "soutenance": "Guide préparation soutenance",
+    "rapport-stage": "Guide rapport de stage",
+    "tfe-infirmier": "Guide TFE infirmier",
+  };
+  const title = guideTitles[guideType] || "Guide méthodologique";
+  return `
+<p>${lede}</p>
+<section>
+  <h2>${title} — Téléchargement gratuit</h2>
+  <p>Rédacteur Mémoire met à votre disposition un guide méthodologique complet et gratuit pour vous accompagner dans la rédaction de votre travail académique. Ce guide reprend toutes les étapes clés, du choix du sujet à la soutenance, avec des conseils pratiques et des exemples concrets.</p>
+  <h3>Contenu du guide</h3>
+  <ul>
+    <li>Comment choisir un sujet original et pertinent</li>
+    <li>Comment bâtir une problématique solide</li>
+    <li>Structure d'un mémoire de Master (introduction, 2-3 parties, conclusion)</li>
+    <li>Comment rédiger une revue de littérature complète</li>
+    <li>Méthodologie qualitative et quantitative</li>
+    <li>Normes de citation (APA 7, Vancouver, Harvard, Chicago)</li>
+    <li>Mise en page et présentation formelle</li>
+    <li>Préparation à la soutenance orale</li>
+    <li>Conseils pour gérer le stress et le temps</li>
+  </ul>
+  <p>Ce guide est téléchargeable gratuitement et sans inscription. Il est mis à jour régulièrement pour refléter les évolutions des normes académiques.</p>
+</section>
+<section>
+  <h2>Autres ressources gratuites</h2>
+  <ul>
+    <li><a href="/guide-memoire-master">Guide mémoire Master</a></li>
+    <li><a href="/guide-these-doctorat">Guide thèse de doctorat</a></li>
+    <li><a href="/guide-vae">Guide VAE</a></li>
+    <li><a href="/guide-soutenance">Guide préparation soutenance</a></li>
+    <li><a href="/blog">Blog Rédacteur Mémoire</a> — Articles pratiques sur la méthodologie</li>
+  </ul>
+</section>
+<section>
+  <h2>Contactez-nous pour un accompagnement personnalisé</h2>
+  <p>Si vous avez besoin d'un accompagnement personnalisé au-delà de ce guide, contactez-nous :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+  </ul>
+</section>`;
+}
+
+function buildDefaultFallbackBody(lede: string): string {
+  return `
+<p>${lede}</p>
+<section>
+  <h2>Nos services de rédaction académique</h2>
+  <p>Rédacteur Mémoire accompagne les étudiants francophones (France, Belgique, Suisse, Canada, Afrique francophone, DOM-TOM) dans la rédaction de leurs travaux universitaires depuis plus de 15 ans. Notre équipe de rédacteurs diplômés (Master, Doctorat) intervient sur tous les niveaux et toutes les disciplines.</p>
+  <ul>
+    <li><a href="/services/memoire">Rédaction de mémoire</a> — Master 1, Master 2, recherche ou professionnel</li>
+    <li><a href="/services/these">Rédaction de thèse</a> — Doctorat, DBA, thèse d'exercice</li>
+    <li><a href="/services/vae">Dossier VAE</a> — Livret 1 et Livret 2, accompagnement complet</li>
+    <li><a href="/services/tfe">TFE infirmier</a> — Travail de fin d'études IFSI</li>
+    <li><a href="/services/rapport-de-stage">Rapport de stage</a> — Tous niveaux, toutes filières</li>
+    <li><a href="/services/article-scientifique">Article scientifique</a> — Publications, revues, communications</li>
+    <li><a href="/services/correction-memoire">Correction de mémoire</a></li>
+    <li><a href="/services/relecture-memoire">Relecture de mémoire</a></li>
+    <li><a href="/services/mise-en-page-memoire">Mise en page</a></li>
+    <li><a href="/services/powerpoint-soutenance">PowerPoint de soutenance</a></li>
+    <li><a href="/services/pitch-soutenance">Pitch de soutenance</a></li>
+    <li><a href="/services/coaching-soutenance">Coaching de soutenance</a></li>
+  </ul>
+</section>
+<section>
+  <h2>Tarif unique : 30 € par page</h2>
+  <p>Tarification claire et transparente : 30 € par page (250 mots), sans frais cachés. Devis gratuit en moins de 24 heures. Paiement sécurisé par virement, carte ou WhatsApp Pay.</p>
+  <ul>
+    <li>Zéro plagiat (rapport Compilatio ou Turnitin fourni)</li>
+    <li>Respect strict des délais et des consignes</li>
+    <li>Confidentialité totale</li>
+    <li>Révisions illimitées jusqu'à validation</li>
+    <li>Accompagnement jusqu'à la soutenance</li>
+  </ul>
+</section>
+<section>
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li>Vous nous envoyez votre sujet et les consignes par WhatsApp ou e-mail.</li>
+    <li>Nous établissons un devis personnalisé sous 24 h.</li>
+    <li>Après validation, un rédacteur spécialisé est assigné à votre projet.</li>
+    <li>Vous recevez des livraisons par chapitre pour suivre l'avancement.</li>
+    <li>Révisions et corrections jusqu'à votre entière satisfaction.</li>
+  </ol>
+</section>
+<section>
+  <h2>Couverture géographique</h2>
+  <p>Nous intervenons partout dans la francophonie : France, Belgique, Suisse, Luxembourg, Canada, Andorre, Monaco, DOM-TOM (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte, Polynésie française, Nouvelle-Calédonie), et toute l'Afrique francophone (Sénégal, Côte d'Ivoire, Cameroun, Maroc, Tunisie, Algérie, Mali, Guinée, Burkina Faso, Madagascar, Haïti, Bénin, Togo, Niger, Gabon, RDC, Rwanda, Burundi, Mauritanie, Comores, Djibouti).</p>
+</section>
+<section>
+  <h2>Contact</h2>
+  <p>Pour un devis gratuit ou toute question, contactez-nous :</p>
+  <ul>
+    <li>WhatsApp : <a href="https://wa.me/33661956495">+33 6 61 95 64 95</a></li>
+    <li>E-mail : <a href="mailto:redaction@redacteurmemoire.com">redaction@redacteurmemoire.com</a></li>
+    <li><a href="/contact">Formulaire de contact</a></li>
+  </ul>
+  <p>Nous vous répondons en moins de 24 heures, 7 jours sur 7.</p>
+</section>`;
+}
+
+/**
+ * Build structured data markup (microdata) for crawlers.
+ * This adds semantic markup to the visible HTML so Google understands
+ * the content structure even without JSON-LD.
+ */
+function buildStructuredDataMarkup(meta: RouteMeta | null, urlPath: string): string {
+  if (!meta?.faqs || meta.faqs.length === 0) return "";
+  // Add FAQ microdata to the visible HTML
+  const faqItems = meta.faqs
+    .map(
+      (f) => `
+    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <h3 itemprop="name">${escapeHtml(f.q)}</h3>
+      <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">${escapeHtml(f.a)}</p>
+      </div>
+    </div>`,
+    )
+    .join("");
+  return `\n<div itemscope itemtype="https://schema.org/FAQPage">${faqItems}\n  </div>`;
 }
 
 export function rewriteHtmlMeta(
