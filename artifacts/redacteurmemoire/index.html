@@ -151,10 +151,12 @@
     }
     </script>
 
+    <!-- Organization — valide sur toutes les pages (pas de LocalBusiness ici) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": "Organization",
+      "@id": "https://www.redacteurmemoire.com/#organization",
       "name": "Rédacteur Mémoire",
       "alternateName": "Performance Consulting Groupe",
       "url": "https://www.redacteurmemoire.com",
@@ -167,20 +169,15 @@
         "@type": "PostalAddress",
         "streetAddress": "Résidence IPANEMA 3 Avenue de Toulouse",
         "addressLocality": "Canet-en-Roussillon",
+        "addressRegion": "Occitanie",
         "postalCode": "66140",
         "addressCountry": "FR"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 42.7072,
-        "longitude": 3.0031
       },
       "founder": {
         "@type": "Person",
         "name": "Babacar NDIAYE",
         "alumniOf": "ESC Clermont-Ferrand"
       },
-      "priceRange": "30€/page",
       "areaServed": [
         { "@type": "Country", "name": "France" },
         { "@type": "Country", "name": "Belgium" },
@@ -214,12 +211,6 @@
         "https://www.facebook.com/RedacteurMemoire",
         "https://www.youtube.com/@redacteurmemoire"
       ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "08:00",
-        "closes": "22:00"
-      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",

@@ -135,28 +135,20 @@ const SAME_AS = [
   "https://www.youtube.com/@redacteurmemoire",
 ];
 
-/** LocalBusiness — only on geo pages. */
-export function localBusinessLd(r: ResolvedMatrix) {
+/** Geo Organization — only on geo pages (Organization + areaServed avoids LocalBusiness address requirement). */
+export function geoOrgLd(r: ResolvedMatrix) {
   const placeName = r.city ? `${r.city.name}, ${r.country!.name}` : r.country!.name;
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Organization",
+    "@id": `${SITE.url}/#org-${r.country!.slug}${r.city ? '-' + r.city.slug : ''}`,
     "name": `${SITE.name} — ${placeName}`,
     "url": SITE.url,
     "telephone": SITE.phone,
     "email": SITE.email,
     "sameAs": SAME_AS,
     "areaServed": { "@type": "Place", "name": placeName },
-    "priceRange": "€€",
     "image": `${SITE.url}/opengraph.jpg`,
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "08:00",
-        "closes": "22:00",
-      },
-    ],
   };
 }
 
@@ -201,7 +193,7 @@ export function buildAllStructuredData(r: ResolvedMatrix, c: PageContent, canoni
   items.push(breadcrumbListLd(buildBreadcrumbs(r)));
   items.push(faqLd(c));
   items.push(serviceLd(r, c, canonicalPath));
-  if (r.country) items.push(localBusinessLd(r));
+  if (r.country) items.push(geoOrgLd(r));
   if (r.rubric) items.push(howToLd(r, c, canonicalPath));
   if (r.school) items.push(courseLd(r, c));
   return items;
