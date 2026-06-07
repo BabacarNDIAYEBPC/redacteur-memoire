@@ -1216,6 +1216,19 @@ export function Home() {
                 <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" /> Comment passer sous 5% de plagiat</li>
                 <li className="flex gap-2"><CheckCircle className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" /> Préparer une soutenance qui convainc le jury</li>
               </ul>
+              <div className="mt-5 pt-4 border-t border-gray-100">
+                <p className="text-sm text-gray-600 mb-2">
+                  <strong>Vous débutez ?</strong> Consultez d'abord notre guide :
+                </p>
+                <Link
+                  href="/blog/comment-faire-un-memoire"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary hover:underline transition-colors"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Comment faire un mémoire : guide complet étape par étape
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
             <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100">
               <LeadMagnetForm />
