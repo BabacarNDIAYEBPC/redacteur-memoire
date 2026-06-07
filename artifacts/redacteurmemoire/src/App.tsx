@@ -55,7 +55,7 @@ const StructurerMemoire = lazy(() => import("./pages/blog/StructurerMemoire").th
 const NormesAPA = lazy(() => import("./pages/blog/NormesAPA").then(m => ({ default: m.NormesAPA })));
 const ReussirSoutenance = lazy(() => import("./pages/blog/ReussirSoutenance").then(m => ({ default: m.ReussirSoutenance })));
 const EviterPlagiat = lazy(() => import("./pages/blog/EviterPlagiat").then(m => ({ default: m.EviterPlagiat })));
-const CommentFaireMemoire = lazy(() => import("./pages/blog/CommentFaireMemoire").then(m => ({ default: m.CommentFaireMemoire })));
+const CommentFaireMemoire = lazy(() => import("./pages/CommentFaireMemoire").then(m => ({ default: m.CommentFaireMemoire })));
 const BlogArticleDynamic = lazy(() => import("./pages/blog/BlogArticleDynamic").then(m => ({ default: m.BlogArticleDynamic })));
 const FAQ = lazy(() => import("./pages/FAQ").then(m => ({ default: m.FAQ })));
 const StatistiquesRedaction = lazy(() => import("./pages/StatistiquesRedaction").then(m => ({ default: m.StatistiquesRedaction })));
@@ -131,7 +131,6 @@ function Router() {
         <Route path="/blog/normes-apa-guide-complet" component={NormesAPA} />
         <Route path="/blog/comment-reussir-soutenance-these" component={ReussirSoutenance} />
         <Route path="/blog/eviter-plagiat-memoire" component={EviterPlagiat} />
-        <Route path="/blog/comment-faire-un-memoire" component={CommentFaireMemoire} />
         {/* Catch-all for programmatic blog articles (must come AFTER the explicit ones) */}
         <Route path="/blog/:slug" component={BlogArticleDynamic} />
         <Route path="/contact" component={Contact} />

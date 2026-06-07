@@ -56,6 +56,15 @@ const MANUAL: ListItem[] = [
     category: "Anti-plagiat",
     imageUrl: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=800&q=80",
   },
+  {
+    slug: "comment-faire-un-memoire",
+    title: "Comment faire un mémoire : le guide complet étape par étape en 2026",
+    excerpt: "Comment faire un mémoire de Master ou licence ? Du choix du sujet à la soutenance, découvrez la méthodologie complète : plan, problématique, rédaction, mise en page. Guide 2026.",
+    date: "7 juin 2026",
+    author: AUTHOR,
+    category: "Méthodologie",
+    imageUrl: "https://www.redacteurmemoire.com/blog/images/comment-faire-un-memoire-cover.png",
+  },
 ];
 
 const PROG: ListItem[] = BLOG_TOPICS.map((t) => ({
