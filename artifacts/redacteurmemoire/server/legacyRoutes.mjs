@@ -296,5 +296,10 @@ export function matchLegacy(urlPath) {
     return { type: "redirect", target: REDIRECT_MAP[normalized] };
   }
 
+  // 3. Blog article → guide page redirects (canonical consolidation)
+  if (normalized === "/blog/comment-faire-un-memoire") {
+    return { type: "redirect", target: "/comment-faire-un-memoire" };
+  }
+
   return null;
 }

@@ -248,11 +248,21 @@
       }
     }
     </script>
-  </head>
-  <body>
+
     <style>
+      /* ══ CRITICAL CSS — Anti-FOUC : masque le contenu jusqu'à chargement des styles ══ */
       html, body { margin: 0; padding: 0; background: #ffffff; color: #1a1a1a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-      #root { min-height: 100vh; }
+      #root { min-height: 100vh; opacity: 0; transition: opacity .15s ease-out; }
+      #root.__rm_ready { opacity: 1; }
+      /* Layout critique */
+      .min-h-screen { min-height: 100vh; }
+      .flex { display: flex; }
+      .flex-col { flex-direction: column; }
+      .bg-white { background-color: #ffffff; }
+      .bg-primary { background-color: #0f172a; }
+      .text-white { color: #ffffff; }
+      .text-primary { color: #0f172a; }
+      /* Spinner de boot */
       .__rm_boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px; background: #ffffff; z-index: 9999; transition: opacity .25s ease-out; }
       .__rm_boot.__hide { opacity: 0; pointer-events: none; }
       .__rm_boot_logo { font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: .5px; color: #1a1a1a; }
@@ -260,6 +270,8 @@
       .__rm_boot_spinner { width: 28px; height: 28px; border: 2px solid #ececec; border-top-color: #1a6fb5; border-radius: 50%; animation: __rm_spin .8s linear infinite; }
       @keyframes __rm_spin { to { transform: rotate(360deg); } }
     </style>
+  </head>
+  <body>
     <div id="root"></div>
     <div class="__rm_boot" id="__rm_boot">
       <div class="__rm_boot_logo">Rédacteur Mémoire</div>
@@ -273,16 +285,17 @@
         var hide = function () {
           if (hidden) return;
           hidden = true;
-          var el = document.getElementById("__rm_boot");
-          if (!el) return;
-          el.classList.add("__hide");
-          setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 280);
+          var boot = document.getElementById("__rm_boot");
+          var root = document.getElementById("root");
+          if (root) root.classList.add("__rm_ready");
+          if (!boot) return;
+          boot.classList.add("__hide");
+          setTimeout(function () { if (boot && boot.parentNode) boot.parentNode.removeChild(boot); }, 280);
         };
-        // Hide as soon as React has rendered content into #root
+        // Reveal content as soon as React has rendered into #root
         var checkReady = function () {
           var root = document.getElementById("root");
           if (root && root.children.length > 0) {
-            // Double rAF to be sure styles are applied before fade-out
             requestAnimationFrame(function () {
               requestAnimationFrame(hide);
             });
@@ -294,7 +307,7 @@
           if (checkReady()) clearInterval(poll);
         }, 30);
         // Failsafes
-        window.addEventListener("load", function () { setTimeout(hide, 100); });
+        window.addEventListener("load", function () { setTimeout(hide, 80); });
         setTimeout(hide, 6000);
       })();
     </script>

@@ -46,6 +46,7 @@ export const SPA_KNOWN_ROUTES: Set<string> = new Set([
   "/comment-elaborer-le-guide-dentretien",
   "/redaction-de-these",
   "/quels-sont-les-differents-types-de-memoires",
+  "/comment-faire-un-memoire",
 ]);
 
 // ---------------------------------------------------------------------------
