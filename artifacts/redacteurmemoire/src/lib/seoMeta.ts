@@ -1211,6 +1211,69 @@ function buildFaqJsonLd(meta: RouteMeta | null, urlPath: string): string {
   return `\n    <script type="application/ld+json">${JSON.stringify(faqPage)}</script>`;
 }
 
+/** JSON-LD BreadcrumbList for sitelinks in Google SERP (injected into <head>) */
+function buildBreadcrumbJsonLd(urlPath: string): string {
+  const parts = urlPath.split("/").filter(Boolean);
+  if (parts.length === 0) return "";
+
+  const crumbs: { name: string; item: string }[] = [{ name: "Accueil", item: "https://www.redacteurmemoire.com/" }];
+
+  let currentPath = "";
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    currentPath += `/${part}`;
+    let name = part.replace(/-/g, " ");
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+    // Map known slugs to human labels
+    if (part === "services") name = "Services";
+    else if (part === "memoire") name = "Mémoire";
+    else if (part === "these") name = "Thèse";
+    else if (part === "vae") name = "VAE";
+    else if (part === "tfe") name = "TFE";
+    else if (part === "rapport-de-stage") name = "Rapport de stage";
+    else if (part === "article-scientifique") name = "Article scientifique";
+    else if (part === "niveau") name = "Niveau";
+    else if (part === "master") name = "Master";
+    else if (part === "licence") name = "Licence";
+    else if (part === "bachelor") name = "Bachelor";
+    else if (part === "bts") name = "BTS";
+    else if (part === "ecole") name = "École";
+    else if (part === "france") name = "France";
+    else if (part === "belgique") name = "Belgique";
+    else if (part === "suisse") name = "Suisse";
+    else if (part === "canada") name = "Canada";
+    else if (part === "luxembourg") name = "Luxembourg";
+    else if (part === "blog") name = "Blog";
+    else if (part === "tarifs") name = "Tarifs";
+    else if (part === "contact") name = "Contact";
+    else if (part === "a-propos") name = "À propos";
+    else if (part === "temoignages") name = "Témoignages";
+    else if (part === "mentions-legales") name = "Mentions légales";
+    else if (part === "guide-memoire-master") name = "Guide mémoire Master";
+    else if (part === "guide-these-doctorat") name = "Guide thèse doctorat";
+    else if (part === "guide-vae") name = "Guide VAE";
+    else if (part === "guide-soutenance") name = "Guide soutenance";
+    else if (part === "rubrique") name = "Rubriques";
+    else if (part === "redaction-memoire-france") name = "Rédaction mémoire France";
+    else if (part === "redaction-memoire-belgique") name = "Rédaction mémoire Belgique";
+    else if (part === "redaction-memoire-suisse") name = "Rédaction mémoire Suisse";
+    else if (part === "redaction-memoire-canada") name = "Rédaction mémoire Canada";
+    crumbs.push({ name, item: `https://www.redacteurmemoire.com${currentPath}` });
+  }
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": c.name,
+      "item": c.item,
+    })),
+  };
+  return `\n    <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>`;
+}
+
 export function rewriteHtmlMeta(
   html: string,
   urlPath: string,
@@ -1294,6 +1357,12 @@ export function rewriteHtmlMeta(
   const faqJsonLd = buildFaqJsonLd(meta, cleanPath);
   if (faqJsonLd) {
     out = out.replace(/<\/head>/i, `${faqJsonLd}\n  </head>`);
+  }
+
+  // 4b. Inject JSON-LD BreadcrumbList for sitelinks in Google SERP
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(cleanPath);
+  if (breadcrumbJsonLd) {
+    out = out.replace(/<\/head>/i, `${breadcrumbJsonLd}\n  </head>`);
   }
 
   // 5. Inject visible body HTML into <div id="root"></div> so Googlebot sees
