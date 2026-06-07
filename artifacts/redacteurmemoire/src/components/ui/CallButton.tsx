@@ -28,6 +28,9 @@ export function CallButton() {
       <span className="hidden md:block absolute right-full mr-3 bg-white text-gray-800 text-sm font-bold px-3 py-2 rounded-lg shadow-md whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 border border-gray-100">
         Appeler maintenant
       </span>
+
+      {/* Pulse animation ring */}
+      <span className="absolute inline-flex h-full w-full rounded-full bg-[#ED2939] opacity-30 animate-ping" style={{ animationDuration: '2s' }}></span>
     </a>
   );
 }
