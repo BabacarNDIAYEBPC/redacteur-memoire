@@ -148,6 +148,22 @@ function buildClusters(r: ResolvedMatrix): Cluster[] {
     }
   }
 
+  // Partner schools for this service (fixes orphan school pages)
+  const schools = SCHOOLS_FR.filter((s) => {
+    const allowed = SCHOOL_CATEGORY_RULES[s.category]?.services ?? [];
+    return allowed.includes(service.slug);
+  });
+  if (schools.length > 0) {
+    clusters.push({
+      title: `Écoles partenaires`,
+      icon: <GraduationCap size={18} />,
+      links: take(schools, 8).map((s) => ({
+        label: s.shortLabel,
+        path: buildMatrixPath({ lang: r.lang, service: service.slug, school: s.slug, level: r.level?.slug }),
+      })),
+    });
+  }
+
   // Methodology rubrics (FR only)
   if (r.lang === "fr") {
     clusters.push({

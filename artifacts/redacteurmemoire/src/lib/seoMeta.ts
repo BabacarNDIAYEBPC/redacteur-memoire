@@ -23,6 +23,7 @@ import { resolve } from "node:path";
 export { STATIC_META, type RouteMeta } from "./staticMeta";
 import { STATIC_META } from "./staticMeta";
 import type { RouteMeta } from "./staticMeta";
+import { SCHOOLS_FR, SCHOOL_CATEGORY_RULES } from "../data/seoSchools";
 
 // ---------------------------------------------------------------------------
 // JSON cache (per-process, populated lazily)
@@ -524,6 +525,12 @@ function renderBodyHtml(meta: RouteMeta | null, urlPath: string): string {
     rich = buildFallbackBody(urlPath, lede);
   }
 
+  // Add internal links to school pages for service/country pages (fixes orphan URLs)
+  const schoolLinks = buildSchoolLinksHtml(urlPath);
+  if (schoolLinks) {
+    rich += schoolLinks;
+  }
+
   // Add structured data markup for crawlers (microdata, not just JSON-LD)
   const structuredData = buildStructuredDataMarkup(meta, urlPath);
 
@@ -664,6 +671,40 @@ function buildServiceFallbackBody(service: string, lede: string): string {
     <li><a href="/services/${service}/mayotte">Mayotte</a></li>
     <li><a href="/services/${service}/polynesie-francaise">Polynésie française</a></li>
     <li><a href="/services/${service}/nouvelle-caledonie">Nouvelle-Calédonie</a></li>
+  </ul>
+</section>
+<section>
+  <h2>Niveaux d'études pour la rédaction de ${label}</h2>
+  <p>Nous intervenons à tous les niveaux d'études pour la rédaction de ${label}. Découvrez nos pages dédiées par niveau :</p>
+  <ul>
+    <li><a href="/services/${service}/niveau/licence">Rédaction de ${label} de Licence</a> — accompagnement complet pour les étudiants de Bachelor, Licence et Bac+3</li>
+    <li><a href="/services/${service}/niveau/master">Rédaction de ${label} de Master</a> — expertise pour les mémoires de Master 1, Master 2 et MBA</li>
+    <li><a href="/services/${service}/niveau/bachelor">Rédaction de ${label} de Bachelor</a> — aide pour les étudiants de première licence et formations initiales</li>
+    <li><a href="/services/${service}/niveau/bts">Rédaction de ${label} de BTS</a> — mémoire technique et mémoire de fin d'études BTS</li>
+  </ul>
+</section>
+<section>
+  <h2>Rédaction de ${label} pour les grandes écoles</h2>
+  <p>Nous accompagnons régulièrement les étudiants des grandes écoles françaises dans la rédaction de leur ${label}. Voici quelques établissements pour lesquels nous intervenons :</p>
+  <ul>
+    <li><a href="/services/${service}/niveau/master/ecole/hec-paris">HEC Paris</a> — accompagnement mémoire de Master</li>
+    <li><a href="/services/${service}/niveau/master/ecole/essec">ESSEC</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/escp">ESCP</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/edhec">EDHEC</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/em-lyon">EM Lyon</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/audencia">Audencia</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/skema">SKEMA</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/kedge">Kedge</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/neoma">NEOMA</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/grenoble-em">Grenoble EM</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/tbs">TBS Education</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/rennes-sb">Rennes SB</a></li>
+    <li><a href="/services/${service}/niveau/master/ecole/ieseg">IÉSEG</a></li>
+    <li><a href="/services/${service}/niveau/licence/ecole/hec-paris">HEC Paris (Licence)</a></li>
+    <li><a href="/services/${service}/niveau/licence/ecole/essec">ESSEC (Licence)</a></li>
+    <li><a href="/services/${service}/niveau/licence/ecole/escp">ESCP (Licence)</a></li>
+    <li><a href="/services/${service}/niveau/licence/ecole/edhec">EDHEC (Licence)</a></li>
+    <li><a href="/services/${service}/niveau/licence/ecole/em-lyon">EM Lyon (Licence)</a></li>
   </ul>
 </section>
 <section>
@@ -888,6 +929,100 @@ function buildContactBody(lede: string): string {
   </ul>
   <p>Le devis est gratuit et sans engagement. Nous vous répondons en moins de 24 heures.</p>
 </section>`;
+}
+
+/**
+ * Build school links HTML for the pre-rendered body.
+ * Injects internal links to school pages for service/country pages,
+ * and cross-links to other schools for school pages.
+ * This ensures Googlebot discovers all school URLs from the static HTML.
+ */
+/**
+ * Build school links HTML for the pre-rendered body.
+ * Uses real taxonomy data (SCHOOLS_FR + SCHOOL_CATEGORY_RULES) so only
+ * valid (service, school, level?) combos are linked.
+ */
+function buildSchoolLinksHtml(urlPath: string): string {
+  // Helper: get schools that support a given service, sorted by shortLabel
+  const getSchoolsForService = (service: string) => {
+    return SCHOOLS_FR.filter((s) => {
+      const rules = SCHOOL_CATEGORY_RULES[s.category];
+      return rules.services.includes(service);
+    }).sort((a, b) => a.shortLabel.localeCompare(b.shortLabel));
+  };
+
+  // Helper: generate <li> links for a school, with all valid levels
+  const buildSchoolLinks = (service: string, school: typeof SCHOOLS_FR[0]) => {
+    const rules = SCHOOL_CATEGORY_RULES[school.category];
+    if (rules.levels.length === 0) {
+      return `<li><a href="/services/${service}/ecole/${school.slug}">${school.shortLabel} — ${service}</a></li>`;
+    }
+    return rules.levels.map((level) =>
+      `<li><a href="/services/${service}/niveau/${level}/ecole/${school.slug}">${school.shortLabel} — ${service} ${level}</a></li>`
+    ).join("\n    ");
+  };
+
+  // ─── Service page (e.g. /services/memoire) ───────────────────────────────
+  const svcMatch = urlPath.match(/^\/services\/([^\/]+)$/);
+  if (svcMatch) {
+    const service = svcMatch[1];
+    const schools = getSchoolsForService(service);
+    if (schools.length === 0) return "";
+    const links = schools.map((s) => buildSchoolLinks(service, s)).join("\n    ");
+    return `\n<section>\n  <h2>Accompagnement par école pour la rédaction de ${service}</h2>\n  <p>Nous accompagnons les étudiants des établissements suivants dans la rédaction de leur ${service}. Découvrez nos services spécifiques par établissement :</p>\n  <ul>\n    ${links}\n  </ul>\n</section>`;
+  }
+
+  // ─── Level page (e.g. /services/memoire/niveau/master) ─────────────────
+  const levelMatch = urlPath.match(/^\/services\/([^\/]+)\/niveau\/([^\/]+)$/);
+  if (levelMatch) {
+    const service = levelMatch[1];
+    const level = levelMatch[2];
+    const schools = getSchoolsForService(service).filter((s) => {
+      const rules = SCHOOL_CATEGORY_RULES[s.category];
+      return rules.levels.includes(level);
+    });
+    if (schools.length === 0) return "";
+    const links = schools.map((s) =>
+      `<li><a href="/services/${service}/niveau/${level}/ecole/${s.slug}">${s.shortLabel} — ${service} ${level}</a></li>`
+    ).join("\n    ");
+    return `\n<section>\n  <h2>Rédaction de ${service} ${level} par école</h2>\n  <p>Les étudiants des établissements suivants font confiance à Rédacteur Mémoire pour la rédaction de leur ${service} de ${level}. Découvrez nos pages dédiées :</p>\n  <ul>\n    ${links}\n  </ul>\n</section>`;
+  }
+
+  // ─── School page (e.g. /services/memoire/niveau/master/ecole/hec-paris) ───
+  const schoolMatch = urlPath.match(/^\/services\/([^\/]+)\/niveau\/([^\/]+)\/ecole\/([^\/]+)$/);
+  if (schoolMatch) {
+    const service = schoolMatch[1];
+    const level = schoolMatch[2];
+    const currentSchool = schoolMatch[3];
+    const schools = getSchoolsForService(service).filter((s) => {
+      if (s.slug === currentSchool) return false;
+      const rules = SCHOOL_CATEGORY_RULES[s.category];
+      return rules.levels.includes(level);
+    });
+    if (schools.length === 0) return "";
+    const links = schools.map((s) =>
+      `<li><a href="/services/${service}/niveau/${level}/ecole/${s.slug}">${s.shortLabel}</a></li>`
+    ).join("\n    ");
+    return `\n<section>\n  <h2>Autres établissements pour la rédaction de ${service} ${level}</h2>\n  <p>Nous accompagnons également les étudiants des établissements suivants :</p>\n  <ul>\n    ${links}\n  </ul>\n</section>`;
+  }
+
+  // ─── Country page (e.g. /services/memoire/france) ──────────────────
+  const countryMatch = urlPath.match(/^\/services\/([^\/]+)\/([^\/]+)$/);
+  if (countryMatch) {
+    const service = countryMatch[1];
+    const country = countryMatch[2];
+    const schools = getSchoolsForService(service).filter((s) => {
+      const rules = SCHOOL_CATEGORY_RULES[s.category];
+      return rules.levels.includes("master");
+    }).slice(0, 15);
+    if (schools.length === 0) return "";
+    const links = schools.map((s) =>
+      `<li><a href="/services/${service}/niveau/master/ecole/${s.slug}">${s.shortLabel} (${s.city}) — ${service} Master</a></li>`
+    ).join("\n    ");
+    return `\n<section>\n  <h2>Écoles et établissements en ${country} — ${service} Master</h2>\n  <p>Les étudiants des établissements suivants nous font confiance pour la rédaction de leur ${service} de Master. Voici les principaux établissements :</p>\n  <ul>\n    ${links}\n  </ul>\n</section>`;
+  }
+
+  return "";
 }
 
 function buildTestimonialsBody(lede: string): string {
