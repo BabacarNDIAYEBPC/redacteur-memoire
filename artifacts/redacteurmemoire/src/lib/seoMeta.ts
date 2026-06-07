@@ -1192,6 +1192,25 @@ function buildStructuredDataMarkup(meta: RouteMeta | null, urlPath: string): str
   return `\n<div itemscope itemtype="https://schema.org/FAQPage">${faqItems}\n  </div>`;
 }
 
+/** JSON-LD FAQ for rich snippets in Google SERP (injected into <head>) */
+function buildFaqJsonLd(meta: RouteMeta | null, urlPath: string): string {
+  if (!meta?.faqs || meta.faqs.length === 0) return "";
+  const canonical = urlPath === "/" ? "https://www.redacteurmemoire.com/" : `https://www.redacteurmemoire.com${urlPath}`;
+  const faqPage = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": meta.faqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.a,
+      },
+    })),
+  };
+  return `\n    <script type="application/ld+json">${JSON.stringify(faqPage)}</script>`;
+}
+
 export function rewriteHtmlMeta(
   html: string,
   urlPath: string,
@@ -1271,7 +1290,13 @@ export function rewriteHtmlMeta(
     }
   }
 
-  // 4. Inject visible body HTML into <div id="root"></div> so Googlebot sees
+  // 4. Inject JSON-LD FAQ into <head> for rich snippets in Google SERP
+  const faqJsonLd = buildFaqJsonLd(meta, cleanPath);
+  if (faqJsonLd) {
+    out = out.replace(/<\/head>/i, `${faqJsonLd}\n  </head>`);
+  }
+
+  // 5. Inject visible body HTML into <div id="root"></div> so Googlebot sees
   //    real content even when JS rendering is skipped (Soft 404 protection).
   //    React's createRoot().render() will replace this on client-side mount,
   //    so end users never see this static markup.
