@@ -239,15 +239,10 @@ export function Navbar() {
           {/* Phone number — mobile only */}
           <a
             href="tel:+33661956495"
-            className="md:hidden flex items-center gap-1.5 text-white font-semibold text-sm bg-[#ED2939] px-3 py-2 rounded-lg shadow-sm"
+            className="md:hidden flex items-center gap-2 text-white font-bold text-sm bg-[#ED2939] px-4 py-2.5 rounded-lg shadow-md animate-pulse"
           >
-            <span className="inline-flex w-[18px] h-[12px] rounded-[2px] overflow-hidden flex-shrink-0 border border-white/30">
-              <span className="w-1/3 h-full bg-[#002395]"></span>
-              <span className="w-1/3 h-full bg-white"></span>
-              <span className="w-1/3 h-full bg-[#ED2939]"></span>
-            </span>
-            <Phone size={15} className="text-white flex-shrink-0" />
-            <span className="whitespace-nowrap">+33 6 61 95 64 95</span>
+            <Phone size={18} className="text-white flex-shrink-0" />
+            <span className="whitespace-nowrap">Appeler +33 6 61 95 64 95</span>
           </a>
 
           {/* Mobile Menu Button */}
