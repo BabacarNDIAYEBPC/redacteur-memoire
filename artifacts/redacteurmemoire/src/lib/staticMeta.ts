@@ -748,6 +748,22 @@ export const STATIC_META: Record<string, RouteMeta> = {
     ],
   },
 
+  "/comment-faire-un-memoire": {
+    title: "Comment faire un mémoire : le guide complet étape par étape",
+    description: "Comment faire un mémoire de Master ou de licence ? Du choix du sujet à la soutenance, découvrez toutes les étapes : problématique, plan, rédaction, mise en page, bibliographie. Guide complet 2026.",
+    h1: "Comment faire un mémoire : le guide complet étape par étape",
+    intro: [
+      "Faire un mémoire est l'une des étapes les plus importantes — et les plus redoutées — du parcours universitaire. Que vous soyez en Master 1, Master 2, licence professionnelle ou en école de commerce, ce guide vous accompagne de A à Z : choix du sujet, formulation de la problématique, construction du plan, rédaction chapitre par chapitre, mise en page, bibliographie et préparation à la soutenance.",
+    ],
+    faqs: [
+      { q: "Par où commencer un mémoire ?", a: "Commencez par choisir un sujet qui vous intéresse réellement et qui est faisable dans votre délai. Ensuite, effectuez une première revue de la littérature pour identifier les enjeux, puis formulez une problématique claire avant de construire votre plan." },
+      { q: "Quelle est la longueur normale d'un mémoire de Master ?", a: "Un mémoire de Master 1 fait généralement entre 40 et 60 pages, un mémoire de Master 2 entre 60 et 100 pages. Certains mémoires de recherche peuvent dépasser 120 pages. Les consignes de votre université prévalent sur toute recommandation générale." },
+      { q: "Comment formuler une bonne problématique de mémoire ?", a: "Une bonne problématique est formulée sous forme de question ouverte, précise et débattable. Elle délimite clairement le sujet, pointe une tension ou un paradoxe dans la littérature, et annonce la démarche que vous allez adopter pour y répondre." },
+      { q: "Quelle est la structure d'un mémoire ?", a: "Un mémoire comprend généralement : une page de titre, les remerciements, le résumé (abstract), le sommaire, l'introduction, les chapitres (cadre théorique, méthodologie, résultats, discussion), la conclusion, la bibliographie et les annexes." },
+      { q: "Comment éviter le plagiat dans un mémoire ?", a: "Citez toutes vos sources correctement selon les normes APA, MLA ou Chicago exigées par votre université. Paraphrasez en mentionnant la source, utilisez les guillemets pour les citations directes, et vérifiez votre travail avec un logiciel anti-plagiat avant le dépôt." },
+    ],
+  },
+
   "/rapport-de-stage-bac-pro": {
       title: "Rapport de stage Bac Pro : PFMP, structure et exemple | Rédacteur Mémoire",
       description: "En Bac Pro, le rapport de stage s'appuie sur les périodes de formation en milieu professionnel (PFMP) et sur le référentiel d'activités. Ce guide détaille la structure attendue, l'analyse des activités et la préparation de l'oral.",
