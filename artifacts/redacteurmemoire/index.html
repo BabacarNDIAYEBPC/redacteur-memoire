@@ -151,12 +151,12 @@
     }
     </script>
 
-    <!-- Organization — valide sur toutes les pages (pas de LocalBusiness ici) -->
+    <!-- LocalBusiness — valide sur toutes les pages (coordonnées GPS requises) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://www.redacteurmemoire.com/#organization",
+      "@type": "LocalBusiness",
+      "@id": "https://www.redacteurmemoire.com/#localbusiness",
       "name": "Rédacteur Mémoire",
       "alternateName": "Performance Consulting Groupe",
       "url": "https://www.redacteurmemoire.com",
@@ -172,6 +172,11 @@
         "addressRegion": "Occitanie",
         "postalCode": "66140",
         "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "42.7069",
+        "longitude": "3.0222"
       },
       "founder": {
         "@type": "Person",

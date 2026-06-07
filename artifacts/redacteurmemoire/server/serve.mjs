@@ -142,10 +142,10 @@ function sendFile(res, filePath, statusCode = 200, extraHeaders = {}, req = null
     ...extraHeaders,
   };
 
-  // Check if client accepts gzip compression
-  const acceptEncoding = req?.headers?.["accept-encoding"] || "";
+  // Compression: always gzip text assets in production (Replit proxy strips
+  // Accept-Encoding so the client-check fails; all modern browsers/bots support gzip).
   const compressible = ext === ".html" || ext === ".css" || ext === ".js" || ext === ".json" || ext === ".xml" || ext === ".txt" || ext === ".svg";
-  const shouldGzip = compressible && acceptEncoding.includes("gzip");
+  const shouldGzip = compressible;
 
   if (shouldGzip) {
     headers["Content-Encoding"] = "gzip";
