@@ -1192,6 +1192,48 @@ function buildStructuredDataMarkup(meta: RouteMeta | null, urlPath: string): str
   return `\n<div itemscope itemtype="https://schema.org/FAQPage">${faqItems}\n  </div>`;
 }
 
+/** JSON-LD HowTo for rich snippets on pages with methodology (injected into <head>) */
+function buildHowToJsonLd(meta: RouteMeta | null, urlPath: string): string {
+  if (!meta?.methodology || meta.methodology.length === 0) return "";
+  const canonical = urlPath === "/" ? "https://www.redacteurmemoire.com/" : `https://www.redacteurmemoire.com${urlPath}`;
+  const title = meta.h1 || meta.title || "Méthodologie";
+  const howTo = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": `Comment ${title.toLowerCase()}`,
+    "description": meta.description || "",
+    "url": canonical,
+    "totalTime": "PT2H",
+    "step": meta.methodology.map((s, i) => ({
+      "@type": "HowToStep",
+      "position": i + 1,
+      "name": s.title,
+      "text": s.body,
+    })),
+  };
+  return `\n    <script type="application/ld+json">${JSON.stringify(howTo)}</script>`;
+}
+
+/** JSON-LD Course for rich snippets on school pages (injected into <head>) */
+function buildCourseJsonLd(meta: RouteMeta | null, urlPath: string): string {
+  // Detect school pages by URL pattern: /services/xxx/niveau/xxx/ecole/xxx
+  if (!urlPath.match(/\/services\/[^/]+\/niveau\/[^/]+\/ecole\/[^/]+$/)) return "";
+  const canonical = `https://www.redacteurmemoire.com${urlPath}`;
+  const title = meta?.h1 || meta?.title || "Accompagnement académique";
+  const course = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": title,
+    "description": meta?.description || "",
+    "provider": {
+      "@type": "Organization",
+      "name": "Rédacteur Mémoire",
+      "url": "https://www.redacteurmemoire.com",
+    },
+  };
+  return `\n    <script type="application/ld+json">${JSON.stringify(course)}</script>`;
+}
+
 /** JSON-LD FAQ for rich snippets in Google SERP (injected into <head>) */
 function buildFaqJsonLd(meta: RouteMeta | null, urlPath: string): string {
   if (!meta?.faqs || meta.faqs.length === 0) return "";
@@ -1363,6 +1405,18 @@ export function rewriteHtmlMeta(
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(cleanPath);
   if (breadcrumbJsonLd) {
     out = out.replace(/<\/head>/i, `${breadcrumbJsonLd}\n  </head>`);
+  }
+
+  // 4c. Inject JSON-LD HowTo for rich snippets on pages with methodology
+  const howToJsonLd = buildHowToJsonLd(meta, cleanPath);
+  if (howToJsonLd) {
+    out = out.replace(/<\/head>/i, `${howToJsonLd}\n  </head>`);
+  }
+
+  // 4d. Inject JSON-LD Course for rich snippets on school pages
+  const courseJsonLd = buildCourseJsonLd(meta, cleanPath);
+  if (courseJsonLd) {
+    out = out.replace(/<\/head>/i, `${courseJsonLd}\n  </head>`);
   }
 
   // 5. Inject visible body HTML into <div id="root"></div> so Googlebot sees
