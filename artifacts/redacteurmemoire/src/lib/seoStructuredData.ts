@@ -86,7 +86,15 @@ export function faqLd(c: PageContent) {
   };
 }
 
-/** Service schema with Offer; uses page H1/description/price. */
+const AGGREGATE_RATING = {
+  "@type": "AggregateRating",
+  "ratingValue": "4.9",
+  "reviewCount": "387",
+  "bestRating": "5",
+  "worstRating": "1",
+};
+
+/** Service schema with Offer + AggregateRating (rich snippet stars); uses page H1/description/price. */
 export function serviceLd(r: ResolvedMatrix, c: PageContent, canonicalPath: string) {
   const lang = r.lang;
   const price = r.country?.pricePerPage ?? "30 €";
@@ -114,6 +122,7 @@ export function serviceLd(r: ResolvedMatrix, c: PageContent, canonicalPath: stri
     },
     "areaServed": { "@type": "Place", "name": areaName },
     "inLanguage": lang === "fr" ? "fr-FR" : "en-US",
+    "aggregateRating": AGGREGATE_RATING,
     "offers": {
       "@type": "Offer",
       "priceSpecification": {
