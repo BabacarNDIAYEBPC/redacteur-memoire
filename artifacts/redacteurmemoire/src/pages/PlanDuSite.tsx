@@ -246,7 +246,7 @@ export function PlanDuSite() {
       { href: "/blog/normes-apa-guide-complet", label: "Normes APA : guide complet" },
       { href: "/blog/comment-reussir-soutenance-these", label: "Comment réussir sa soutenance de thèse" },
       { href: "/blog/eviter-plagiat-memoire", label: "Éviter le plagiat dans un mémoire" },
-      { href: "/blog/comment-faire-un-memoire", label: "Comment faire un mémoire : guide complet" },
+      { href: "/comment-faire-un-memoire", label: "Comment faire un mémoire : guide complet" },
     ];
     const programmatic = BLOG_TOPICS.map((t) => ({
       href: `/blog/${t.slug}`,

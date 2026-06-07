@@ -145,7 +145,7 @@ export function RapportStageMaster() {
               </p>
               <h3>Du rapport au mémoire</h3>
               <p>
-                Beaucoup de rapports de M2 constituent en réalité des mémoires professionnels. Les étudiants concernés ont intérêt à consulter le guide général <Link href="/blog/comment-faire-un-memoire">comment faire un mémoire</Link> et le <Link href="/blog/plan-detaille-memoire-master">plan détaillé de mémoire de Master</Link>, qui structurent l'ensemble de la démarche, de la problématique à la soutenance.
+                Beaucoup de rapports de M2 constituent en réalité des mémoires professionnels. Les étudiants concernés ont intérêt à consulter le guide général <Link href="/comment-faire-un-memoire">comment faire un mémoire</Link> et le <Link href="/blog/plan-detaille-memoire-master">plan détaillé de mémoire de Master</Link>, qui structurent l'ensemble de la démarche, de la problématique à la soutenance.
               </p>
             </>
           ),
@@ -230,7 +230,7 @@ export function RapportStageMaster() {
         { href: "/blog/formuler-problematique-memoire", label: "Formuler une problématique" },
         { href: "/blog/cadre-theorique-memoire", label: "Construire un cadre théorique" },
         { href: "/blog/plan-detaille-memoire-master", label: "Plan détaillé de mémoire de Master" },
-        { href: "/blog/comment-faire-un-memoire", label: "Comment faire un mémoire" },
+        { href: "/comment-faire-un-memoire", label: "Comment faire un mémoire" },
       ]}
     />
   );

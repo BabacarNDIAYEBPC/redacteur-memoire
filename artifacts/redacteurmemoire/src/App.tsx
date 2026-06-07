@@ -173,6 +173,7 @@ function Router() {
         <Route path="/la-problematique-de-memoire" component={LaProblematiqueDuMemoire} />
         <Route path="/comment-elaborer-le-guide-dentretien" component={GuideEntretien} />
         <Route path="/redaction-de-these" component={RedactionDeThese} />
+        <Route path="/comment-faire-un-memoire" component={CommentFaireMemoire} />
         <Route path="/quels-sont-les-differents-types-de-memoires" component={TypesDeMemoires} />
 
         <Route path="/mentions-legales" component={MentionsLegales} />
