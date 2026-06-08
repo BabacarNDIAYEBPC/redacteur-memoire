@@ -1,0 +1,56 @@
+error
+Type d'objet non valide pour le champ "<parent_node>"
+Les éléments présentant ce problème ne sont pas valides. Les éléments non valides ne peuvent pas apparaître dans les résultats enrichis de la recherche Google
+Première détection : 08/06/2026
+Problème résolu ?
+Éléments concernés
+15
+10/03/2026
+22/03/2026
+03/04/2026
+15/04/2026
+26/04/2026
+08/05/2026
+20/05/2026
+01/06/2026
+15
+10
+5
+0
+Exemples
+
+URL	Nom de l'élément	Dernière exploration
+https://www.redacteurmemoire.com/services/memoire/niveau/master/ecole/sciences-po-paris
+Rédaction de Mémoire Master à Sciences Po Paris	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/niveau/master/ecole/essec
+Rédaction de Mémoire Master ESSEC - Rédacteur Mémoire	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/niveau/master/ecole/tbs
+Rédaction de Mémoire Master TBS Education à Toulouse	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/france/strasbourg
+Rédaction de Mémoire à Strasbourg	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/canada/montreal
+Rédaction de Mémoire à Montréal	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/france/grenoble
+Rédaction de Mémoire à Grenoble	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/belgique/namur
+Rédaction de Mémoire à Namur	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/france/reims
+Rédaction de Mémoire à Reims	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/suisse/geneve
+
+
+
+Rédaction de Mémoire à Genève	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/france/dijon
+Rédaction de Mémoire à Dijon	7 juin 2026
+https://www.redacteurmemoire.com/services/memoire/france/lille
+Rédaction de Mémoire à Lille	7 juin 2026
+https://www.redacteurmemoire.com/services/powerpoint-soutenance/france
+Création PowerPoint Soutenance en France	7 juin 2026
+https://www.redacteurmemoire.com/services/pitch-soutenance/france
+Pitch Soutenance en France	7 juin 2026
+https://www.redacteurmemoire.com/services/vae-livret-2/france
+Livret 2 VAE en France	7 juin 2026
+https://www.redacteurmemoire.com/rubrique/observations-in-situ
+Observations in situ	7 juin 2026
+Lignes par page :

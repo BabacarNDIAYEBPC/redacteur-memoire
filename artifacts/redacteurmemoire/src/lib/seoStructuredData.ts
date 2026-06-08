@@ -94,7 +94,11 @@ const AGGREGATE_RATING = {
   "worstRating": "1",
 };
 
-/** Service schema with Offer + AggregateRating (rich snippet stars); uses page H1/description/price. */
+/** Service schema with Offer; uses page H1/description/price.
+ * Note: AggregateRating is intentionally omitted — @type "Service" is not a
+ * supported parent for Review rich results per Google's guidelines. The global
+ * AggregateRating lives on the LocalBusiness schema in index.html.
+ */
 export function serviceLd(r: ResolvedMatrix, c: PageContent, canonicalPath: string) {
   const lang = r.lang;
   const price = r.country?.pricePerPage ?? "30 €";
@@ -122,7 +126,6 @@ export function serviceLd(r: ResolvedMatrix, c: PageContent, canonicalPath: stri
     },
     "areaServed": { "@type": "Place", "name": areaName },
     "inLanguage": lang === "fr" ? "fr-FR" : "en-US",
-    "aggregateRating": AGGREGATE_RATING,
     "offers": {
       "@type": "Offer",
       "priceSpecification": {
