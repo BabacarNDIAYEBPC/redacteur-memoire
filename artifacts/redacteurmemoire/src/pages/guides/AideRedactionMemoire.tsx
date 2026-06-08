@@ -379,6 +379,8 @@ export function AideRedactionMemoire() {
         },
       ]}
       related={[
+        { href: "/redaction-memoire-tarif", label: "Tarifs de rédaction de mémoire 2026" },
+        { href: "/faire-rediger-son-memoire", label: "Faire rédiger son mémoire : comment ça marche" },
         { href: "/comment-faire-un-memoire", label: "Comment faire un mémoire : guide complet" },
         { href: "/plan-de-memoire", label: "Plan de mémoire : structure et modèles" },
         { href: "/la-problematique-de-memoire", label: "La problématique de mémoire" },

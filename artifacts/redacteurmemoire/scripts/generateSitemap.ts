@@ -40,6 +40,8 @@ const STATIC_ROUTES = [
   "/comment-faire-un-memoire",
   "/plan-de-memoire",
   "/aide-redaction-memoire",
+  "/redaction-memoire-tarif",
+  "/faire-rediger-son-memoire",
   // Données originales (E-E-A-T pour moteurs IA)
   "/statistiques-redaction-memoire",
 ];

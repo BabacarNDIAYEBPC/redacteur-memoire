@@ -49,6 +49,8 @@ export const SPA_KNOWN_ROUTES: Set<string> = new Set([
   "/comment-faire-un-memoire",
   "/plan-de-memoire",
   "/aide-redaction-memoire",
+  "/redaction-memoire-tarif",
+  "/faire-rediger-son-memoire",
 ]);
 
 // ---------------------------------------------------------------------------

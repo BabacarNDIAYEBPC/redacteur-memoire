@@ -93,6 +93,8 @@ const RedactionDeThese = lazy(() => import("./pages/guides/RedactionDeThese").th
 const TypesDeMemoires = lazy(() => import("./pages/guides/TypesDeMemoires").then(m => ({ default: m.TypesDeMemoires })));
 const PlanDeMemoire = lazy(() => import("./pages/guides/PlanDeMemoire").then(m => ({ default: m.PlanDeMemoire })));
 const AideRedactionMemoire = lazy(() => import("./pages/guides/AideRedactionMemoire").then(m => ({ default: m.AideRedactionMemoire })));
+const RedactionMemoireTarif = lazy(() => import("./pages/guides/RedactionMemoireTarif").then(m => ({ default: m.RedactionMemoireTarif })));
+const FaireRedigerSonMemoire = lazy(() => import("./pages/guides/FaireRedigerSonMemoire").then(m => ({ default: m.FaireRedigerSonMemoire })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -178,6 +180,8 @@ function Router() {
         <Route path="/comment-faire-un-memoire" component={CommentFaireMemoire} />
         <Route path="/plan-de-memoire" component={PlanDeMemoire} />
         <Route path="/aide-redaction-memoire" component={AideRedactionMemoire} />
+        <Route path="/redaction-memoire-tarif" component={RedactionMemoireTarif} />
+        <Route path="/faire-rediger-son-memoire" component={FaireRedigerSonMemoire} />
         <Route path="/quels-sont-les-differents-types-de-memoires" component={TypesDeMemoires} />
 
         <Route path="/mentions-legales" component={MentionsLegales} />

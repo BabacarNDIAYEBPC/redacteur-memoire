@@ -249,6 +249,8 @@ export function PlanDuSite() {
       { href: "/comment-faire-un-memoire", label: "Comment faire un mémoire : guide complet" },
       { href: "/plan-de-memoire", label: "Plan de mémoire : structure et modèles" },
       { href: "/aide-redaction-memoire", label: "Aide à la rédaction de mémoire : services et tarifs" },
+      { href: "/redaction-memoire-tarif", label: "Rédaction de mémoire : tarifs et grille de prix 2026" },
+      { href: "/faire-rediger-son-memoire", label: "Faire rédiger son mémoire : guide complet" },
     ];
     const programmatic = BLOG_TOPICS.map((t) => ({
       href: `/blog/${t.slug}`,

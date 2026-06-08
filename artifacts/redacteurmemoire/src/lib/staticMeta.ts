@@ -748,6 +748,35 @@ export const STATIC_META: Record<string, RouteMeta> = {
     ],
   },
 
+  "/redaction-memoire-tarif": {
+    title: "Rédaction de mémoire tarif 2026 : combien ça coûte vraiment ?",
+    description: "Combien coûte la rédaction d'un mémoire de Master en 2026 ? Grille tarifaire complète par prestation (correction à rédaction complète), ce qui justifie les prix, comment comparer les offres et financer.",
+    h1: "Rédaction de mémoire : tarifs 2026, grille de prix et comparatif",
+    intro: [
+      "Avant de faire appel à un service professionnel, vous voulez savoir ce que vous allez payer — et pourquoi. Ce guide présente les tarifs réels pratiqués sur le marché francophone en 2026, explique ce qui les détermine, détaille ce qui est inclus (ou pas) dans chaque formule, et vous aide à comparer les offres sans vous faire avoir.",
+    ],
+    faqs: [
+      { q: "Combien coûte la rédaction d'un mémoire de Master en 2026 ?", a: "La rédaction complète d'un mémoire de Master de 80 pages coûte entre 2 000 et 4 000 € chez un prestataire sérieux. Chez Rédacteur Mémoire, le tarif est de 30 €/page tout inclus, soit 2 400 € pour 80 pages." },
+      { q: "Un tarif de 5 ou 10 € la page pour un mémoire, c'est fiable ?", a: "Non. À moins de 10 €/page, le rédacteur gagne moins de 7 €/h pour un travail qualifié — soit sous le SMIC. Cela signifie travail bâclé, contenu recyclé ou sous-traitance non supervisée. Le rendu sera inutilisable." },
+      { q: "Y a-t-il des suppléments urgence ?", a: "Oui. Pour des délais inférieurs à 3 semaines : +20 % pour 2–3 semaines, +35 % pour 10–14 jours, +50 % pour moins de 10 jours. Anticipez si votre soutenance est en juin ou septembre." },
+    ],
+  },
+
+  "/faire-rediger-son-memoire": {
+    title: "Faire rédiger son mémoire : comment ça marche de A à Z en 2026",
+    description: "Faire rédiger son mémoire par un professionnel : comment choisir un service, ce que vous devez fournir, les 6 étapes du processus, comment réussir votre soutenance. Guide complet 2026.",
+    h1: "Faire rédiger son mémoire : le guide complet pour déléguer sereinement",
+    intro: [
+      "Faire rédiger son mémoire par un professionnel est une décision qui mérite d'être prise en connaissance de cause. Ce guide vous explique concrètement comment fonctionne un service de rédaction de mémoire, ce que vous devez fournir pour obtenir un travail de qualité, comment se déroule la collaboration, et comment réussir votre soutenance.",
+    ],
+    faqs: [
+      { q: "Que se passe-t-il si le mémoire livré ne me convient pas ?", a: "Deux séries de révisions complètes sont incluses, sans limite de pages. Si le rendu ne correspond pas au brief initial, nous le retravaillons jusqu'à satisfaction. En cas de non-livraison conforme aux engagements contractuels, notre politique de remboursement partiel s'applique." },
+      { q: "Dois-je avoir déjà commencé mon mémoire pour faire appel à vous ?", a: "Non. Nous pouvons intervenir à n'importe quelle étape : dès le sujet, sur un chapitre bloqué, ou pour une relecture finale. La majorité des missions démarrent quand l'étudiant a un sujet mais pas encore de plan ni de rédaction." },
+      { q: "Comment le rédacteur peut-il rédiger mon mémoire s'il ne connaît pas mon terrain ?", a: "C'est pour cette raison que le briefing est fondamental. Vous transmettez vos données, entretiens, rapports internes et consignes de l'établissement. Le rédacteur apporte la structure académique et le style — vous apportez la substance." },
+      { q: "Mes informations et mon mémoire seront-ils confidentiels ?", a: "Oui. Chaque mission est couverte par un accord de confidentialité. Nous ne partageons ni ne publions jamais votre mémoire. Le document livré vous appartient intégralement." },
+    ],
+  },
+
   "/aide-redaction-memoire": {
     title: "Aide à la rédaction de mémoire : services, tarifs et comment choisir 2026",
     description: "Tout savoir sur l'aide à la rédaction de mémoire : types de services, tarifs (30 €/page), éthique et légalité, comment choisir un prestataire fiable. Devis gratuit en 24h.",
