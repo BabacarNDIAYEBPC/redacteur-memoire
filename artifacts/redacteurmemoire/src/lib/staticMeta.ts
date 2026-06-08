@@ -748,6 +748,22 @@ export const STATIC_META: Record<string, RouteMeta> = {
     ],
   },
 
+  "/plan-de-memoire": {
+    title: "Plan de mémoire : structure, modèles et méthode complète 2026",
+    description: "Comment faire le plan de son mémoire de Master ? Structure en 3 parties, plan dialectique, plan thématique, IMReD, exemples par discipline et erreurs à éviter. Guide complet 2026.",
+    h1: "Plan de mémoire : structure, modèles et méthode complète",
+    intro: [
+      "Le plan est l'architecture de votre mémoire. Ce guide détaille les différents types de plans (dialectique, thématique, IMReD, problème-causes-solutions), comment en choisir un selon votre discipline et votre problématique, les modèles par niveau d'études, et les 8 erreurs structurelles les plus fréquentes.",
+    ],
+    faqs: [
+      { q: "Combien de parties doit avoir un plan de mémoire ?", a: "En France, la grande majorité des mémoires de Master suit une structure en trois parties. Le droit impose deux parties (plan 2-2-2). Une structure en quatre parties ou plus est rare et généralement déconseillée car elle dilue le raisonnement." },
+      { q: "À quel moment construire son plan de mémoire ?", a: "Après avoir formulé la problématique et après une première revue de littérature. Construire le plan trop tôt produit un plan artificiel. La bonne fenêtre est après la première lecture de la littérature et avant la collecte de données." },
+      { q: "Quelle est la différence entre un plan et un sommaire ?", a: "Le plan est la structure logique du développement — c'est le raisonnement. Le sommaire est la mise en page de ce plan, avec titres et numéros de page, placé au début du mémoire. La table des matières, placée en fin de document, détaille tous les niveaux." },
+      { q: "Comment formuler les titres de parties d'un mémoire ?", a: "Les titres doivent être nominaux (pas verbaux), parallèles dans leur structure grammaticale, précis sans être trop longs. Évitez les titres génériques comme 'Le contexte' ou 'L'analyse' qui ne disent rien du contenu réel." },
+      { q: "Mon directeur peut-il imposer un plan ?", a: "Dans les formations très normées (IFSI pour le TFE, certains MBA), le plan est imposé par l'institution. Dans les masters universitaires, le directeur guide et valide, mais n'impose pas. Sa validation est indispensable avant de commencer la rédaction." },
+    ],
+  },
+
   "/comment-faire-un-memoire": {
     title: "Comment faire un mémoire : le guide complet étape par étape",
     description: "Comment faire un mémoire de Master ou de licence ? Du choix du sujet à la soutenance, découvrez toutes les étapes : problématique, plan, rédaction, mise en page, bibliographie. Guide complet 2026.",

@@ -247,6 +247,7 @@ export function PlanDuSite() {
       { href: "/blog/comment-reussir-soutenance-these", label: "Comment réussir sa soutenance de thèse" },
       { href: "/blog/eviter-plagiat-memoire", label: "Éviter le plagiat dans un mémoire" },
       { href: "/comment-faire-un-memoire", label: "Comment faire un mémoire : guide complet" },
+      { href: "/plan-de-memoire", label: "Plan de mémoire : structure et modèles" },
     ];
     const programmatic = BLOG_TOPICS.map((t) => ({
       href: `/blog/${t.slug}`,

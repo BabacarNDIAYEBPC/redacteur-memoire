@@ -257,7 +257,7 @@ export function CommentFaireMemoire() {
       related={[
         { href: "/blog/choisir-sujet-memoire", label: "Choisir un sujet de mémoire" },
         { href: "/blog/formuler-problematique-memoire", label: "Formuler une problématique" },
-        { href: "/blog/plan-detaille-memoire-master", label: "Plan détaillé de mémoire" },
+        { href: "/plan-de-memoire", label: "Plan de mémoire : structure et modèles" },
         { href: "/blog/rediger-introduction-memoire", label: "Rédiger l'introduction" },
         { href: "/blog/rediger-conclusion-memoire", label: "Rédiger la conclusion" },
         { href: "/blog/eviter-plagiat-memoire", label: "Éviter le plagiat" },

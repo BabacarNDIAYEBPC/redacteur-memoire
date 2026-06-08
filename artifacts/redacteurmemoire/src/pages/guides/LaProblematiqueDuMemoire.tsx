@@ -252,6 +252,7 @@ export function LaProblematiqueDuMemoire() {
       ]}
       related={[
         { href: "/blog/formuler-problematique-memoire", label: "Formuler sa problématique de mémoire" },
+        { href: "/plan-de-memoire", label: "Plan de mémoire : structure et modèles" },
         { href: "/guide-memoire-master", label: "Guide complet du mémoire de Master" },
         { href: "/comment-elaborer-le-guide-dentretien", label: "Élaborer un guide d'entretien" },
         { href: "/quels-sont-les-differents-types-de-memoires", label: "Les différents types de mémoires" },

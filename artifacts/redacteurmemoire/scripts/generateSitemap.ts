@@ -36,8 +36,9 @@ const STATIC_ROUTES = [
   "/tfe-infirmier-exemple", "/tfe-infirmier-sujet", "/tfe-infirmier-problematique",
   "/tfe-infirmier-cadre-conceptuel", "/tfe-infirmier-soutenance",
   "/rapport-de-stage-3eme", "/rapport-de-stage-bts", "/rapport-de-stage-master", "/rapport-de-stage-bac-pro",
-  // Pillar article — guide complet "Comment faire un mémoire"
+  // Pillar articles — guides complets
   "/comment-faire-un-memoire",
+  "/plan-de-memoire",
   // Données originales (E-E-A-T pour moteurs IA)
   "/statistiques-redaction-memoire",
 ];
