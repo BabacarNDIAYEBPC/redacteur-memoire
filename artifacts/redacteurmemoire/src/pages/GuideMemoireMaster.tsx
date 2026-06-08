@@ -56,6 +56,10 @@ const memoiresLies = [
 ];
 
 const articlesLies = [
+  { path: "/aide-redaction-memoire", label: "Aide à la rédaction de mémoire : services, tarifs et comment choisir" },
+  { path: "/faire-rediger-son-memoire", label: "Faire rédiger son mémoire : comment déléguer sereinement" },
+  { path: "/redaction-memoire-tarif", label: "Rédaction de mémoire : grille de tarifs 2026" },
+  { path: "/plan-de-memoire", label: "Plan de mémoire : structure, modèles et méthode" },
   { path: "/blog/comment-structurer-memoire-master", label: "Comment structurer parfaitement son mémoire de Master" },
   { path: "/blog/normes-apa-guide-complet", label: "Les normes APA expliquées simplement" },
   { path: "/blog/comment-reussir-soutenance-these", label: "Comment réussir sa soutenance de thèse" },

@@ -148,6 +148,27 @@ export function Tarifs() {
 
         </div>
       </section>
+
+      {/* Pour aller plus loin */}
+      <section className="py-12 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-lg font-bold text-primary mb-5">Pour aller plus loin</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/redaction-memoire-tarif" className="block p-4 rounded-xl bg-white border border-gray-100 hover:border-primary hover:shadow-sm transition-all">
+              <p className="text-sm font-semibold text-primary">Grille de tarifs détaillée 2026</p>
+              <p className="text-xs text-muted-foreground mt-1">Tous les prix par type de prestation, de la correction à la rédaction complète.</p>
+            </Link>
+            <Link href="/faire-rediger-son-memoire" className="block p-4 rounded-xl bg-white border border-gray-100 hover:border-primary hover:shadow-sm transition-all">
+              <p className="text-sm font-semibold text-primary">Faire rédiger son mémoire</p>
+              <p className="text-xs text-muted-foreground mt-1">Comment ça marche, ce que vous devez fournir, comment réussir la soutenance.</p>
+            </Link>
+            <Link href="/aide-redaction-memoire" className="block p-4 rounded-xl bg-white border border-gray-100 hover:border-primary hover:shadow-sm transition-all">
+              <p className="text-sm font-semibold text-primary">Guide de l'aide à la rédaction</p>
+              <p className="text-xs text-muted-foreground mt-1">Types de services, éthique, légalité et comment choisir un prestataire fiable.</p>
+            </Link>
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 }
