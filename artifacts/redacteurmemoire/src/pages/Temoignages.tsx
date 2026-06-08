@@ -27,9 +27,20 @@ export function Temoignages() {
   applyStructuredData([
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "LocalBusiness",
+      "@id": "https://www.redacteurmemoire.com/#localbusiness",
       "name": "Rédacteur Mémoire",
       "url": "https://www.redacteurmemoire.com",
+      "telephone": "+33661956495",
+      "email": "redaction@redacteurmemoire.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Résidence IPANEMA 3 Avenue de Toulouse",
+        "addressLocality": "Canet-en-Roussillon",
+        "addressRegion": "Occitanie",
+        "postalCode": "66140",
+        "addressCountry": "FR",
+      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.8",
