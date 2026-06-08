@@ -255,6 +255,7 @@ export function CommentFaireMemoire() {
         },
       ]}
       related={[
+        { href: "/aide-redaction-memoire", label: "Aide à la rédaction de mémoire : services et tarifs" },
         { href: "/blog/choisir-sujet-memoire", label: "Choisir un sujet de mémoire" },
         { href: "/blog/formuler-problematique-memoire", label: "Formuler une problématique" },
         { href: "/plan-de-memoire", label: "Plan de mémoire : structure et modèles" },

@@ -39,6 +39,7 @@ const STATIC_ROUTES = [
   // Pillar articles — guides complets
   "/comment-faire-un-memoire",
   "/plan-de-memoire",
+  "/aide-redaction-memoire",
   // Données originales (E-E-A-T pour moteurs IA)
   "/statistiques-redaction-memoire",
 ];

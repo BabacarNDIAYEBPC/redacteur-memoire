@@ -748,6 +748,21 @@ export const STATIC_META: Record<string, RouteMeta> = {
     ],
   },
 
+  "/aide-redaction-memoire": {
+    title: "Aide à la rédaction de mémoire : services, tarifs et comment choisir 2026",
+    description: "Tout savoir sur l'aide à la rédaction de mémoire : types de services, tarifs (30 €/page), éthique et légalité, comment choisir un prestataire fiable. Devis gratuit en 24h.",
+    h1: "Aide à la rédaction de mémoire : services, tarifs et comment choisir",
+    intro: [
+      "Faire appel à une aide professionnelle pour son mémoire est une décision que prennent chaque année des milliers d'étudiants francophones. Ce guide explique ce que recouvre réellement un service d'aide à la rédaction, quels types de prestations existent, comment les tarifs sont construits, et comment distinguer un prestataire sérieux d'une plateforme peu fiable.",
+    ],
+    faqs: [
+      { q: "Est-il légal de faire appel à un service de rédaction de mémoire en France ?", a: "La loi du 28 décembre 2018 interdit la vente de travaux académiques destinés à être soumis comme travail personnel de l'étudiant. Elle cible les vendeurs, pas les acheteurs. Chaque établissement définit en parallèle sa propre politique dans son règlement intérieur." },
+      { q: "Combien coûte la rédaction complète d'un mémoire de Master ?", a: "Sur le marché francophone en 2026, la rédaction complète d'un mémoire de 80 pages coûte entre 2 000 et 4 000 € chez un prestataire sérieux. Chez Rédacteur Mémoire, le tarif est de 30 €/page tout inclus (recherches, rédaction, bibliographie, deux révisions, rapport anti-plagiat)." },
+      { q: "Comment savoir si un service de rédaction de mémoire est fiable ?", a: "Vérifiez que les rédacteurs sont diplômés et identifiables, que l'agence propose un devis gratuit détaillé, un contrat écrit, des révisions incluses et un rapport anti-plagiat. Méfiez-vous des tarifs inférieurs à 10 €/page, des garanties de note et des paiements 100 % à l'avance sans contrat." },
+      { q: "Combien de temps faut-il pour rédiger un mémoire de Master ?", a: "Un mémoire de 60 à 80 pages prend généralement 3 à 6 semaines selon la discipline et la complexité du sujet. Pour des délais contraints (moins de 3 semaines), un supplément urgence est appliqué." },
+    ],
+  },
+
   "/plan-de-memoire": {
     title: "Plan de mémoire : structure, modèles et méthode complète 2026",
     description: "Comment faire le plan de son mémoire de Master ? Structure en 3 parties, plan dialectique, plan thématique, IMReD, exemples par discipline et erreurs à éviter. Guide complet 2026.",

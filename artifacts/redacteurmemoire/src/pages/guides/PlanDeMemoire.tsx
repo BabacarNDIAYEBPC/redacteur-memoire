@@ -397,6 +397,7 @@ export function PlanDeMemoire() {
         },
       ]}
       related={[
+        { href: "/aide-redaction-memoire", label: "Aide à la rédaction de mémoire : services et tarifs" },
         { href: "/comment-faire-un-memoire", label: "Comment faire un mémoire : guide complet" },
         { href: "/la-problematique-de-memoire", label: "La problématique de mémoire" },
         { href: "/comment-elaborer-le-guide-dentretien", label: "Élaborer un guide d'entretien" },
